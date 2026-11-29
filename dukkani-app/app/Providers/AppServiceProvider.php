@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,6 +31,18 @@ class AppServiceProvider extends ServiceProvider
         // Cap checkout submissions per client IP so a bot cannot flood a store
         // with orders. The GET checkout page is not limited; only the POST.
         RateLimiter::for('checkout', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
+        // Self-serve auth throttles. Routes opt in with `throttle:<name>`.
+        RateLimiter::for('register', fn (Request $request) => Limit::perHour(5)->by($request->ip()));
+
+        RateLimiter::for('login', fn (Request $request) => [
+            Limit::perMinute(10)->by($request->ip()),
+            Limit::perMinute(10)->by(Str::lower((string) $request->input('email')).'|'.$request->ip()),
+        ]);
+
+        RateLimiter::for('forgot-password', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('reset-password', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('verification-resend', fn (Request $request) => Limit::perMinute(3)->by($request->user()?->id ?: $request->ip()));
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

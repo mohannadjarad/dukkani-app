@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\DB;
  * Creates a store together with its owner login and default opening hours.
  * Shared by the `dukkani:store:create` command and the admin panel so both
  * paths produce exactly the same starting state.
+ *
+ * The flags exist for the self-serve path: admin/CLI creation keeps the
+ * defaults (verified and onboarded), while public signup passes false for
+ * both and lets the onboarding flow finish the job later.
  */
 class StoreProvisioner
 {
@@ -20,28 +24,40 @@ class StoreProvisioner
      * @param  array{store_name: string, slug: string, owner_name: string, email: string, password: string, phone: string, whatsapp?: string|null, city: string, currency: string, country_code: string, timezone: string}  $data
      * @return array{0: User, 1: Store}
      */
-    public function create(array $data, bool $startTrial = true): array
-    {
-        [$user, $store] = DB::transaction(function () use ($data): array {
-            $user = User::create([
+    public function create(
+        array $data,
+        bool $startTrial = true,
+        bool $verified = true,
+        bool $onboardingCompleted = true,
+    ): array {
+        [$user, $store] = DB::transaction(function () use ($data, $verified, $onboardingCompleted): array {
+            $user = new User([
                 'name' => $data['owner_name'],
                 'email' => $data['email'],
                 'password' => $data['password'],
-                'email_verified_at' => now(),
             ]);
+
+            // Kept out of $fillable so a request payload can never mark an
+            // account as verified; only the provisioner decides this.
+            $user->email_verified_at = $verified ? now() : null;
+            $user->save();
+
+            // A seller who signs up without a separate WhatsApp number should
+            // still get a working "chat with the store" link.
+            $whatsapp = filled($data['whatsapp'] ?? null) ? $data['whatsapp'] : $data['phone'];
 
             $store = Store::create([
                 'owner_id' => $user->id,
                 'name' => $data['store_name'],
                 'slug' => $data['slug'],
                 'phone' => $data['phone'],
-                'whatsapp' => $data['whatsapp'] ?? null,
+                'whatsapp' => $whatsapp,
                 'city' => $data['city'],
                 'currency' => $data['currency'],
                 'country_code' => $data['country_code'],
                 'timezone' => $data['timezone'],
                 'status' => 'active',
-                'onboarding_completed_at' => now(),
+                'onboarding_completed_at' => $onboardingCompleted ? now() : null,
             ]);
 
             $this->createDefaultHours($store);

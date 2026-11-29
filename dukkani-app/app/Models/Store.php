@@ -21,7 +21,7 @@ class Store extends Model
         'currency', 'country_code', 'delivery_fee_fils', 'pickup_enabled',
         'delivery_enabled', 'lead_time_hours', 'bank_name', 'bank_account_name',
         'bank_iban', 'timezone',
-        'status', 'onboarding_completed_at',
+        'status', 'onboarding_completed_at', 'shared_at',
         'plan', 'plan_expires_at', 'is_trial', 'order_limit_override', 'first_paid_at',
     ];
 
@@ -33,6 +33,7 @@ class Store extends Model
             'delivery_enabled' => 'boolean',
             'lead_time_hours' => 'integer',
             'onboarding_completed_at' => 'datetime',
+            'shared_at' => 'datetime',
             'plan_expires_at' => 'datetime',
             'is_trial' => 'boolean',
             'order_limit_override' => 'integer',
