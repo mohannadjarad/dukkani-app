@@ -68,6 +68,34 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Self-Serve Registration
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, public registration, password recovery, and the onboarding
+    | flow are available. Keep this off until the launch checklist is complete.
+    |
+    */
+
+    'self_serve' => (bool) env('SELF_SERVE', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reserved Store Slugs
+    |--------------------------------------------------------------------------
+    |
+    | Slugs a seller may not claim because they collide with platform routes or
+    | infrastructure paths.
+    |
+    */
+
+    'reserved_slugs' => [
+        'admin', 'dashboard', 'login', 'register', 'logout', 's', 'api',
+        'orders', 'up', 'storage', 'build', 'images', 'terms', 'privacy',
+        'support', 'pricing', 'app', 'www', 'mail', 'assets', 'vendor',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Default Currency
     |--------------------------------------------------------------------------
     |
