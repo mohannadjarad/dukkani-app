@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Auth\DemoLoginController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Dashboard\AnalyticsController;
 use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DashboardController;
@@ -69,6 +70,13 @@ Route::prefix('s/{store:slug}')->name('storefront.')->middleware('store.active')
 });
 
 Route::get('/orders/{order:public_token}', [OrderTrackingController::class, 'show'])->name('track.show');
+
+Route::middleware(['self-serve', 'guest'])->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware('throttle:register')
+        ->name('register.store');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
