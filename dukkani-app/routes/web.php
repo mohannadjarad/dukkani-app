@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\Auth\DemoLoginController;
+use App\Http\Controllers\Auth\EmailVerificationController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Dashboard\AnalyticsController;
 use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DashboardController;
@@ -81,12 +84,34 @@ Route::middleware(['self-serve', 'guest'])->group(function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+
+    // Recovery stays available even when self-serve is off, so existing
+    // sellers can always get back into their account.
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])
+        ->middleware('throttle:forgot-password')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [ResetPasswordController::class, 'store'])
+        ->middleware('throttle:reset-password')
+        ->name('password.store');
+
     if (config('app.demo_mode')) {
         Route::post('/demo-login', DemoLoginController::class)->name('demo-login');
     }
 });
 
 Route::middleware('auth')->group(function () {
+    // Non-blocking email verification: the notice and resend are available,
+    // but no `verified` middleware guards the dashboard or the storefront.
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware('signed')
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:verification-resend')
+        ->name('verification.send');
+
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/dashboard/analytics', AnalyticsController::class)
         ->name('analytics.index')

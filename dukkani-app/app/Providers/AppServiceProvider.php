@@ -2,9 +2,14 @@
 
 namespace App\Providers;
 
+use App\Listeners\SendNewStoreAlert;
+use App\Listeners\SendVerificationEmail;
+use App\Listeners\SendWelcomeEmail;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -43,6 +48,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('forgot-password', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('reset-password', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('verification-resend', fn (Request $request) => Limit::perMinute(3)->by($request->user()?->id ?: $request->ip()));
+
+        // Self-serve signup emails. Each listener catches its own failure so
+        // one bad message cannot stop the others or the signup itself.
+        Event::listen(Registered::class, SendWelcomeEmail::class);
+        Event::listen(Registered::class, SendVerificationEmail::class);
+        Event::listen(Registered::class, SendNewStoreAlert::class);
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

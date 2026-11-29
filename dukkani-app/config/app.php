@@ -80,6 +80,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Alert Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Where new-store alerts are sent. Falls back to the mail "from" address
+    | when empty, so local development still has somewhere to send them.
+    |
+    */
+
+    'admin_email' => env('ADMIN_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Reserved Store Slugs
     |--------------------------------------------------------------------------
     |

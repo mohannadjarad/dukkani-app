@@ -56,9 +56,9 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        // The welcome and verification emails are added with the email work.
-        // Dispatching the event here keeps that wiring in one place, while the
-        // try/catch guarantees a mail outage never undoes a signup whose store
+        // Welcome, verification, and admin-alert emails hang off this event.
+        // Every listener swallows its own mail failure, and the try/catch here
+        // is a second guard so a mail outage never undoes a signup whose store
         // already exists.
         try {
             event(new Registered($user));
