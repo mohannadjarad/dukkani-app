@@ -16,6 +16,8 @@ Each milestone is **independently deployable**. Nothing ships to real sellers un
 2. The feature flag is off in production unless the milestone explicitly says otherwise.
 3. Each milestone ends with a short demo script that a non-technical person can follow.
 4. No milestone starts before its dependencies are done.
+5. Every screen works on old phones: usable from 320px wide, no horizontal
+   overflow, and core flows work without JavaScript.
 
 ---
 
@@ -79,17 +81,17 @@ None needed — infrastructure only. Keep the old URLs working until M6.
 
 ### Tasks
 
-- [ ] Migration: `users.terms_accepted_at`, `users.signup_ip`, `users.signup_source`.
-- [ ] Migration: `stores.shared_at`.
-- [ ] `User` implements `MustVerifyEmail`; add new fields to `$fillable` and casts.
-- [ ] `StoreProvisioner::create()` gains `$verified` and `$onboardingCompleted` flags, defaulting to the current behaviour.
-- [ ] Self-serve path passes `verified: false, onboardingCompleted: false`.
-- [ ] Default `stores.whatsapp` to the store phone when empty.
-- [ ] `config('app.self_serve')` from `SELF_SERVE` env, default `false`.
-- [ ] Reserved-slug list in config.
-- [ ] `StoreSlug` helper: Arabic transliteration, empty fallback (`store-xxxxxx`), collision suffix (`-2`, `-3`).
-- [ ] Fix `/` route: demo → demo store; `DEFAULT_STORE_SLUG` → that store; otherwise → login.
-- [ ] Rate limiters: `register`, `login`, `forgot-password`, `reset-password`, `verification-resend`.
+- [x] Migration: `users.terms_accepted_at`, `users.signup_ip`, `users.signup_source`.
+- [x] Migration: `stores.shared_at`.
+- [x] `User` implements `MustVerifyEmail`; add new fields to `$fillable` and casts.
+- [x] `StoreProvisioner::create()` gains `$verified` and `$onboardingCompleted` flags, defaulting to the current behaviour.
+- [x] Self-serve path passes `verified: false, onboardingCompleted: false`.
+- [x] Default `stores.whatsapp` to the store phone when empty.
+- [x] `config('app.self_serve')` from `SELF_SERVE` env, default `false`.
+- [x] Reserved-slug list in config.
+- [x] `StoreSlug` helper: Arabic transliteration, empty fallback (`store-xxxxxx`), collision suffix (`-2`, `-3`).
+- [x] Fix `/` route: demo → demo store; `DEFAULT_STORE_SLUG` → that store; otherwise → login.
+- [x] Rate limiters: `register`, `login`, `forgot-password`, `reset-password`, `verification-resend`.
 
 ### Files touched
 
@@ -109,14 +111,14 @@ tests/Unit/StoreSlugTest.php
 
 ### Acceptance criteria
 
-- [ ] Full test suite green; no existing test needed changes.
-- [ ] Admin-created store is still verified and onboarded.
-- [ ] Self-serve-created store is unverified, onboarding incomplete, trial active.
-- [ ] `أم عمار للحلويات` produces a non-empty, unique slug.
-- [ ] Two stores named `Amal Bakes` become `amal-bakes` and `amal-bakes-2`.
-- [ ] Reserved slugs (`admin`, `api`, `register`) are rejected.
-- [ ] With `SELF_SERVE` unset, the app behaves exactly as before.
-- [ ] `/` no longer leaks the first active store in multi-store mode.
+- [x] Full test suite green; no existing test needed changes.
+- [x] Admin-created store is still verified and onboarded.
+- [x] Self-serve-created store is unverified, onboarding incomplete, trial active.
+- [x] `أم عمار للحلويات` produces a non-empty, unique slug.
+- [x] Two stores named `Amal Bakes` become `amal-bakes` and `amal-bakes-2`.
+- [x] Reserved slugs (`admin`, `api`, `register`) are rejected.
+- [x] With `SELF_SERVE` unset, the app behaves exactly as before.
+- [x] `/` no longer leaks the first active store in multi-store mode.
 
 ### Demo script
 
@@ -136,16 +138,16 @@ Set `SELF_SERVE=false`; the new columns are additive and harmless.
 
 ### Tasks
 
-- [ ] Routes `GET/POST /register`, `guest` middleware, 404 when self-serve is off or demo mode.
-- [ ] `RegisterController` with validation: name, email, password (min 8, letters + numbers), terms, store name, optional slug, country, city, WhatsApp, honeypot.
-- [ ] Derive currency and timezone from country.
-- [ ] Call `StoreProvisioner` with `verified: false, onboardingCompleted: false`.
-- [ ] Persist `terms_accepted_at`, `signup_ip`, `signup_source`.
-- [ ] Log the user in, regenerate the session, redirect to dashboard with a success flash (M4 will retarget to `/dashboard/welcome`).
-- [ ] View `auth/register.blade.php` — two sections, Arabic, RTL, live slug preview.
-- [ ] Login page: "أنشئي متجرك" link when self-serve is on; "نسيتِ كلمة المرور؟" link.
-- [ ] Demo mode: no register route, no link, optional "هذا عرض تجريبي" banner.
-- [ ] Catch mail failures so a mail outage never blocks signup.
+- [x] Routes `GET/POST /register`, `guest` middleware, 404 when self-serve is off or demo mode.
+- [x] `RegisterController` with validation: name, email, password (min 8, letters + numbers), terms, store name, optional slug, country, city, WhatsApp, honeypot.
+- [x] Derive currency and timezone from country.
+- [x] Call `StoreProvisioner` with `verified: false, onboardingCompleted: false`.
+- [x] Persist `terms_accepted_at`, `signup_ip`, `signup_source`.
+- [x] Log the user in, regenerate the session, redirect to dashboard with a success flash (M4 will retarget to `/dashboard/welcome`).
+- [x] View `auth/register.blade.php` — two sections, Arabic, RTL, live slug preview.
+- [x] Login page: "أنشئي متجرك" link when self-serve is on; "نسيتِ كلمة المرور؟" link.
+- [x] Demo mode: no register route, no link, optional "هذا عرض تجريبي" banner.
+- [x] Catch mail failures so a mail outage never blocks signup.
 
 ### Files touched
 
@@ -160,13 +162,13 @@ tests/Feature/RegistrationTest.php
 
 ### Acceptance criteria
 
-- [ ] Registering creates: user, store, 7 opening hours, active store, 3-day trial.
-- [ ] Seller is logged in and sees the dashboard immediately.
-- [ ] Storefront `/s/{slug}` loads right after signup.
-- [ ] Duplicate email, weak password, missing terms, invalid country, and honeypot are all rejected with Arabic messages.
-- [ ] Sixth signup from one IP within an hour is throttled.
-- [ ] `/register` returns 404 in demo mode and when the flag is off.
-- [ ] A mail failure does not prevent account creation.
+- [x] Registering creates: user, store, 7 opening hours, active store, 3-day trial.
+- [x] Seller is logged in and sees the dashboard immediately.
+- [x] Storefront `/s/{slug}` loads right after signup.
+- [x] Duplicate email, weak password, missing terms, invalid country, and honeypot are all rejected with Arabic messages.
+- [x] Sixth signup from one IP within an hour is throttled.
+- [x] `/register` returns 404 in demo mode and when the flag is off.
+- [x] A mail failure does not prevent account creation.
 
 ### Demo script
 
@@ -187,15 +189,15 @@ Set `SELF_SERVE=false` → routes disappear. Existing accounts unaffected.
 
 ### Tasks
 
-- [ ] Password reset routes and views: `/forgot-password`, `/reset-password/{token}`.
-- [ ] Use Laravel's `Password` facade and the existing `password_reset_tokens` table.
-- [ ] Generic success message for unknown emails (no account enumeration).
-- [ ] WhatsApp fallback line on the reset screens.
-- [ ] Signed verification route + resend endpoint.
-- [ ] Non-blocking banner in the dashboard layout: "أكدي بريدك الإلكتروني" + resend.
-- [ ] Arabic RTL mailables: `WelcomeMail`, `VerifyEmailMail`, `ResetPasswordMail`, `NewStoreMail` (admin).
-- [ ] Send mail **synchronously** — production has no queue worker.
-- [ ] Translate the built-in verification and reset notification templates.
+- [x] Password reset routes and views: `/forgot-password`, `/reset-password/{token}`.
+- [x] Use Laravel's `Password` facade and the existing `password_reset_tokens` table.
+- [x] Generic success message for unknown emails (no account enumeration).
+- [x] WhatsApp fallback line on the reset screens.
+- [x] Signed verification route + resend endpoint.
+- [x] Non-blocking banner in the dashboard layout: "أكدي بريدك الإلكتروني" + resend.
+- [x] Arabic RTL mailables: `WelcomeMail`, `VerifyEmailMail`, `ResetPasswordMail`, `NewStoreMail` (admin).
+- [x] Send mail **synchronously** — production has no queue worker.
+- [x] Translate the built-in verification and reset notification templates.
 
 ### Files touched
 
@@ -217,12 +219,12 @@ tests/Feature/EmailVerificationTest.php
 
 ### Acceptance criteria
 
-- [ ] Reset email arrives, link works, new password logs in, old password fails.
-- [ ] Expired or tampered token shows a friendly Arabic error.
-- [ ] Unknown email returns the same success message as a known one.
-- [ ] Verification link marks the email verified; tampered link fails.
-- [ ] Resend is throttled after 3 attempts per minute.
-- [ ] Unverified sellers can still use the dashboard and storefront.
+- [x] Reset email arrives, link works, new password logs in, old password fails.
+- [x] Expired or tampered token shows a friendly Arabic error.
+- [x] Unknown email returns the same success message as a known one.
+- [x] Verification link marks the email verified; tampered link fails.
+- [x] Resend is throttled after 3 attempts per minute.
+- [x] Unverified sellers can still use the dashboard and storefront.
 - [ ] All four emails render correctly in Gmail mobile (RTL, no broken layout).
 - [ ] New-store alert reaches the owner's inbox with store link and WhatsApp number.
 

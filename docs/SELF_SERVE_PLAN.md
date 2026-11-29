@@ -46,6 +46,27 @@ A new seller can go from the landing page to a **live store with a product and a
 
 ---
 
+## Device support: old phones first
+
+Dukkani must stay usable on the older, low-end phones many sellers actually carry,
+not just current flagships. Treat this as a hard constraint on every screen, not
+a nice-to-have:
+
+- **Small screens:** the layout must work from **320px** wide with no horizontal
+  scrolling. Watch for off-screen elements (honeypots, dropdowns, wide tables)
+  that quietly create page-wide overflow.
+- **No-JS core flows:** login, register, recovery, verification, the dashboard,
+  and checkout must all work without JavaScript. Alpine/JS is progressive
+  enhancement only (live slug preview, password toggle, menus).
+- **Light pages:** avoid heavy JS bundles, large images, and complex animations
+  that stall an older browser. Prefer server-rendered Blade and inline styles.
+- **Readable defaults:** comfortable body text, clear tap targets (~44px), and
+  font fallbacks so Arabic renders even if a web font fails to load.
+- **Test target:** check new screens at **320px and 360px** widths (headless or on
+  a real old device) before calling a milestone done.
+
+---
+
 ## The flow
 
 ```
