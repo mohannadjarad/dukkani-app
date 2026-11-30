@@ -151,6 +151,11 @@ services:
       - key: DEMO_SEED
         value: "false"
 
+      # Self-serve signup (/register + the "أنشئي متجرك مجاناً" link). Requires
+      # DEMO_MODE=false. Enable for the pilot; keep the public launch gated on M6.
+      - key: SELF_SERVE
+        value: "true"
+
       # Root URL target. Set this in the Render dashboard once the first real
       # store exists (for example: amal-bakes).
       - key: DEFAULT_STORE_SLUG
