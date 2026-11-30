@@ -31,51 +31,62 @@ needs env vars — no infrastructure.
 
 ---
 
-## Path A — Email verification (recommended, cheapest)
+## Path A — Email via Brevo (free, recommended)
 
-Email is already wired. To deliver for real you need a domain and a provider.
+Brevo's free plan sends **300 emails/day** — enough for early self-serve — and
+this project uses it. Email is already wired; only env vars change, no code.
 
-### Prerequisites
+### Step 1 — Right now, without a domain (test to yourself)
 
-1. **A domain** (~USD 10–15/year). Any TLD works; `dukkani.jo` is ideal but not
-   required to start. A domain is what lets you authenticate mail — without one
-   you can only send from a provider's shared address.
-2. **A mail provider.** Both have usable free tiers:
-   - **Resend** — free ~100/day, 3,000/month, 3 domains.
-   - **Brevo** — free 300/day.
-3. **DNS access** for SPF, DKIM, and DMARC.
+You can send real mail today without buying anything, as long as the only
+recipient is an address you own.
 
-> Without a domain you can still test to *yourself* only: Resend's
-> `onboarding@resend.dev` delivers to the account owner's address; Brevo lets you
-> verify a single personal sender but cannot sign SPF/DKIM, so it often lands in
-> spam. Fine for a smoke test, not for sellers.
-
-### Steps
-
-1. Add the domain in Resend/Brevo and create the DNS records it shows
-   (SPF `TXT`, DKIM `TXT`/`CNAME`, and a `DMARC` `TXT` such as
-   `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain`).
-2. Wait for the provider to show the domain **verified**.
-3. Create an API key.
-4. Set these env vars on Render (SMTP works with any provider, no package
-   needed):
+1. Create a Brevo account and finish the account validation prompt (Brevo may
+   ask for a phone or anti-abuse check before the first send).
+2. **Senders, Domains & Dedicated IPs → Senders** → add an address you can read
+   (e.g. your Gmail) and confirm it via the email Brevo sends.
+3. **SMTP & API → SMTP** tab → copy the **login** and the **SMTP key**. The key
+   is the password (not your normal account password).
+4. Set these on Render (or in `.env` locally). `APP_URL` stays the
+   `*.onrender.com` URL until the domain exists:
 
    ```dotenv
    APP_URL=https://your-app.onrender.com
    MAIL_MAILER=smtp
-   MAIL_HOST=smtp.resend.com        # or smtp-relay.brevo.com
-   MAIL_PORT=465                    # 465 SSL, or 587 TLS
-   MAIL_USERNAME=resend             # Brevo: your login email
-   MAIL_PASSWORD=re_xxxxxxxxxxxx    # the API key / SMTP key
-   MAIL_FROM_ADDRESS=no-reply@yourdomain
+   MAIL_HOST=smtp-relay.brevo.com
+   MAIL_PORT=587
+   MAIL_SCHEME=null
+   MAIL_USERNAME=your-brevo-login@smtp-brevo.com
+   MAIL_PASSWORD=your-smtp-key
+   MAIL_FROM_ADDRESS=the-sender-you-verified@gmail.com
    MAIL_FROM_NAME="دكّاني"
-   ADMIN_EMAIL=owner@yourdomain     # new-store alerts
+   ADMIN_EMAIL=owner@yourdomain
    ```
 
-   Optional: `composer require resend/resend-laravel` lets you use
-   `MAIL_MAILER=resend` with `RESEND_API_KEY` instead of SMTP.
-5. Send a test to a Gmail **and** an Outlook address, and score it at
-   mail-tester.com (target **9+/10**). Fix DMARC/SPF if it is lower.
+   Port 587 with STARTTLS is Brevo's default. If it refuses the connection, try
+   `MAIL_PORT=465` with `MAIL_SCHEME=smtps`.
+
+5. Send a test to yourself and confirm it lands in the inbox, not spam.
+
+> **Deliverability caveat:** a free sender (gmail.com, outlook.com, …) cannot be
+> authenticated with SPF/DKIM, so mail to *other* people — real sellers — may go
+> to spam. Sending to yourself is fine for a smoke test; do not use a free sender
+> for real signups.
+
+### Step 2 — When the first subscriber arrives (do this once)
+
+1. Buy the domain.
+2. **Senders, Domains & Dedicated IPs → Domains** → add the domain. Brevo shows
+   **SPF**, **DKIM**, and **DMARC** records — add each at your DNS provider
+   (DMARC e.g. `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain`).
+3. Wait until Brevo marks the domain **authenticated**.
+4. Change `MAIL_FROM_ADDRESS` to `no-reply@yourdomain` and `ADMIN_EMAIL` to the
+   owner's real inbox.
+5. Send a test to a Gmail **and** an Outlook address and score it at
+   mail-tester.com (target **9+/10**). Fix SPF/DKIM/DMARC if it is lower.
+
+Brevo's menu names shift occasionally; the values above are what matter —
+`smtp-relay.brevo.com`, port 587, the SMTP login, and the SMTP key.
 
 ### Email *OTP* (a 6-digit code) instead of a link
 
@@ -140,9 +151,11 @@ button.
 
 ## Recommendation
 
-1. **Now:** keep `MAIL_MAILER=log` while building dark — no cost, no domain.
-2. **First subscriber:** do Path A (domain + Resend/Brevo). That is the whole
-   "M0" list and it makes every existing email real. No code changes needed.
+1. **Now:** keep `MAIL_MAILER=log` while building dark — no cost, no domain. Or
+   set up Brevo's free sender (Path A, Step 1) to test real mail to yourself.
+2. **First subscriber:** finish Path A (buy the domain, authenticate it in Brevo,
+   switch `MAIL_FROM_ADDRESS`). That is the whole "M0" list and it makes every
+   existing email real. No code changes needed.
 3. **Only if sellers ask for it:** add WhatsApp OTP (Path B). It is the most
    expensive and slowest to switch on, and email already covers verification and
    recovery.

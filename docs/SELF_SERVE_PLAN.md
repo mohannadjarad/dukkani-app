@@ -97,7 +97,7 @@ These are not code, but launch is blocked without them:
 1. **Domain** — buy `dukkani.jo`, or `dukkani.app` if `.jo` is unavailable/expensive.
 2. **DNS** — landing on Netlify at root, app on Render at `app.` subdomain.
 3. **Render paid instance** (~$7/month) — free tier sleeps and cold-starts; paying sellers will not accept that.
-4. **Email provider** — Resend or Brevo. Configure SPF, DKIM, DMARC for the domain. Test with mail-tester.com.
+4. **Email provider** — **Brevo** (free 300/day). Configure SPF, DKIM, DMARC for the domain. Test with mail-tester.com. See [`ENABLE_VERIFICATION.md`](./ENABLE_VERIFICATION.md).
 5. **Set `APP_URL`** to the new app URL. Password-reset and verification links depend on it.
 6. **Update the landing page CTA** — replace the waitlist as the primary action with "أنشئي متجرك مجاناً" → `/register`. Keep WhatsApp as secondary.
 
