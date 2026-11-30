@@ -6,6 +6,24 @@
     <meta name="theme-color" content="#f8f3ea">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="{{ $store->tagline ?? $store->name }}">
+    @php
+        // Store links travel through WhatsApp and Instagram. Without these the
+        // preview is blank, which looks broken and suppresses clicks.
+        $ogTitle = $store->name;
+        $ogDescription = $store->tagline ?: ($store->description ?: $store->name);
+        $ogImage = $store->coverUrl() ?: ($store->logoUrl() ?: asset('pwa/icon-192.png'));
+        $ogUrl = route('storefront.home', $store);
+    @endphp
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $brandName }}">
+    <meta property="og:title" content="{{ $ogTitle }}">
+    <meta property="og:description" content="{{ $ogDescription }}">
+    <meta property="og:url" content="{{ $ogUrl }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
+    <meta name="twitter:description" content="{{ $ogDescription }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <title>@yield('title', $store->name) — {{ $store->name }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
@@ -178,7 +196,7 @@
                 @if (config('app.demo_mode'))
                     <span>عرض تجريبي من دكّاني • بيانات وهمية ولا مدفوعات أو رسائل حقيقية</span>
                 @else
-                    <span>مدعوم بواسطة دكّاني</span>
+                    <a href="{{ rtrim(config('app.landing_url'), '/') }}?utm_source=storefront&utm_medium=footer&utm_campaign=powered_by" target="_blank" rel="noopener" class="transition hover:text-brand">مدعوم بواسطة دكّاني</a>
                 @endif
             </div>
         </div>

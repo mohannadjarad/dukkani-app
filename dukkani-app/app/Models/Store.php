@@ -21,7 +21,7 @@ class Store extends Model
         'currency', 'country_code', 'delivery_fee_fils', 'pickup_enabled',
         'delivery_enabled', 'lead_time_hours', 'bank_name', 'bank_account_name',
         'bank_iban', 'timezone',
-        'status', 'onboarding_completed_at',
+        'status', 'onboarding_completed_at', 'shared_at',
         'plan', 'plan_expires_at', 'is_trial', 'order_limit_override', 'first_paid_at',
     ];
 
@@ -33,6 +33,7 @@ class Store extends Model
             'delivery_enabled' => 'boolean',
             'lead_time_hours' => 'integer',
             'onboarding_completed_at' => 'datetime',
+            'shared_at' => 'datetime',
             'plan_expires_at' => 'datetime',
             'is_trial' => 'boolean',
             'order_limit_override' => 'integer',
@@ -215,5 +216,42 @@ class Store extends Model
     public function activeProducts(): HasMany
     {
         return $this->products()->where('is_active', true);
+    }
+
+    /** Whether the storefront already has at least one product. */
+    public function hasProducts(): bool
+    {
+        return $this->products()->exists();
+    }
+
+    /** Onboarding is done only once a product exists and the link was shared. */
+    public function onboardingComplete(): bool
+    {
+        return $this->onboarding_completed_at !== null;
+    }
+
+    /**
+     * The seller copied or shared her store link for the first time. Stamps
+     * shared_at once, then finishes onboarding when a product already exists.
+     */
+    public function markLinkShared(): void
+    {
+        if ($this->shared_at === null) {
+            $this->forceFill(['shared_at' => now()])->save();
+        }
+
+        $this->finishOnboardingIfReady();
+    }
+
+    /**
+     * Finish onboarding the moment both halves exist — a product and a shared
+     * link — and never before. Both actions call this so the order does not
+     * matter: add a product first or share first, the store completes either way.
+     */
+    public function finishOnboardingIfReady(): void
+    {
+        if ($this->onboarding_completed_at === null && $this->hasProducts() && $this->shared_at !== null) {
+            $this->forceFill(['onboarding_completed_at' => now()])->save();
+        }
     }
 }

@@ -35,6 +35,12 @@
         </div>
     </div>
 
+    @if (! $store->onboardingComplete())
+        @include('dashboard.partials.onboarding-progress', ['store' => $store])
+    @elseif (! $store->orders()->exists())
+        @include('dashboard.partials.share-card', ['store' => $store])
+    @endif
+
     <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="card card-hover p-5">
             <div class="flex items-start justify-between">

@@ -1,4 +1,4 @@
-# OS / editor junk
+﻿# OS / editor junk
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -11,6 +11,9 @@ desktop.ini
 # Local build artifacts
 *.zip
 *.log
+
+# Node dependencies (social reel kits)
+node_modules/
 
 # Local PHP extension build (platform-specific binaries)
 .php-ext/

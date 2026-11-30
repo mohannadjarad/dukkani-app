@@ -16,6 +16,12 @@
         <div>
             <h1 class="font-display text-[2rem] font-bold leading-tight text-ink">المتاجر</h1>
             <p class="mt-2 max-w-xl text-sm leading-6 text-muted">أدِر خطط المتاجر، امنح حداً إضافياً للطلبات، أو علّق متجراً مؤقتاً.</p>
+            @if (($summary['recent'] ?? 0) > 0)
+                <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold text-brand-dark">
+                    <span class="size-1.5 rounded-full bg-brand"></span>
+                    {{ $summary['recent'] }} متجر جديد خلال آخر 7 أيام
+                </p>
+            @endif
             <a href="{{ route('admin.stores.create') }}" class="btn-primary btn-sm mt-4">
                 <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                 متجر جديد
@@ -59,6 +65,9 @@
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
                                 <p class="text-sm font-bold text-ink">{{ $store->name }}</p>
+                                @if ($store->created_at && $store->created_at->gte(now()->subDays(7)))
+                                    <span class="rounded-full bg-sage-soft px-2.5 py-0.5 text-[10px] font-bold text-sage">جديد</span>
+                                @endif
                                 <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold {{ $planTone[$row['plan']] ?? 'bg-canvas text-muted' }}">{{ $row['label'] }}</span>
                                 @if ($row['trial'])
                                     <span class="rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold text-[#8a672c]">تجربة</span>

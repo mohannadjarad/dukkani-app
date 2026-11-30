@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
             'plan.feature' => \App\Http\Middleware\EnsurePlanFeature::class,
+            'self-serve' => \App\Http\Middleware\EnsureSelfServe::class,
             'store.active' => \App\Http\Middleware\EnsureStoreActive::class,
         ]);
     })

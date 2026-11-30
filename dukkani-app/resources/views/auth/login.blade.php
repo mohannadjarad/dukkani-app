@@ -92,13 +92,24 @@
                 <input type="checkbox" name="remember" @checked(old('remember', true)) class="size-4 rounded border-line text-brand focus:ring-brand/20">
                 تذكّرني على هذا الجهاز
             </label>
-            <span class="text-[11px] text-muted/60">نسيتِ كلمة المرور؟</span>
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="text-[11px] font-bold text-brand hover:text-brand-dark">نسيتِ كلمة المرور؟</a>
+            @else
+                <span class="text-[11px] text-muted/60">نسيتِ كلمة المرور؟</span>
+            @endif
         </div>
 
         <button type="submit" class="btn-primary mt-2 w-full py-3.5">
             تسجيل الدخول
         </button>
     </form>
+
+    @if (config('app.self_serve') && ! config('app.demo_mode'))
+        <p class="mt-7 text-center text-sm text-muted">
+            ليس لديك حساب؟
+            <a href="{{ route('register') }}" class="font-bold text-brand hover:text-brand-dark">أنشئي متجرك مجاناً</a>
+        </p>
+    @endif
 
     @if (config('app.demo_mode'))
         <div class="mt-7 rounded-2xl border border-line/70 bg-white/50 px-4 py-3 text-center text-[11px] leading-6 text-muted">

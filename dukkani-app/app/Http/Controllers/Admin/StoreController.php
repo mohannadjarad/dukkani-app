@@ -52,6 +52,7 @@ class StoreController extends Controller
                 'trial' => $rows->where('trial', true)->count(),
                 'paid' => $rows->where('unlimited', true)->where('trial', false)->count(),
                 'suspended' => $rows->where('active', false)->count(),
+                'recent' => $stores->where('created_at', '>=', now()->subDays(7))->count(),
             ],
         ]);
     }

@@ -68,6 +68,46 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Self-Serve Registration
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, public registration, password recovery, and the onboarding
+    | flow are available. Keep this off until the launch checklist is complete.
+    |
+    */
+
+    'self_serve' => (bool) env('SELF_SERVE', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Alert Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Where new-store alerts are sent. Falls back to the mail "from" address
+    | when empty, so local development still has somewhere to send them.
+    |
+    */
+
+    'admin_email' => env('ADMIN_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reserved Store Slugs
+    |--------------------------------------------------------------------------
+    |
+    | Slugs a seller may not claim because they collide with platform routes or
+    | infrastructure paths.
+    |
+    */
+
+    'reserved_slugs' => [
+        'admin', 'dashboard', 'login', 'register', 'logout', 's', 'api',
+        'orders', 'up', 'storage', 'build', 'images', 'terms', 'privacy',
+        'support', 'pricing', 'app', 'www', 'mail', 'assets', 'vendor',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Default Currency
     |--------------------------------------------------------------------------
     |
@@ -103,6 +143,18 @@ return [
         '965' => ['name' => 'الكويت', 'currency' => 'KWD', 'timezone' => 'Asia/Kuwait', 'example' => '5123 4567'],
         '968' => ['name' => 'عُمان', 'currency' => 'OMR', 'timezone' => 'Asia/Muscat', 'example' => '9123 4567'],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Landing Page URL
+    |--------------------------------------------------------------------------
+    |
+    | The public marketing site. Used by the storefront "powered by" footer
+    | link, which appends UTM parameters.
+    |
+    */
+
+    'landing_url' => env('LANDING_URL', 'https://dukkani.jo'),
 
     /*
     |--------------------------------------------------------------------------
