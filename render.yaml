@@ -214,8 +214,19 @@ services:
         value: stderr
       - key: LOG_LEVEL
         value: info
+
+      # Email through Brevo's HTTPS API (Render blocks outbound SMTP). Keep
+      # Brevo's IP restriction off: free Render egress IPs are not static.
       - key: MAIL_MAILER
-        value: log
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: Dukkani
+      - key: ADMIN_EMAIL
+        sync: false
       - key: BCRYPT_ROUNDS
         value: "12"
       - key: APP_MAINTENANCE_DRIVER

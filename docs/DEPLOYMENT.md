@@ -104,6 +104,13 @@ prints it.
    | `CLOUDINARY_URL` | Full Cloudinary URL |
    | `DUKKANI_SUPPORT_WHATSAPP` | Platform support number, international format without `+` |
    | `DEFAULT_STORE_SLUG` | Leave blank until the first real store exists, then set it to the store slug |
+   | `BREVO_API_KEY` | Brevo v3 API key (`xkeysib-...`); the blueprint sets `MAIL_MAILER=brevo` |
+   | `MAIL_FROM_ADDRESS` | A sender email verified in Brevo |
+   | `ADMIN_EMAIL` | Inbox that receives new-store alerts |
+
+   Email is sent through Brevo's HTTPS API, not SMTP, because Render blocks
+   outbound SMTP. Keep Brevo's IP restriction off — free Render egress IPs change.
+   See [`ENABLE_VERIFICATION.md`](./ENABLE_VERIFICATION.md).
 
    `DUKKANI_SUPPORT_WHATSAPP` powers the upgrade CTAs and the "store is full"
    page. Until it is set, the buttons fall back to the placeholder in
