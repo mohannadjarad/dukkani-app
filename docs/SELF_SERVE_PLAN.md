@@ -86,6 +86,12 @@ first order → in-app notification + web push
 
 ## Phase 0 — Ops prerequisites (owner, ~half a day)
 
+> **Deferred to the first subscriber (2026-11-30).** No domain and no paid Render
+> instance until a client subscribes. This phase is a **launch gate**, not a build
+> dependency — M1–M5 ship dark without it, on the Render `*.onrender.com` URL with
+> `MAIL_MAILER=log` for internal testers. See
+> [`ENABLE_VERIFICATION.md`](./ENABLE_VERIFICATION.md) for the switch-on steps.
+
 These are not code, but launch is blocked without them:
 
 1. **Domain** — buy `dukkani.jo`, or `dukkani.app` if `.jo` is unavailable/expensive.

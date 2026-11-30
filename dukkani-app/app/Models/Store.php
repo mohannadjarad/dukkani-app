@@ -217,4 +217,41 @@ class Store extends Model
     {
         return $this->products()->where('is_active', true);
     }
+
+    /** Whether the storefront already has at least one product. */
+    public function hasProducts(): bool
+    {
+        return $this->products()->exists();
+    }
+
+    /** Onboarding is done only once a product exists and the link was shared. */
+    public function onboardingComplete(): bool
+    {
+        return $this->onboarding_completed_at !== null;
+    }
+
+    /**
+     * The seller copied or shared her store link for the first time. Stamps
+     * shared_at once, then finishes onboarding when a product already exists.
+     */
+    public function markLinkShared(): void
+    {
+        if ($this->shared_at === null) {
+            $this->forceFill(['shared_at' => now()])->save();
+        }
+
+        $this->finishOnboardingIfReady();
+    }
+
+    /**
+     * Finish onboarding the moment both halves exist — a product and a shared
+     * link — and never before. Both actions call this so the order does not
+     * matter: add a product first or share first, the store completes either way.
+     */
+    public function finishOnboardingIfReady(): void
+    {
+        if ($this->onboarding_completed_at === null && $this->hasProducts() && $this->shared_at !== null) {
+            $this->forceFill(['onboarding_completed_at' => now()])->save();
+        }
+    }
 }

@@ -11,6 +11,7 @@ use App\Http\Controllers\Dashboard\AnalyticsController;
 use App\Http\Controllers\Dashboard\CustomerController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\NotificationController;
+use App\Http\Controllers\Dashboard\OnboardingController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\PushSubscriptionController;
@@ -113,6 +114,13 @@ Route::middleware('auth')->group(function () {
         ->name('verification.send');
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // Onboarding: the first screen after signup. The seller gets her live link,
+    // adds a first product, and shares it. Both actions can finish onboarding.
+    Route::get('/dashboard/welcome', [OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('/dashboard/welcome/product', [OnboardingController::class, 'storeProduct'])->name('onboarding.product');
+    Route::post('/dashboard/welcome/shared', [OnboardingController::class, 'markShared'])->name('onboarding.shared');
+
     Route::get('/dashboard/analytics', AnalyticsController::class)
         ->name('analytics.index')
         ->middleware('plan.feature:analytics');

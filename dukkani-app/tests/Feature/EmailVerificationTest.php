@@ -32,7 +32,7 @@ class EmailVerificationTest extends TestCase
         Mail::fake();
         config(['app.admin_email' => 'owner@dukkani.test']);
 
-        $this->post('/register', $this->payload())->assertRedirect(route('dashboard'));
+        $this->post('/register', $this->payload())->assertRedirect(route('onboarding.show'));
 
         Mail::assertSent(WelcomeMail::class, fn (WelcomeMail $mail) => $mail->hasTo('sara@example.com'));
         Mail::assertSent(VerifyEmailMail::class, fn (VerifyEmailMail $mail) => $mail->hasTo('sara@example.com'));

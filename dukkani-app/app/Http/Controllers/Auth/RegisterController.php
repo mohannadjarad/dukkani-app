@@ -67,7 +67,7 @@ class RegisterController extends Controller
         }
 
         return redirect()
-            ->route('dashboard')
+            ->route('onboarding.show')
             ->with('status', 'تم إنشاء متجر «'.$store->name.'» بنجاح. أهلاً بك في دكّاني!');
     }
 }

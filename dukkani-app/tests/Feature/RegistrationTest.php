@@ -60,7 +60,7 @@ class RegistrationTest extends TestCase
             'country_code' => '970',
             'city' => 'جنين',
             'signup_source' => 'instagram',
-        ]))->assertRedirect(route('dashboard'))
+        ]))->assertRedirect(route('onboarding.show'))
             ->assertSessionHas('status');
 
         $user = User::where('email', 'sara@example.com')->firstOrFail();
@@ -231,7 +231,7 @@ class RegistrationTest extends TestCase
         });
 
         $this->post('/register', $this->payload())
-            ->assertRedirect(route('dashboard'));
+            ->assertRedirect(route('onboarding.show'));
 
         $this->assertDatabaseHas('users', ['email' => 'sara@example.com']);
         $this->assertDatabaseHas('stores', ['slug' => 'amal-bakes']);
@@ -245,7 +245,7 @@ class RegistrationTest extends TestCase
                 'email' => "seller{$i}@example.com",
                 'store_name' => "Store {$i}",
                 'slug' => "store-{$i}",
-            ]))->assertRedirect(route('dashboard'));
+            ]))->assertRedirect(route('onboarding.show'));
 
             $this->post('/logout');
         }
