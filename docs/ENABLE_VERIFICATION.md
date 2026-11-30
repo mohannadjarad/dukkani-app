@@ -66,6 +66,12 @@ recipient is an address you own.
    ```
 
 
+> **Brevo may reject the first call with `401 unrecognised IP`.** If so, open
+> <https://app.brevo.com/security/authorised_ips> and either add the IP it names
+> or turn the restriction off. Render's free tier uses changing egress IPs, so an
+> allowlist will fail there — keep it off (rely on the API key), or use Render's
+> static outbound IPs on a paid plan.
+
 5. Send a test to yourself and confirm it lands in the inbox, not spam:
 
    ```bash
