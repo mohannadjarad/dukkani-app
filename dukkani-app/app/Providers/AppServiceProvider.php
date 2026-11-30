@@ -10,11 +10,13 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoApiTransport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -54,6 +56,12 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Registered::class, SendWelcomeEmail::class);
         Event::listen(Registered::class, SendVerificationEmail::class);
         Event::listen(Registered::class, SendNewStoreAlert::class);
+
+        // Brevo over its HTTPS API, selected with MAIL_MAILER=brevo +
+        // BREVO_API_KEY. Render blocks outbound SMTP (ports 25/465/587) on free
+        // web services, so production cannot send mail over SMTP; this posts to
+        // Brevo's API instead. Local dev can still use plain SMTP.
+        Mail::extend('brevo', fn () => new BrevoApiTransport((string) config('services.brevo.key')));
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

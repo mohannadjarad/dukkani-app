@@ -1,7 +1,7 @@
 # Dukkani — Switching on verification (email or WhatsApp)
 
 **Date:** 2026-11-30
-**Status:** Reference — nothing here is built yet except email link verification.
+**Status:** Reference — email link verification and a Brevo API transport are built; WhatsApp OTP is not.
 **Related:** [`SELF_SERVE_MILESTONES.md`](./SELF_SERVE_MILESTONES.md) (M0, M3, M4)
 
 This answers: *"What do I have to do to activate email OTP or WhatsApp?"*
@@ -21,8 +21,8 @@ WhatsApp option if you decide to.
 | Password reset link | Built | `app/Mail/ResetPasswordMail.php` |
 | Welcome email | Built | `app/Mail/WelcomeMail.php` |
 | New-store alert to owner | Built | `app/Mail/NewStoreMail.php` |
-| Mail transport | `log` (writes to `storage/logs`) | `config/mail.php` |
-| Resend key slot | Present, unused | `config/services.php` |
+| Mail transport | `log` default; `brevo` API transport wired | `config/mail.php`, `AppServiceProvider` |
+| Brevo API key slot | Present, unused | `config/services.php` |
 | WhatsApp / SMS OTP | **Not built** | — |
 | "Confirm your WhatsApp" checklist step | **Dropped in M4** (no OTP yet) | `onboarding/welcome.blade.php` |
 
@@ -34,7 +34,13 @@ needs env vars — no infrastructure.
 ## Path A — Email via Brevo (free, recommended)
 
 Brevo's free plan sends **300 emails/day** — enough for early self-serve — and
-this project uses it. Email is already wired; only env vars change, no code.
+this project uses it. Email is already wired end-to-end; switching on needs only
+env vars.
+
+> **Render blocks outbound SMTP** (ports 25/465/587) on free web services, so the
+> app sends through Brevo's **HTTPS API**, not SMTP. The `brevo` mailer and
+> `symfony/brevo-mailer` are already installed — you only add a key. It behaves
+> the same locally and on Render.
 
 ### Step 1 — Right now, without a domain (test to yourself)
 
@@ -45,28 +51,27 @@ recipient is an address you own.
    ask for a phone or anti-abuse check before the first send).
 2. **Senders, Domains & Dedicated IPs → Senders** → add an address you can read
    (e.g. your Gmail) and confirm it via the email Brevo sends.
-3. **SMTP & API → SMTP** tab → copy the **login** and the **SMTP key**. The key
-   is the password (not your normal account password).
+3. **SMTP & API → API Keys** tab → create a **v3 API key** (it starts with
+   `xkeysib-`). This is the only secret the app needs.
 4. Set these on Render (or in `.env` locally). `APP_URL` stays the
    `*.onrender.com` URL until the domain exists:
 
    ```dotenv
    APP_URL=https://your-app.onrender.com
-   MAIL_MAILER=smtp
-   MAIL_HOST=smtp-relay.brevo.com
-   MAIL_PORT=587
-   MAIL_SCHEME=null
-   MAIL_USERNAME=your-brevo-login@smtp-brevo.com
-   MAIL_PASSWORD=your-smtp-key
+   MAIL_MAILER=brevo
+   BREVO_API_KEY=xkeysib-...
    MAIL_FROM_ADDRESS=the-sender-you-verified@gmail.com
    MAIL_FROM_NAME="دكّاني"
    ADMIN_EMAIL=owner@yourdomain
    ```
 
-   Port 587 with STARTTLS is Brevo's default. If it refuses the connection, try
-   `MAIL_PORT=465` with `MAIL_SCHEME=smtps`.
 
-5. Send a test to yourself and confirm it lands in the inbox, not spam.
+5. Send a test to yourself and confirm it lands in the inbox, not spam:
+
+   ```bash
+   php artisan tinker
+   >>> Mail::raw('test', fn ($m) => $m->to('you@gmail.com')->subject('Dukkani test'));
+   ```
 
 > **Deliverability caveat:** a free sender (gmail.com, outlook.com, …) cannot be
 > authenticated with SPF/DKIM, so mail to *other* people — real sellers — may go
@@ -81,12 +86,14 @@ recipient is an address you own.
    (DMARC e.g. `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain`).
 3. Wait until Brevo marks the domain **authenticated**.
 4. Change `MAIL_FROM_ADDRESS` to `no-reply@yourdomain` and `ADMIN_EMAIL` to the
-   owner's real inbox.
+   owner's real inbox. No code change.
 5. Send a test to a Gmail **and** an Outlook address and score it at
    mail-tester.com (target **9+/10**). Fix SPF/DKIM/DMARC if it is lower.
 
-Brevo's menu names shift occasionally; the values above are what matter —
-`smtp-relay.brevo.com`, port 587, the SMTP login, and the SMTP key.
+> **Prefer SMTP?** It works too, but only off Render — locally or on a host that
+> allows ports 465/587. Set `MAIL_MAILER=smtp`, `MAIL_HOST=smtp-relay.brevo.com`,
+> `MAIL_PORT=587` (`465` + `MAIL_SCHEME=smtps` as a fallback), and the SMTP login +
+> SMTP key from Brevo's **SMTP & API → SMTP** tab. On Render this times out.
 
 ### Email *OTP* (a 6-digit code) instead of a link
 
