@@ -15,7 +15,7 @@
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">منيو {{ $store->name }}</p>
                 <h1 class="mt-2 font-display text-[2.1rem] font-bold leading-tight text-ink sm:text-[2.6rem]">كل ما نخبزه، بين يديك</h1>
                 <p class="mt-2 max-w-xl text-sm leading-7 text-muted">
-                    اختاري ما يناسب مناسبتك، وحددي الحجم والإضافات. كل طلب يُحضّر طازجاً بعد تأكيده — أقل مدة تحضير {{ $store->lead_time_hours }} ساعة.
+                    اختيار ما يناسب المناسبة، وتحديد الحجم والإضافات. كل طلب يُحضّر طازجاً بعد تأكيده — أقل مدة تحضير {{ $store->lead_time_hours }} ساعة.
                 </p>
             </div>
 
@@ -48,7 +48,7 @@
                     <span class="pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-muted/50">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
                     </span>
-                    <input type="search" name="q" value="{{ $search }}" placeholder="ابحثي في المنيو…"
+                    <input type="search" name="q" value="{{ $search }}" placeholder="البحث في المنيو…"
                            class="input py-2.5 ps-10 text-xs" aria-label="بحث في المنيو">
                 </form>
             </div>
@@ -67,11 +67,11 @@
                 </span>
                 <p class="mt-4 font-display text-xl font-bold text-ink">لا توجد نتائج مطابقة</p>
                 <p class="mt-1.5 max-w-sm text-xs leading-6 text-muted">
-                    جرّبي كلمة بحث أخرى أو اختاري تصنيفاً مختلفاً. ونحن جاهزون لأي طلب خاص على واتساب.
+                    تجربة كلمة بحث أخرى أو اختيار تصنيف مختلف. ونحن جاهزون لأي طلب خاص على واتساب.
                 </p>
                 <div class="mt-5 flex flex-wrap justify-center gap-2">
                     <a href="{{ route('storefront.menu', $store) }}" class="btn-secondary btn-sm">عرض المنيو الكامل</a>
-                    <a href="{{ $store->whatsappLink('مرحباً، حابة أستفسر عن منتج معين.') }}" target="_blank" rel="noopener" class="btn-primary btn-sm">اسألي على واتساب</a>
+                    <a href="{{ $store->whatsappLink('مرحباً، أود الاستفسار عن منتج معين.') }}" target="_blank" rel="noopener" class="btn-primary btn-sm">سؤال عبر واتساب</a>
                 </div>
             </div>
         @endif
@@ -80,11 +80,11 @@
     <section class="mx-auto mt-12 max-w-6xl px-5 sm:px-8">
         <div class="flex flex-col items-start justify-between gap-4 rounded-[2.5rem] bg-gradient-to-l from-brand-soft via-gold-soft/60 to-surface p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">لم تجدي ما تبحثين عنه؟</p>
+                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">لم تجد ما تبحث عنه؟</p>
                 <h2 class="mt-2 font-display text-xl font-bold text-ink sm:text-2xl">نصمّم لك طلباً خاصاً على ذوقك.</h2>
                 <p class="mt-1.5 text-[11px] text-muted">كيك مناسبات، بوكس هدايا، أو كميات خاصة للشركات — كلمينا.</p>
             </div>
-            <a href="{{ $store->whatsappLink('مرحباً، حابة أستفسر عن طلب خاص.') }}" target="_blank" rel="noopener" class="btn-primary shrink-0">تواصلي على واتساب</a>
+            <a href="{{ $store->whatsappLink('مرحباً، أود الاستفسار عن طلب خاص.') }}" target="_blank" rel="noopener" class="btn-primary shrink-0">التواصل عبر واتساب</a>
         </div>
     </section>
 @endsection

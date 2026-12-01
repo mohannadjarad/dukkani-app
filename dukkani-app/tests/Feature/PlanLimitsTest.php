@@ -370,8 +370,8 @@ class PlanLimitsTest extends TestCase
         $this->get(route('storefront.checkout.limit', $store))
             ->assertOk()
             ->assertSee('المتجر وصل حده الشهري')
-            ->assertSee('اطلبي عبر واتساب المتجر')
-            ->assertSee('تواصلي مع')
+            ->assertSee('الطلب عبر واتساب المتجر')
+            ->assertSee('التواصل مع')
             ->assertSee('wa.me');
     }
 
@@ -394,7 +394,7 @@ class PlanLimitsTest extends TestCase
             ->assertDontSee('wa.me/20569991081', false);
     }
 
-    public function test_the_dashboard_upgrade_link_uses_the_support_number(): void
+    public function test_the_settings_page_links_to_the_full_upgrade_screen(): void
     {
         config(['plans.support.whatsapp' => '972569991081']);
 
@@ -403,8 +403,13 @@ class PlanLimitsTest extends TestCase
         $this->actingAs($store->owner)
             ->get(route('settings.index', ['tab' => 'plan']))
             ->assertOk()
-            ->assertSee('https://wa.me/972569991081', false)
-            ->assertSee('رقّي عبر واتساب');
+            ->assertSee(route('upgrade'), false)
+            ->assertSee('عرض الخطط والترقية');
+
+        $this->actingAs($store->owner)
+            ->get(route('upgrade'))
+            ->assertOk()
+            ->assertSee('https://wa.me/972569991081', false);
     }
 
     public function test_the_limit_page_redirects_back_when_the_store_can_accept_orders(): void

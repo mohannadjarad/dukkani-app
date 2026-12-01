@@ -18,9 +18,7 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-[#8a672c]">طلبات بلا حدود، وحتى 12 منتجاً. الاشتراك في Starter بيفتح المنتجات بلا حد، وبعد التجربة بيرجع تلقائياً للخطة المجانية (15 طلب و12 منتج).</p>
             </div>
         </div>
-        @if ($upgradeLink)
-            <a href="{{ $upgradeLink }}" target="_blank" rel="noopener" class="btn-secondary btn-sm shrink-0">استفسري عن الترقية</a>
-        @endif
+        <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">عرض الخطط</a>
     </div>
 @elseif ($atLimit)
     <div class="mb-4 flex flex-col gap-3 rounded-2xl border border-danger/25 bg-danger-soft px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -33,9 +31,7 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-danger/80">الطلبات الجديدة محجوبة حالياً وتظهر للعميل رسالة بالتواصل عبر واتساب. الطلبات الحالية ما بتتأثر.</p>
             </div>
         </div>
-        @if ($upgradeLink)
-            <a href="{{ $upgradeLink }}" target="_blank" rel="noopener" class="btn-primary btn-sm shrink-0">واتساب الدعم</a>
-        @endif
+        <a href="{{ route('upgrade') }}" class="btn-primary btn-sm shrink-0">رقّي الخطة</a>
     </div>
 @elseif ($nearLimit)
     <div class="mb-4 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -48,8 +44,6 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-[#8a672c]">باقي {{ $remaining }} {{ $remaining === 1 ? 'طلب' : 'طلبات' }} على الحد. رقّي الخطة قبل ما يوقف استقبال الطلبات.</p>
             </div>
         </div>
-        @if ($upgradeLink)
-            <a href="{{ $upgradeLink }}" target="_blank" rel="noopener" class="btn-secondary btn-sm shrink-0">رقّي الخطة</a>
-        @endif
+        <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">رقّي الخطة</a>
     </div>
 @endif

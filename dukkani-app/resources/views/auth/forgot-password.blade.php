@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'نسيتِ كلمة المرور؟')
+@section('title', 'نسيت كلمة المرور؟')
 
 @section('content')
     <div class="mb-8">
@@ -8,9 +8,9 @@
             <span class="size-1.5 rounded-full bg-brand"></span>
             استعادة الحساب
         </span>
-        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">نسيتِ كلمة المرور؟</h1>
+        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">نسيت كلمة المرور؟</h1>
         <p class="mt-3 text-sm leading-7 text-muted">
-            اكتبي بريدك الإلكتروني، ورح نرسل لك رابطاً لإعادة تعيين كلمة المرور.
+            سيصلك رابط لإعادة تعيين كلمة المرور على بريدك الإلكتروني.
         </p>
     </div>
 
@@ -28,7 +28,8 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4"
+          x-data="{ loading: false }" x-on:pageshow.window="loading = false" @submit="loading = true">
         @csrf
 
         <div>
@@ -37,13 +38,11 @@
                    value="{{ old('email') }}" class="input py-3.5 text-left" placeholder="name@example.com">
         </div>
 
-        <button type="submit" class="btn-primary mt-2 w-full py-3.5">
-            أرسلي رابط إعادة التعيين
-        </button>
+        <x-loading-button label="إرسال رابط إعادة التعيين" loading-label="جارٍ الإرسال…" class="mt-2 w-full py-3.5" />
     </form>
 
     <p class="mt-7 text-center text-sm text-muted">
-        تذكّرتِ كلمة المرور؟
+        تذكّرت كلمة المرور؟
         <a href="{{ route('login') }}" class="font-bold text-brand hover:text-brand-dark">عودة لتسجيل الدخول</a>
     </p>
 

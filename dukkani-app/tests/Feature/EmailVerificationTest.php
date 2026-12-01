@@ -46,7 +46,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user)
             ->get('/email/verify')
             ->assertOk()
-            ->assertSee('تأكيدي بريدك الإلكتروني')
+            ->assertSee('تأكيد البريد الإلكتروني')
             ->assertSee('إعادة إرسال رابط التأكيد');
     }
 
@@ -179,7 +179,7 @@ class EmailVerificationTest extends TestCase
         ]);
 
         $mails = [
-            'welcome' => [new WelcomeMail($user, $store), 'افتحي متجرك'],
+            'welcome' => [new WelcomeMail($user, $store), 'زيارة المتجر'],
             'verify' => [new VerifyEmailMail($user, 'https://app.dukkani.jo/email/verify/1/hash'), 'تأكيد البريد الإلكتروني'],
             'reset' => [new ResetPasswordMail($user, 'https://app.dukkani.jo/reset-password/token'), 'إعادة تعيين كلمة المرور'],
             'new-store' => [new NewStoreMail($user, $store), 'متجر جديد على دكّاني'],

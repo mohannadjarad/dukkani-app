@@ -150,7 +150,7 @@
             <div class="mt-6 rounded-2xl border border-line/70 bg-canvas/60 px-4 py-3">
                 <p class="text-[10px] leading-5 text-muted">
                     <span class="font-bold text-ink">تحليلات أعمق:</span>
-                    <a href="{{ route('analytics.index') }}" class="font-bold text-brand transition hover:text-brand-dark">افتحي صفحة التحليلات</a>
+                    <a href="{{ route('analytics.index') }}" class="font-bold text-brand transition hover:text-brand-dark">فتح صفحة التحليلات</a>
                     لمشاهدة أفضل المنتجات والعملاء وأيام الذروة.
                 </p>
             </div>

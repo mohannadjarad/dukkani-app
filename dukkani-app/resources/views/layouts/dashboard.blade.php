@@ -42,10 +42,6 @@
 
         $planService = app(\App\Services\PlanService::class);
         $planUsage = $store ? $planService->ordersUsage($store) : null;
-        $planSupportNumber = (string) config('plans.support.whatsapp');
-        $planUpgradeLink = ($planSupportNumber && $store)
-            ? \App\Support\Phone::whatsappLink($planSupportNumber, 'مرحباً، بدي أرقّي متجر "'.$store->name.'" من الخطة المجانية.', $store->dialCode())
-            : null;
     @endphp
 
     <div x-show="sidebar" x-transition.opacity class="fixed inset-0 z-40 cursor-pointer bg-ink/40 backdrop-blur-sm lg:hidden" @click="sidebar = false" x-cloak></div>
@@ -241,9 +237,18 @@
                 </div>
             </header>
 
+            <noscript>
+                <nav class="no-scrollbar flex gap-1 overflow-x-auto border-b border-line/70 bg-surface px-5 py-2 sm:px-8 lg:hidden" aria-label="قائمة التنقل">
+                    @foreach ($navItems as $item)
+                        <a href="{{ route($item['route']) }}" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold {{ $item['active'] ? 'bg-brand text-white' : 'text-ink-soft' }}">{{ $item['label'] }}</a>
+                    @endforeach
+                    <a href="{{ route('storefront.home', $store) }}" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">عرض المتجر</a>
+                </nav>
+            </noscript>
+
             <main class="mx-auto w-full max-w-[1440px] flex-1 px-5 py-7 sm:px-8 lg:py-9">
                 @if ($planUsage)
-                    @include('dashboard.partials.plan-banner', ['usage' => $planUsage, 'upgradeLink' => $planUpgradeLink])
+                    @include('dashboard.partials.plan-banner', ['usage' => $planUsage])
                 @endif
 
                 @if (filled(config('webpush.public_key')))
@@ -273,7 +278,7 @@
                             <p class="text-xs font-bold text-ink">لم يتم تأكيد بريدك الإلكتروني</p>
                             <p class="mt-0.5 text-[10px] leading-5 text-muted">
                                 أرسلنا رابطاً إلى <span dir="ltr" class="font-bold">{{ auth()->user()->email }}</span>.
-                                تحققي من صندوق الوارد أو اطلبي رابطاً جديداً.
+                                يمكن التحقق من صندوق الوارد أو طلب رابط جديد.
                             </p>
                         </div>
                         <form method="POST" action="{{ route('verification.send') }}" class="shrink-0">

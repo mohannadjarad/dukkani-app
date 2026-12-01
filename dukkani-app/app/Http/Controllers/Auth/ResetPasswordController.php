@@ -33,9 +33,9 @@ class ResetPasswordController extends Controller
                 'regex:/^(?=.*\p{L})(?=.*\d).+$/u',
             ],
         ], [
-            'email.required' => 'أدخلي بريدك الإلكتروني.',
+            'email.required' => 'البريد الإلكتروني مطلوب.',
             'email.email' => 'صيغة البريد الإلكتروني غير صحيحة.',
-            'password.required' => 'اختاري كلمة مرور جديدة.',
+            'password.required' => 'كلمة مرور جديدة مطلوبة.',
             'password.min' => 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',
             'password.confirmed' => 'كلمتا المرور غير متطابقتين.',
             'password.regex' => 'كلمة المرور يجب أن تحتوي على حرف واحد ورقم واحد على الأقل.',

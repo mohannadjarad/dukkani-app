@@ -35,7 +35,7 @@ class OrderTrackingController extends StorefrontController
         $data = $request->validate([
             'phone' => ['required', 'string', 'max:30'],
         ], [
-            'phone.required' => 'أدخلي رقم الهاتف اللي طلبتِ فيه.',
+            'phone.required' => 'رقم الهاتف المستخدم في الطلب مطلوب.',
             'phone.max' => 'رقم الهاتف طويل كتير.',
         ]);
 
@@ -60,7 +60,7 @@ class OrderTrackingController extends StorefrontController
 
         if ($customers->isEmpty()) {
             return back()
-                ->withErrors(['phone' => 'ما لقينا طلبات بهذا الرقم. تأكدي من الرقم أو راسلي المتجر.'])
+                ->withErrors(['phone' => 'لا توجد طلبات بهذا الرقم. يمكن التحقق من الرقم أو مراسلة المتجر.'])
                 ->withInput();
         }
 
@@ -72,7 +72,7 @@ class OrderTrackingController extends StorefrontController
 
         if ($orders->isEmpty()) {
             return back()
-                ->withErrors(['phone' => 'ما لقينا طلبات بهذا الرقم. تأكدي من الرقم أو راسلي المتجر.'])
+                ->withErrors(['phone' => 'لا توجد طلبات بهذا الرقم. يمكن التحقق من الرقم أو مراسلة المتجر.'])
                 ->withInput();
         }
 

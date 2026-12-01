@@ -260,7 +260,7 @@ class ProductController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:60'],
         ], [
-            'name.required' => 'اكتبي اسم التصنيف.',
+            'name.required' => 'اسم التصنيف مطلوب.',
             'name.min' => 'اسم التصنيف قصير جداً.',
             'name.max' => 'اسم التصنيف طويل جداً.',
         ]);
@@ -313,19 +313,19 @@ class ProductController extends Controller
         ], [
             'name.required' => 'اسم المنتج مطلوب.',
             'name.min' => 'اسم المنتج قصير جداً.',
-            'price.required' => 'أدخلي سعر المنتج.',
+            'price.required' => 'سعر المنتج مطلوب.',
             'price.numeric' => 'السعر يجب أن يكون رقماً.',
             'price.min' => 'السعر يجب أن يكون أكبر من صفر.',
             'image_file.image' => 'الملف المرفوع يجب أن يكون صورة.',
             'image_file.max' => 'حجم الصورة يجب ألا يتجاوز 2 ميغابايت.',
             'options.*.name.required' => 'كل خيار يحتاج اسماً.',
             'options.*.values.required' => 'كل خيار يحتاج قيمة واحدة على الأقل.',
-            'options.*.values.*.value.required' => 'أدخلي قيمة لكل اختيار.',
+            'options.*.values.*.value.required' => 'قيمة كل اختيار مطلوبة.',
             'options.*.values.*.price_delta.numeric' => 'فرق السعر يجب أن يكون رقماً.',
         ]);
 
         if (($data['image_url'] ?? null) && ! preg_match('~^https?://~i', $data['image_url'])) {
-            throw ValidationException::withMessages(['image_url' => 'أدخلي رابط صورة يبدأ بـ http أو https.']);
+            throw ValidationException::withMessages(['image_url' => 'رابط الصورة يجب أن يبدأ بـ http أو https.']);
         }
 
         return $data;

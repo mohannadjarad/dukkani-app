@@ -24,7 +24,7 @@
             <div>
                 <h1 class="font-display text-[2rem] font-bold leading-tight text-ink sm:text-[2.35rem]">المنتجات</h1>
                 <p class="mt-2 max-w-xl text-sm leading-6 text-muted">
-                    أضيفي أصنافك، حدّدي أسعارها وخياراتها، وتحكّمي بما يظهر في متجرك.
+                    إضافة الأصناف، وتحديد أسعارها وخياراتها، والتحكم بما يظهر في المتجر.
                 </p>
             </div>
 
@@ -42,8 +42,8 @@
 
         @if ($atProductLimit)
             <div class="mt-5 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3">
-                <p class="text-xs font-bold text-[#7a5a22]">وصلتِ حد {{ $productLimit }} منتجاً.</p>
-                <p class="mt-0.5 text-[10px] leading-5 text-[#8a672c]">اشتركي في Starter لإضافة منتجات بلا حد، أو احذفي منتجاً لإفساح مجال لمنتج جديد.</p>
+                <p class="text-xs font-bold text-[#7a5a22]">وصل عدد المنتجات إلى حد {{ $productLimit }} منتجاً.</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-[#8a672c]">الاشتراك في Starter يتيح إضافة منتجات بلا حد، أو يمكن حذف منتج لإفساح مجال لمنتج جديد.</p>
             </div>
         @endif
 
@@ -131,7 +131,7 @@
                         </form>
                     </div>
                 @empty
-                    <p class="text-[11px] text-muted">لا توجد تصنيفات بعد — أضيفي الأول أدناه.</p>
+                    <p class="text-[11px] text-muted">لا توجد تصنيفات بعد — إضافة الأول أدناه.</p>
                 @endforelse
             </div>
 
@@ -204,7 +204,7 @@
                     <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 8.3 8.7 4.9 8.7-4.9M12 21v-7.8"/></svg>
                 </span>
                 <p class="mt-4 text-sm font-bold text-ink">{{ $filtersActive ? 'لا توجد منتجات مطابقة' : 'منيوك فارغ بعد' }}</p>
-                <p class="mt-1 text-[11px] text-muted">{{ $filtersActive ? 'جرّبي تغيير الفلاتر أو امسحيها.' : 'أضيفي أول منتج ليظهر في متجرك.' }}</p>
+                <p class="mt-1 text-[11px] text-muted">{{ $filtersActive ? 'تجربة تغيير الفلاتر أو مسحها.' : 'إضافة أول منتج ليظهر في المتجر.' }}</p>
                 <div class="mt-5 flex flex-wrap justify-center gap-2">
                     @if ($filtersActive)
                         <a href="{{ route('products.index') }}" class="btn-secondary btn-sm">مسح الفلاتر</a>

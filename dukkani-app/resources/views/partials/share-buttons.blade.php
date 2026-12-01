@@ -26,6 +26,6 @@
     <form method="POST" action="{{ route('onboarding.shared') }}" target="_blank">
         @csrf
         <input type="hidden" name="next" value="{{ $whatsappShareUrl }}">
-        <button type="submit" class="btn-secondary btn-sm w-full">شاركي على واتساب</button>
+        <button type="submit" class="btn-secondary btn-sm w-full">مشاركة على واتساب</button>
     </form>
 </div>

@@ -32,7 +32,7 @@ class RegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('متجرك يبدأ من هنا')
             ->assertSee('اسم المتجر')
-            ->assertSee('أنشئي متجري مجاناً');
+            ->assertSee('إنشاء متجر مجاني');
     }
 
     public function test_registration_is_not_found_when_self_serve_is_off(): void
@@ -261,7 +261,7 @@ class RegistrationTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('أنشئي متجرك')
+            ->assertSee('إنشاء متجر مجاني')
             ->assertSee(route('register'), false);
     }
 
@@ -271,7 +271,7 @@ class RegistrationTest extends TestCase
 
         $this->get('/login')
             ->assertOk()
-            ->assertDontSee('أنشئي متجرك');
+            ->assertDontSee('إنشاء متجر مجاني');
     }
 
     public function test_authenticated_sellers_are_redirected_away_from_registration(): void

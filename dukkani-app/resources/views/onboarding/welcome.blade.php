@@ -6,8 +6,8 @@
 @section('content')
     @php
         $steps = [
-            ['done' => $hasProduct, 'label' => 'أضيفي أول منتج'],
-            ['done' => $linkShared, 'label' => 'شاركي رابط المتجر'],
+            ['done' => $hasProduct, 'label' => 'إضافة أول منتج'],
+            ['done' => $linkShared, 'label' => 'مشاركة رابط المتجر'],
         ];
         $doneCount = collect($steps)->where('done', true)->count();
         $percent = (int) round($doneCount / count($steps) * 100);
@@ -21,7 +21,7 @@
                 متجرك جاهز يا {{ $firstName }}!
             </h1>
             <p class="mx-auto mt-3 max-w-lg text-sm leading-7 text-muted">
-                صار عندك رابط خاص لمتجر «{{ $store->name }}». باقي خطوتان صغيرتان وتكونين جاهزة لاستقبال أول طلب.
+                أصبح لمتجر «{{ $store->name }}» رابط خاص. باقي خطوتان صغيرتان لاكتمال الجاهزية لاستقبال أول طلب.
             </p>
         </div>
 
@@ -53,7 +53,7 @@
         {{-- Store link + share --}}
         <div class="card mt-4 p-5">
             <p class="text-sm font-bold text-ink">رابط متجرك</p>
-            <p class="mt-1 text-[11px] text-muted">انسخي الرابط أو شاركيه مباشرة على واتساب.</p>
+            <p class="mt-1 text-[11px] text-muted">نسخ الرابط أو مشاركته مباشرة على واتساب.</p>
             @include('partials.share-buttons', [
                 'store' => $store,
                 'storeUrl' => $storeUrl,
@@ -64,9 +64,9 @@
         {{-- First product --}}
         @if (! $hasProduct)
             <div class="card mt-4 p-5">
-                <p class="text-sm font-bold text-ink">أضيفي أول منتج</p>
+                <p class="text-sm font-bold text-ink">إضافة أول منتج</p>
                 <p class="mt-1 text-[11px] leading-5 text-muted">
-                    اكتبي الاسم والسعر — الصورة اختيارية. رح يظهر المنتج مباشرةً في واجهة متجرك.
+                    كتابة الاسم والسعر — الصورة اختيارية. سيظهر المنتج مباشرةً في واجهة المتجر.
                 </p>
 
                 <form method="POST" action="{{ route('onboarding.product') }}" enctype="multipart/form-data" class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -93,7 +93,7 @@
                     </div>
 
                     <div class="sm:col-span-2">
-                        <button type="submit" class="btn-primary w-full py-3">أضيفي المنتج</button>
+                        <button type="submit" class="btn-primary w-full py-3">إضافة المنتج</button>
                     </div>
                 </form>
             </div>
@@ -103,10 +103,10 @@
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                    <p class="text-sm font-bold text-ink">أضفتِ «{{ $firstProduct?->name }}»</p>
-                    <p class="mt-0.5 text-[11px] text-muted">ظاهر الآن في متجرك.</p>
+                    <p class="text-sm font-bold text-ink">تمت إضافة «{{ $firstProduct?->name }}»</p>
+                    <p class="mt-0.5 text-[11px] text-muted">ظاهر الآن في المتجر.</p>
                 </div>
-                <a href="{{ route('storefront.home', $store) }}" target="_blank" rel="noopener" class="btn-secondary btn-sm">شاهدي متجرك</a>
+                <a href="{{ route('storefront.home', $store) }}" target="_blank" rel="noopener" class="btn-secondary btn-sm">عرض المتجر</a>
                 <a href="{{ route('products.create') }}" class="btn-secondary btn-sm">إضافة المزيد</a>
             </div>
         @endif

@@ -6,7 +6,7 @@
     <h1 style="margin:0 0 12px;font-size:21px;line-height:1.6;color:#2b1710;">متجر جديد على دكّاني 🎉</h1>
 
     <p style="margin:0 0 18px;">
-        سجّلت <strong>{{ $owner->name }}</strong> متجراً جديداً عبر التسجيل الذاتي.
+        تم تسجيل متجر جديد عبر التسجيل الذاتي باسم <strong>{{ $owner->name }}</strong>.
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
@@ -39,7 +39,7 @@
     </table>
 
     <p style="margin:18px 0 0;">
-        <a href="{{ route('admin.stores.index') }}" style="color:#8e4425;font-weight:bold;">افتحي قائمة المتاجر في لوحة الإدارة</a>
+        <a href="{{ route('admin.stores.index') }}" style="color:#8e4425;font-weight:bold;">فتح قائمة المتاجر في لوحة الإدارة</a>
     </p>
 
     @include('emails.partials.support')

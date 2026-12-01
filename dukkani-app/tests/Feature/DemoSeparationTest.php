@@ -48,13 +48,16 @@ class DemoSeparationTest extends TestCase
         $this->get('/')->assertRedirect(route('storefront.home', ['store' => 'amal-bakes']));
     }
 
-    public function test_root_does_not_leak_the_first_store_outside_demo_mode(): void
+    public function test_root_shows_the_landing_page_without_leaking_the_first_store(): void
     {
         $this->seed(DemoSeeder::class);
 
-        config(['app.demo_mode' => false, 'app.default_store_slug' => null]);
+        config(['app.demo_mode' => false, 'app.default_store_slug' => null, 'app.self_serve' => true]);
 
-        $this->get('/')->assertRedirect(route('login'));
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('إنشاء متجر مجاني')
+            ->assertDontSee('/s/amal-bakes', false);
     }
 
     public function test_storefront_hides_demo_labels_outside_demo_mode(): void

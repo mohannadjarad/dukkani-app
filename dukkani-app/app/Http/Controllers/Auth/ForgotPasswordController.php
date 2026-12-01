@@ -20,7 +20,7 @@ class ForgotPasswordController extends Controller
         $request->validate([
             'email' => ['required', 'string', 'email', 'max:190'],
         ], [
-            'email.required' => 'أدخلي بريدك الإلكتروني.',
+            'email.required' => 'البريد الإلكتروني مطلوب.',
             'email.email' => 'صيغة البريد الإلكتروني غير صحيحة.',
         ]);
 

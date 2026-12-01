@@ -34,7 +34,7 @@
                 تحضير {{ $product->lead_time_hours ?: $store->lead_time_hours }} ساعة
             </span>
             <span class="flex items-center gap-1 text-[11px] font-bold text-brand transition group-hover:gap-2">
-                اطلبي الآن
+                اطلب الآن
                 <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
             </span>
         </div>

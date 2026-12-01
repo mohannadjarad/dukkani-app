@@ -43,7 +43,7 @@
         <div>
             <h1 class="font-display text-[2rem] font-bold leading-tight text-ink sm:text-[2.35rem]">الطلبات</h1>
             <p class="mt-2 max-w-xl text-sm leading-6 text-muted">
-                تابعي كل طلب من لحظة وصوله حتى التسليم، وحرّكي حالته بضغطة واحدة.
+                متابعة كل طلب من لحظة وصوله حتى التسليم، وتحريك حالته بضغطة واحدة.
             </p>
         </div>
 
@@ -269,7 +269,7 @@
                                         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
                                     </span>
                                     <p class="mt-3 text-xs font-bold text-ink">لا توجد طلبات مطابقة</p>
-                                    <p class="mt-1 text-[10px] text-muted">جرّبي تغيير الفلاتر أو مسحها.</p>
+                                    <p class="mt-1 text-[10px] text-muted">تجربة تغيير الفلاتر أو مسحها.</p>
                                 </td>
                             </tr>
                         @endforelse

@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsurePlanFeature;
+use App\Http\Middleware\EnsureSelfServe;
+use App\Http\Middleware\EnsureStoreActive;
+use App\Http\Middleware\SetStoreContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,14 +23,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Apply the resolved store's currency and timezone per request.
         $middleware->web(append: [
-            \App\Http\Middleware\SetStoreContext::class,
+            SetStoreContext::class,
         ]);
 
         $middleware->alias([
-            'admin' => \App\Http\Middleware\EnsureAdmin::class,
-            'plan.feature' => \App\Http\Middleware\EnsurePlanFeature::class,
-            'self-serve' => \App\Http\Middleware\EnsureSelfServe::class,
-            'store.active' => \App\Http\Middleware\EnsureStoreActive::class,
+            'admin' => EnsureAdmin::class,
+            'plan.feature' => EnsurePlanFeature::class,
+            'self-serve' => EnsureSelfServe::class,
+            'store.active' => EnsureStoreActive::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

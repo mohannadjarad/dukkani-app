@@ -235,7 +235,7 @@
                                 ?? ['bank' => 'اسم البنك', 'iban' => 'XX00XXXXXXXXXXXXXXXXXXXXXXX'];
                         @endphp
                         <h3 class="text-[11px] font-bold text-ink">بيانات الحوالة البنكية</h3>
-                        <p class="mt-1 text-[10px] text-muted">تظهر للعميل عند اختيار الحوالة البنكية لتحويل المبلغ كاملاً. لتفعيل الخيار، أدخلي اسم البنك والآيبان على الأقل.</p>
+                        <p class="mt-1 text-[10px] text-muted">تظهر للعميل عند اختيار الحوالة البنكية لتحويل المبلغ كاملاً. لتفعيل الخيار، إدخال اسم البنك والآيبان على الأقل.</p>
 
                         <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
@@ -318,7 +318,7 @@
 
                 <div class="card p-5 sm:p-6">
                     <h2 class="text-sm font-bold text-ink">التواريخ المحظورة</h2>
-                    <p class="mt-1 text-[10px] text-muted">أيام لا تستقبلين فيها طلبات (مناسبات، صيانة، سفر...).</p>
+                    <p class="mt-1 text-[10px] text-muted">أيام لا تُستقبل فيها طلبات (مناسبات، صيانة، سفر...).</p>
 
                     <form method="POST" action="{{ route('settings.blocked.store') }}" class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end">
                         @csrf
@@ -376,7 +376,7 @@
 
                     @if ($planUsage['trial'])
                         <div class="mt-4 rounded-2xl border border-gold/30 bg-gold-soft/70 px-4 py-3 text-[11px] leading-6 text-[#7a5a22]">
-                            🎁 أنتِ على تجربة Starter مجاناً — باقي <span class="font-bold">{{ $planUsage['trial_days'] }}</span> {{ $planUsage['trial_days'] === 1 ? 'يوم' : 'أيام' }}.
+                            🎁 الحساب على تجربة Starter مجاناً — باقي <span class="font-bold">{{ $planUsage['trial_days'] }}</span> {{ $planUsage['trial_days'] === 1 ? 'يوم' : 'أيام' }}.
                             المنتجات محدودة بـ12 خلال التجربة، والاشتراك في Starter بيفتحها بلا حد.
                         </div>
                     @endif
@@ -403,13 +403,13 @@
                         <span class="font-bold text-ink">{{ $planUsage['expires_at']?->translatedFormat('j F Y') ?? 'بلا تاريخ انتهاء' }}</span>
                     </div>
 
-                    @if (! $planUsage['unlimited'] && $upgradeLink)
+                    @if (! $planUsage['unlimited'])
                         <div class="mt-4 flex flex-col items-start justify-between gap-3 rounded-2xl bg-gradient-to-bl from-gold-soft/80 to-brand-soft/50 p-4 sm:flex-row sm:items-center">
                             <div>
                                 <p class="text-[11px] font-bold text-ink">ترقية إلى Starter — بلا حد</p>
                                 <p class="mt-0.5 text-[10px] text-muted">طلبات ومنتجات بلا حد، سجل الزبائن، والتقارير.</p>
                             </div>
-                            <a href="{{ $upgradeLink }}" target="_blank" rel="noopener" class="btn-primary btn-sm shrink-0">رقّي عبر واتساب</a>
+                            <a href="{{ route('upgrade') }}" class="btn-primary btn-sm shrink-0">عرض الخطط والترقية</a>
                         </div>
                     @elseif ($currentPrice)
                         <p class="mt-4 text-[10px] text-muted">
@@ -452,7 +452,7 @@
                         @method('PATCH')
 
                         <h2 class="text-sm font-bold text-ink">كلمة المرور</h2>
-                        <p class="mt-1 text-[10px] text-muted">استخدمي كلمة مرور قوية لا تقل عن 8 أحرف.</p>
+                        <p class="mt-1 text-[10px] text-muted">يُفضّل استخدام كلمة مرور قوية لا تقل عن 8 أحرف.</p>
 
                         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div class="sm:col-span-2">
@@ -485,7 +485,7 @@
         <div class="space-y-4 lg:sticky lg:top-24">
             <div class="card p-5" x-data="{ copied: false }">
                 <h2 class="text-sm font-bold text-ink">رابط متجرك</h2>
-                <p class="mt-1 text-[10px] text-muted">شاركي هذا الرابط في إنستغرام أو واتساب.</p>
+                <p class="mt-1 text-[10px] text-muted">هذا الرابط جاهز للمشاركة في إنستغرام أو واتساب.</p>
 
                 <div class="mt-3 rounded-2xl border border-line bg-canvas/50 px-3 py-2.5">
                     <p class="truncate text-[10px] font-bold text-ink-soft" dir="ltr">{{ $storeUrl }}</p>

@@ -64,7 +64,7 @@
 
                 <div>
                     <label class="label" for="city">المدينة</label>
-                    <input id="city" type="text" name="city" value="{{ old('city', 'عمّان') }}" class="input" maxlength="100" required>
+                    <input id="city" type="text" name="city" value="{{ old('city') }}" class="input" maxlength="100" placeholder="مثال: الرياض" required>
                     @error('city') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
 

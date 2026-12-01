@@ -40,8 +40,8 @@ class CartController extends StorefrontController
             'options.*' => ['nullable', 'integer'],
             'notes' => ['nullable', 'string', 'max:200'],
         ], [
-            'product_id.required' => 'اختاري منتجاً أولاً.',
-            'quantity.required' => 'حددي الكمية.',
+            'product_id.required' => 'يجب اختيار منتج أولاً.',
+            'quantity.required' => 'الكمية مطلوبة.',
             'quantity.min' => 'أقل كمية هي قطعة واحدة.',
             'quantity.max' => 'أقصى كمية للطلب الواحد هي ٢٠ قطعة.',
             'notes.max' => 'الملاحظات طويلة جداً، اختصريها قليلاً.',
@@ -67,7 +67,7 @@ class CartController extends StorefrontController
         $data = $request->validate([
             'quantity' => ['required', 'integer', 'min:0', 'max:20'],
         ], [
-            'quantity.required' => 'حددي الكمية.',
+            'quantity.required' => 'الكمية مطلوبة.',
             'quantity.max' => 'أقصى كمية للطلب الواحد هي ٢٠ قطعة.',
         ]);
 

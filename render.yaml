@@ -156,8 +156,9 @@ services:
       - key: SELF_SERVE
         value: "true"
 
-      # Root URL target. Set this in the Render dashboard once the first real
-      # store exists (for example: amal-bakes).
+      # Root URL target. Leave empty so the root URL shows the landing page.
+      # Set a store slug only for a single-store deployment that wants the
+      # storefront at the root instead.
       - key: DEFAULT_STORE_SLUG
         sync: false
 
@@ -168,6 +169,21 @@ services:
         sync: false
       - key: DUKKANI_SUPPORT_NAME
         value: دعم دكّاني
+
+      # Manual Starter billing details shown on /dashboard/upgrade. Empty
+      # values are hidden until the CliQ/bank account is ready.
+      - key: DUKKANI_CLIQ_ALIAS
+        sync: false
+      - key: DUKKANI_BANK_NAME
+        sync: false
+      - key: DUKKANI_BANK_ACCOUNT_NAME
+        sync: false
+      - key: DUKKANI_BANK_IBAN
+        sync: false
+
+      # Keep true until the terms/privacy draft is reviewed by a lawyer.
+      - key: LEGAL_DRAFT
+        value: "true"
 
       - key: DB_CONNECTION
         value: pgsql

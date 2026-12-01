@@ -99,6 +99,7 @@
                                     <label class="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition hover:border-brand/30 has-[:checked]:border-brand has-[:checked]:bg-brand-soft/40">
                                         <input type="radio" name="options[{{ $option->id }}]" value="{{ $value->id }}"
                                                x-model="selected[{{ $option->id }}]"
+                                               @checked((string) old('options.'.$option->id) === (string) $value->id)
                                                @if ($option->is_required) required @endif
                                                class="mt-0.5 size-4 shrink-0 border-line text-brand focus:ring-brand/20">
                                         <span class="min-w-0 flex-1">
@@ -122,8 +123,8 @@
                             <span class="text-[9px] text-muted/60">اختياري</span>
                         </div>
                         <textarea id="notes" name="notes" rows="2" maxlength="200" x-model="notes"
-                                  class="textarea min-h-20 text-xs" placeholder="مثلاً: كتابة على الكيك، حساسية من المكسرات، وقت مناسب للتوصيل…"></textarea>
-                        <p class="mt-1.5 text-[9px] text-muted/60"><span x-text="200 - notes.length"></span> حرفاً متبقياً</p>
+                                  class="textarea min-h-20 text-xs" placeholder="مثلاً: كتابة على الكيك، حساسية من المكسرات، وقت مناسب للتوصيل…">{{ old('notes') }}</textarea>
+                        <p class="mt-1.5 text-[9px] text-muted/60"><span x-text="200 - notes.length">200</span> حرفاً متبقياً</p>
                     </div>
 
                     <div class="flex flex-col gap-3 rounded-3xl border border-line/80 bg-surface p-4 sm:flex-row sm:items-center">
@@ -133,7 +134,7 @@
                                 <button type="button" @click="qty = Math.max(1, qty - 1)" class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="تقليل الكمية">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
                                 </button>
-                                <input type="number" name="quantity" min="1" max="20" x-model.number="qty"
+                                <input type="number" name="quantity" min="1" max="20" x-model.number="qty" value="{{ old('quantity', 1) }}"
                                        class="w-8 border-0 bg-transparent p-0 text-center text-sm font-bold text-ink focus:ring-0" aria-label="الكمية">
                                 <button type="button" @click="qty = Math.min(20, qty + 1)" class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="زيادة الكمية">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
@@ -144,14 +145,14 @@
                         <button type="submit" class="btn-primary flex-1 justify-between" :disabled="missingRequired">
                             <span class="flex items-center gap-2">
                                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
-                                أضيفي إلى السلة
+                                إضافة إلى السلة
                             </span>
                             <span x-text="money(total)">{{ $product->priceFormatted() }}</span>
                         </button>
                     </div>
 
                     <p x-show="missingRequired" x-cloak class="text-center text-[10px] font-medium text-brand">
-                        اختاري الخيارات المطلوبة أولاً (المعلّمة بـ *).
+                        اختيار الخيارات المطلوبة أولاً (المعلّمة بـ *).
                     </p>
                 </form>
 
@@ -162,7 +163,7 @@
                     </p>
                     <p class="flex items-start gap-2">
                         <svg class="mt-1 size-3.5 shrink-0 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                        لأي حساسية أو طلب خاص، اكتبيها في الملاحظات وسنتواصل معك للتأكيد.
+                        لأي حساسية أو طلب خاص، تُكتب في الملاحظات وسنتواصل معك للتأكيد.
                     </p>
                     <p class="flex items-start gap-2">
                         <svg class="mt-1 size-3.5 shrink-0 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>

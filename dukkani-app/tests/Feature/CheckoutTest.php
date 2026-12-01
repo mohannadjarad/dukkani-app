@@ -45,6 +45,27 @@ class CheckoutTest extends TestCase
             ->assertSee('كيكة العسل واللوز');
     }
 
+    public function test_checkout_links_to_the_privacy_policy_and_terms(): void
+    {
+        $this->addToCart();
+
+        $this->get(route('storefront.checkout', $this->store))
+            ->assertOk()
+            ->assertSee('بإرسال الطلب تتم الموافقة على', false)
+            ->assertSee(route('privacy'), false)
+            ->assertSee(route('terms'), false);
+    }
+
+    public function test_checkout_records_the_consent_timestamp(): void
+    {
+        $this->addToCart();
+
+        $this->post(route('storefront.checkout.store', $this->store), $this->payload())
+            ->assertRedirect();
+
+        $this->assertNotNull(Order::latest('id')->firstOrFail()->consent_at);
+    }
+
     public function test_checkout_offers_a_whatsapp_country_code_selector(): void
     {
         $this->addToCart();
@@ -201,7 +222,7 @@ class CheckoutTest extends TestCase
 
         $this->get(route('track.show', $order->public_token))
             ->assertOk()
-            ->assertSee('حوّلي المبلغ كاملاً')
+            ->assertSee('تحويل المبلغ كاملاً')
             ->assertDontSee('عربون');
     }
 

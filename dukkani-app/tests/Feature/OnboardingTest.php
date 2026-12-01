@@ -24,7 +24,7 @@ class OnboardingTest extends TestCase
             ->assertOk()
             ->assertSee('متجرك جاهز')
             ->assertSee(route('storefront.home', $store), false)
-            ->assertSee('شاركي على واتساب');
+            ->assertSee('مشاركة على واتساب');
     }
 
     public function test_a_guest_is_redirected_to_login(): void
@@ -131,7 +131,7 @@ class OnboardingTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertOk()
-            ->assertSee('شاركي رابط متجرك لتصلك أول طلب');
+            ->assertSee('مشاركة رابط المتجر لوصول أول طلب');
     }
 
     public function test_the_share_card_disappears_after_the_first_order(): void
@@ -161,7 +161,7 @@ class OnboardingTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertOk()
-            ->assertDontSee('شاركي رابط متجرك لتصلك أول طلب');
+            ->assertDontSee('مشاركة رابط المتجر لوصول أول طلب');
     }
 
     public function test_onboarding_data_is_isolated_between_sellers(): void

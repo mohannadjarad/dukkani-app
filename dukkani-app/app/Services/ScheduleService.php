@@ -145,13 +145,13 @@ class ScheduleService
 
         if ($scheduled->lt($earliest)) {
             throw ValidationException::withMessages([
-                'scheduled_date' => 'أقل مدة تحضير هي '.$this->leadTimeHours($store).' ساعة. اختاري موعداً بعد '.$earliest->translatedFormat('j F، g:i A').'.',
+                'scheduled_date' => 'أقل مدة تحضير هي '.$this->leadTimeHours($store).' ساعة. يجب اختيار موعد بعد '.$earliest->translatedFormat('j F، g:i A').'.',
             ]);
         }
 
         if (in_array($date, $this->blockedDates($store), true)) {
             throw ValidationException::withMessages([
-                'scheduled_date' => 'المتجر مغلق في هذا التاريخ. اختاري يوماً آخر.',
+                'scheduled_date' => 'المتجر مغلق في هذا التاريخ. يجب اختيار يوم آخر.',
             ]);
         }
 
@@ -159,7 +159,7 @@ class ScheduleService
 
         if ($dayHours['closed']) {
             throw ValidationException::withMessages([
-                'scheduled_date' => 'المتجر مغلق في هذا اليوم من الأسبوع. اختاري يوماً آخر.',
+                'scheduled_date' => 'المتجر مغلق في هذا اليوم من الأسبوع. يجب اختيار يوم آخر.',
             ]);
         }
 

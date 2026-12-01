@@ -26,7 +26,7 @@ class CheckoutController extends StorefrontController
         if ($items->isEmpty()) {
             return redirect()
                 ->route('storefront.menu', $store)
-                ->with('status', 'سلتك فارغة. اختاري شيئاً حلوًا أولاً.');
+                ->with('status', 'السلة فارغة. يمكن الاختيار من المنيو أولاً.');
         }
 
         $store->load('hours');
@@ -73,7 +73,7 @@ class CheckoutController extends StorefrontController
         if ($this->cart->isEmpty($store)) {
             return redirect()
                 ->route('storefront.menu', $store)
-                ->with('status', 'سلتك فارغة. اختاري شيئاً حلوًا أولاً.');
+                ->with('status', 'السلة فارغة. يمكن الاختيار من المنيو أولاً.');
         }
 
         $data = $request->validate([
@@ -88,22 +88,22 @@ class CheckoutController extends StorefrontController
             'customer_notes' => ['nullable', 'string', 'max:500'],
             'consent' => ['accepted'],
         ], [
-            'name.required' => 'اكتبي اسمك حتى نعرف لمن نجهّز الطلب.',
+            'name.required' => 'الاسم مطلوب لمعرفة لمن يُجهّز الطلب.',
             'name.min' => 'الاسم قصير جداً.',
             'phone.required' => 'رقم الهاتف مطلوب للتواصل وتأكيد الطلب.',
             'phone.regex' => 'رقم الهاتف يحتوي رموزاً غير مسموحة.',
             'phone_country.in' => 'رمز الدولة المختار غير مدعوم.',
-            'fulfillment_type.required' => 'اختاري طريقة الاستلام.',
+            'fulfillment_type.required' => 'طريقة الاستلام مطلوبة.',
             'fulfillment_type.in' => 'طريقة الاستلام غير متاحة.',
             'delivery_address.required_if' => 'عنوان التوصيل مطلوب عند اختيار التوصيل.',
-            'delivery_address.min' => 'اكتبي عنواناً أوضح (المنطقة، الشارع، رقم البناية).',
-            'scheduled_date.required' => 'اختاري تاريخ الاستلام أو التوصيل.',
+            'delivery_address.min' => 'العنوان غير واضح — كتابة المنطقة والشارع ورقم البناية مطلوبة.',
+            'scheduled_date.required' => 'تاريخ الاستلام أو التوصيل مطلوب.',
             'scheduled_date.date_format' => 'صيغة التاريخ غير صحيحة.',
-            'scheduled_time.required' => 'اختاري وقت الاستلام أو التوصيل.',
+            'scheduled_time.required' => 'وقت الاستلام أو التوصيل مطلوب.',
             'scheduled_time.date_format' => 'صيغة الوقت غير صحيحة.',
-            'payment_method.required' => 'اختاري طريقة الدفع.',
+            'payment_method.required' => 'طريقة الدفع مطلوبة.',
             'payment_method.in' => 'طريقة الدفع غير متاحة.',
-            'customer_notes.max' => 'الملاحظات طويلة جداً، اختصريها قليلاً.',
+            'customer_notes.max' => 'الملاحظات طويلة جداً، يلزم اختصارها قليلاً.',
             'consent.accepted' => 'نحتاج موافقتك على استخدام بياناتك لإتمام الطلب.',
         ]);
 
@@ -125,7 +125,7 @@ class CheckoutController extends StorefrontController
 
         return redirect()
             ->route('track.show', $order->public_token)
-            ->with('status', 'وصلنا طلبك! احتفظي برابط المتابعة، أو ارجعي له من «متابعة طلبي» برقم هاتفك.');
+            ->with('status', 'وصل الطلب! الاحتفاظ برابط المتابعة، أو العودة إليه من «متابعة الطلبي» برقم الهاتف.');
     }
 
     /**
@@ -145,8 +145,8 @@ class CheckoutController extends StorefrontController
         return $this->render($store, 'storefront.checkout-limit', [
             'items' => $items,
             'storeMessage' => $lines
-                ? "مرحباً، المتجر وصل حده الشهري وأنا بدي أطلب:\n".$lines
-                : 'مرحباً، بدي أستفسر عن الطلب.',
+                ? "مرحباً، المتجر وصل حده الشهري وأنا أود الطلب:\n".$lines
+                : 'مرحباً، أود الاستفسار عن الطلب.',
             'supportWhatsapp' => (string) config('plans.support.whatsapp'),
             'supportName' => (string) config('plans.support.name'),
         ]);

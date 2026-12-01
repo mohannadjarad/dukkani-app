@@ -80,6 +80,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Legal Pages
+    |--------------------------------------------------------------------------
+    |
+    | The terms and privacy pages ship as a first draft. While this flag is on
+    | they show a small "draft, pending legal review" notice. Set LEGAL_DRAFT
+    | to false once a lawyer has signed off.
+    |
+    */
+
+    'legal_draft' => (bool) env('LEGAL_DRAFT', true),
+
+    // Fixed revision date shown at the top of the terms and privacy pages.
+    'legal_updated_at' => env('LEGAL_UPDATED_AT', '2026-11-30'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Admin Alert Recipient
     |--------------------------------------------------------------------------
     |

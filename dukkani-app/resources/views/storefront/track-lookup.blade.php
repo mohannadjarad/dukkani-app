@@ -22,7 +22,7 @@
                     <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sage">رجوع سريع</p>
                     <h1 class="mt-1.5 font-display text-[1.8rem] font-bold leading-tight text-ink sm:text-[2.2rem]">متابعة طلبي</h1>
                     <p class="mt-1.5 max-w-lg text-xs leading-6 text-muted">
-                        ما بحاجة تحفظي رقم الطلب. أدخلي رقم الهاتف اللي طلبتِ فيه، وبنعرضلك طلباتك في {{ $store->name }}.
+                        لا حاجة لحفظ رقم الطلب. كتابة رقم الهاتف المستخدم في الطلب لعرض الطلبات في {{ $store->name }}.
                     </p>
                 </div>
             </div>
@@ -49,7 +49,7 @@
             @error('phone') <p class="field-error">{{ $message }}</p> @enderror
 
             <p class="mt-2.5 text-[10px] leading-5 text-muted/70">
-                استخدمي نفس الرقم اللي أدخلتيه وقت الطلب (مع رمز الدولة +{{ $store->dialCode() }} أو بدونه). بنعرض طلبات هالمتجر بس.
+                يُستخدم نفس الرقم المدخل وقت الطلب (مع رمز الدولة +{{ $store->dialCode() }} أو بدونه). تُعرض طلبات هذا المتجر فقط.
             </p>
         </form>
 
@@ -82,8 +82,8 @@
         @endif
 
         <div class="mt-6 rounded-2xl border border-line/70 bg-surface px-4 py-3 text-[10px] leading-5 text-muted">
-            <span class="font-bold text-ink">ملاحظة:</span> هالصفحة بترجعك لطلبك بأي وقت من نفس الرقم.
-            إذا غيّرتِ رقم هاتفك أو ما طلعلك الطلب، راسلي المتجر على واتساب مع اسمك وموعد الطلب.
+            <span class="font-bold text-ink">ملاحظة:</span> هذه الصفحة تعيد الطلب في أي وقت من نفس الرقم.
+            إذا تغيّر رقم الهاتف أو لم يظهر الطلب، يمكن مراسلة المتجر على واتساب مع الاسم وموعد الطلب.
         </div>
     </section>
 @endsection

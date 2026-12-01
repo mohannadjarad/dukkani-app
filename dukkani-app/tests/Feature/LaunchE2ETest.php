@@ -92,11 +92,11 @@ class LaunchE2ETest extends TestCase
 
         $this->get(route('track.show', $order->public_token))
             ->assertOk()
-            ->assertSee('حوّلي المبلغ كاملاً إلى الحساب البنكي')
+            ->assertSee('تحويل المبلغ كاملاً إلى الحساب البنكي')
             ->assertSee('بنك فلسطين')
             ->assertSee('سارة أحمد')
             ->assertSee('PS92PALS000000000400123456702')
-            ->assertSee('أرسلي صورة التحويل')
+            ->assertSee('إرسال صورة التحويل')
             ->assertDontSee('عربون');
 
         // 3. The owner runs the order through the workflow to delivered.

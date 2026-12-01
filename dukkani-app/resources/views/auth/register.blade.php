@@ -11,11 +11,11 @@
     <div class="mb-8">
         <span class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[11px] font-bold text-brand-dark">
             <span class="size-1.5 rounded-full bg-brand"></span>
-            انضمي إلى دكّاني
+            مرحباً بك في دكّاني
         </span>
         <h1 class="mt-5 font-display text-[2.4rem] font-bold leading-tight text-ink">متجرك يبدأ من هنا</h1>
         <p class="mt-3 text-sm leading-7 text-muted">
-            أنشئي حسابك ومتجرك في خطوة واحدة. ثلاث أيام تجربة كاملة، بدون بطاقة، وبدون أي التزام.
+            إنشاء الحساب والمتجر في خطوة واحدة. {{ (int) config('plans.trial_days', 3) }} أيام تجربة مجانية، بدون بطاقة، وبدون أي التزام.
         </p>
     </div>
 
@@ -28,6 +28,7 @@
 
     <form method="POST" action="{{ route('register.store') }}"
           x-data="{
+              loading: false,
               storeName: @js(old('store_name', '')),
               slug: @js(old('slug', '')),
               slugTouched: @js((bool) old('slug')),
@@ -50,6 +51,8 @@
                   event.target.value = cleaned;
               }
           }"
+          x-on:pageshow.window="loading = false"
+          @submit="loading = true"
           class="space-y-5">
         @csrf
 
@@ -103,7 +106,7 @@
                 <div>
                     <label for="password_confirmation" class="label">تأكيد كلمة المرور</label>
                     <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required
-                           class="input" placeholder="أعيدي كتابة كلمة المرور">
+                           class="input" placeholder="تأكيد كلمة المرور">
                 </div>
             </div>
         </section>
@@ -113,7 +116,7 @@
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-dark">2</span>
                 <div>
                     <h2 class="text-sm font-bold text-ink">متجرك</h2>
-                    <p class="mt-1 text-[11px] leading-5 text-muted">هذا ما ستراه عميلاتك على رابط متجرك.</p>
+                    <p class="mt-1 text-[11px] leading-5 text-muted">هذه معاينة ما يراه العملاء على رابط المتجر.</p>
                 </div>
             </div>
 
@@ -152,7 +155,7 @@
                     <input id="whatsapp" name="whatsapp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" required
                            value="{{ old('whatsapp') }}" :placeholder="examples[country] || '07 9111 1001'"
                            class="input text-left">
-                    <p class="mt-1.5 text-[11px] leading-5 text-muted/80">سيظهر لعميلاتك للتواصل معك وتأكيد الطلبات.</p>
+                    <p class="mt-1.5 text-[11px] leading-5 text-muted/80">سيظهر للعملاء للتواصل مع المتجر وتأكيد الطلبات.</p>
                     @error('whatsapp')
                         <p class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
                     @enderror
@@ -173,7 +176,7 @@
 
                     <div>
                         <label for="city" class="label">المدينة</label>
-                        <input id="city" name="city" type="text" required value="{{ old('city') }}" class="input" placeholder="مثال: عمّان">
+                        <input id="city" name="city" type="text" required value="{{ old('city') }}" class="input" placeholder="مثال: الرياض أو القاهرة">
                         @error('city')
                             <p class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
                         @enderror
@@ -208,16 +211,15 @@
         </div>
 
         <div class="space-y-3 pt-1">
-            <button type="submit" class="btn-primary w-full py-3.5">
-                أنشئي متجري مجاناً
+            <x-loading-button label="إنشاء متجر مجاني" loading-label="جارٍ إنشاء المتجر…" class="w-full py-3.5">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
-            </button>
-            <p class="text-center text-[11px] leading-5 text-muted/80">3 أيام تجربة كاملة، بدون بطاقة. يمكنك تغيير كل شيء لاحقاً.</p>
+            </x-loading-button>
+            <p class="text-center text-[11px] leading-5 text-muted/80">{{ (int) config('plans.trial_days', 3) }} أيام تجربة مجانية، بدون بطاقة. يمكنك تغيير كل شيء لاحقاً.</p>
         </div>
     </form>
 
     <p class="mt-7 text-center text-sm text-muted">
         لديك حساب بالفعل؟
-        <a href="{{ route('login') }}" class="font-bold text-brand hover:text-brand-dark">سجّلي الدخول</a>
+        <a href="{{ route('login') }}" class="font-bold text-brand hover:text-brand-dark">تسجيل الدخول</a>
     </p>
 @endsection

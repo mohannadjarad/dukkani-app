@@ -30,7 +30,7 @@
         <div>
             <h1 class="font-display text-[2rem] font-bold leading-tight text-ink sm:text-[2.35rem]">{{ $isEdit ? 'تعديل المنتج' : 'منتج جديد' }}</h1>
             <p class="mt-2 max-w-xl text-sm leading-6 text-muted">
-                {{ $isEdit ? 'حدّثي التفاصيل أو الخيارات، وسيظهر التغيير فوراً في متجرك.' : 'أضيفي صنفاً جديداً إلى منيوك مع سعره وخياراته.' }}
+                {{ $isEdit ? 'تحديث التفاصيل أو الخيارات، وسيظهر التغيير فوراً في المتجر.' : 'إضافة صنف جديد إلى المنيو مع سعره وخياراته.' }}
             </p>
         </div>
     </div>
@@ -72,7 +72,7 @@
                                 <span class="shrink-0 text-[10px] text-muted/70" dir="ltr">/product/</span>
                                 <input id="slug" type="text" name="slug" value="{{ old('slug', $product?->slug) }}" class="input !py-2.5" dir="ltr" placeholder="honey-almond-cake" maxlength="140">
                             </div>
-                            <p class="mt-1.5 text-[9px] leading-5 text-muted/70">اتركيه فارغاً لتوليده تلقائياً. استخدمي أحرفاً إنجليزية للرابط الأجمل.</p>
+                            <p class="mt-1.5 text-[9px] leading-5 text-muted/70">اتركيه فارغاً لتوليده تلقائياً. يُفضّل استخدام أحرف إنجليزية للرابط الأجمل.</p>
                             @error('slug') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
 
@@ -98,7 +98,7 @@
                             </select>
                             @error('category_id') <p class="field-error">{{ $message }}</p> @enderror
                             @if ($categories->isEmpty())
-                                <p class="mt-1.5 text-[9px] text-muted/70">لا توجد تصنيفات — أضيفيها من صفحة المنتجات.</p>
+                                <p class="mt-1.5 text-[9px] text-muted/70">لا توجد تصنيفات — إضافتها من صفحة المنتجات.</p>
                             @endif
                         </div>
 
@@ -173,7 +173,7 @@
 
                     @if ($optionErrors->isNotEmpty())
                         <div class="mt-4 rounded-2xl border border-danger/20 bg-danger-soft px-4 py-3 text-[10px] leading-5 text-danger">
-                            <p class="font-bold">راجعي الخيارات:</p>
+                            <p class="font-bold">مراجعة الخيارات:</p>
                             <ul class="mt-1 list-inside list-disc space-y-0.5">
                                 @foreach ($optionErrors as $message)
                                     <li>{{ $message }}</li>
@@ -228,7 +228,7 @@
 
                         <div x-show="options.length === 0" class="rounded-2xl border border-dashed border-line bg-canvas/30 px-4 py-8 text-center">
                             <p class="text-[11px] font-bold text-ink-soft">لا توجد خيارات</p>
-                            <p class="mt-1 text-[10px] text-muted">هذا المنتج يُطلب كما هو. أضيفي خياراً إن كان له أحجام أو إضافات.</p>
+                            <p class="mt-1 text-[10px] text-muted">هذا المنتج يُطلب كما هو. إضافة خيار إن كان له أحجام أو إضافات.</p>
                         </div>
                     </div>
 

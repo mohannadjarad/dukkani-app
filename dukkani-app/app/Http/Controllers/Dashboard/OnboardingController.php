@@ -65,10 +65,10 @@ class OnboardingController extends Controller
             'price' => ['required', 'numeric', 'min:0.1', 'max:5000'],
             'image_file' => ['nullable', 'image', 'max:2048'],
         ], [
-            'name.required' => 'اكتبي اسم المنتج.',
+            'name.required' => 'اسم المنتج مطلوب.',
             'name.min' => 'اسم المنتج قصير جداً.',
             'name.max' => 'اسم المنتج طويل جداً.',
-            'price.required' => 'أدخلي سعر المنتج.',
+            'price.required' => 'سعر المنتج مطلوب.',
             'price.numeric' => 'السعر يجب أن يكون رقماً.',
             'price.min' => 'السعر يجب أن يكون أكبر من صفر.',
             'image_file.image' => 'الملف المرفوع يجب أن يكون صورة.',
@@ -125,7 +125,7 @@ class OnboardingController extends Controller
 
         return redirect()
             ->route('onboarding.show')
-            ->with('status', 'تم نسخ رابط متجرك — شاركيه مع عميلاتك.');
+            ->with('status', 'تم نسخ رابط المتجر — جاهز للمشاركة مع العملاء.');
     }
 
     /** Only ever bounce to a real WhatsApp host, never an arbitrary URL. */

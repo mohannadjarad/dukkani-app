@@ -77,6 +77,20 @@ class AdminPanelTest extends TestCase
             ->assertSee('المجانية');
     }
 
+    public function test_the_admin_sees_terms_consent_and_the_signup_source(): void
+    {
+        $this->owner->forceFill([
+            'terms_accepted_at' => now(),
+            'signup_source' => 'instagram/story',
+        ])->save();
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.stores.index'))
+            ->assertOk()
+            ->assertSee('الموافقة على الشروط')
+            ->assertSee('instagram/story');
+    }
+
     public function test_the_admin_can_create_a_store_with_an_owner_login(): void
     {
         $this->actingAs($this->admin)

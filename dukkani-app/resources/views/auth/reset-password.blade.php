@@ -8,9 +8,9 @@
             <span class="size-1.5 rounded-full bg-brand"></span>
             استعادة الحساب
         </span>
-        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">اختاري كلمة مرور جديدة</h1>
+        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">كلمة مرور جديدة</h1>
         <p class="mt-3 text-sm leading-7 text-muted">
-            اكتبي كلمة المرور الجديدة لحسابك في دكّاني.
+            كلمة المرور الجديدة لحسابك في دكّاني.
         </p>
     </div>
 
@@ -21,7 +21,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('password.store') }}" x-data="{ show: false }" class="space-y-4">
+    <form method="POST" action="{{ route('password.store') }}" x-data="{ show: false, loading: false }" x-on:pageshow.window="loading = false" @submit="loading = true" class="space-y-4">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
 
@@ -47,12 +47,10 @@
         <div>
             <label for="password_confirmation" class="label">تأكيد كلمة المرور</label>
             <input id="password_confirmation" name="password_confirmation" :type="show ? 'text' : 'password'" autocomplete="new-password" required
-                   class="input py-3.5" placeholder="أعيدي كتابة كلمة المرور">
+                   class="input py-3.5" placeholder="تأكيد كلمة المرور">
         </div>
 
-        <button type="submit" class="btn-primary mt-2 w-full py-3.5">
-            حفظ كلمة المرور الجديدة
-        </button>
+        <x-loading-button label="حفظ كلمة المرور الجديدة" loading-label="جارٍ الحفظ…" class="mt-2 w-full py-3.5" />
     </form>
 
     <p class="mt-7 text-center text-sm text-muted">

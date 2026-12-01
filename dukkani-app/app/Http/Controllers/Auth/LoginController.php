@@ -26,14 +26,14 @@ class LoginController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'أدخلي البريد الإلكتروني.',
+            'email.required' => 'البريد الإلكتروني مطلوب.',
             'email.email' => 'صيغة البريد الإلكتروني غير صحيحة.',
-            'password.required' => 'أدخلي كلمة المرور.',
+            'password.required' => 'كلمة المرور مطلوبة.',
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => 'بيانات الدخول غير صحيحة. تأكدي من البريد وكلمة المرور.',
+                'email' => 'بيانات الدخول غير صحيحة. التحقق من البريد وكلمة المرور.',
             ]);
         }
 

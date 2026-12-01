@@ -111,7 +111,7 @@
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 15l4-4 3 3 5-6"/></svg>
                         </span>
                         <p class="mt-3 text-xs font-bold text-ink">لا توجد إيرادات مسلّمة في هذه الفترة</p>
-                        <p class="mt-1 text-[10px] text-muted">جرّبي توسيع الفترة أو راجعي الطلبات قيد التنفيذ.</p>
+                        <p class="mt-1 text-[10px] text-muted">تجربة توسيع الفترة أو مراجعة الطلبات قيد التنفيذ.</p>
                     </div>
                 @endif
             </div>
@@ -231,7 +231,7 @@
                 <div class="px-6 pb-8 pt-2">
                     <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">
                         <p class="text-xs font-bold text-ink">لا توجد مبيعات مسلّمة في الفترة</p>
-                        <p class="mt-1 text-[10px] text-muted">جرّبي فترة أطول لمشاهدة أداء منتجاتك.</p>
+                        <p class="mt-1 text-[10px] text-muted">تجربة فترة أطول لمشاهدة أداء المنتجات.</p>
                     </div>
                 </div>
             @endif

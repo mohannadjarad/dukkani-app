@@ -16,32 +16,20 @@ use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\PushSubscriptionController;
 use App\Http\Controllers\Dashboard\SettingsController;
+use App\Http\Controllers\Dashboard\UpgradeController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\ImageProblemController;
 use App\Http\Controllers\Storefront\OrderTrackingController;
 use App\Http\Controllers\Storefront\ShopController;
-use App\Models\Store;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    // The demo deployment always points at its sample store.
-    if (config('app.demo_mode')) {
-        $store = Store::where('status', 'active')->orderBy('id')->first();
-
-        return $store
-            ? redirect()->route('storefront.home', $store)
-            : redirect()->route('login');
-    }
-
-    // Single-store deployments opt into a fixed root store.
-    if ($slug = config('app.default_store_slug')) {
-        return redirect()->route('storefront.home', ['store' => $slug]);
-    }
-
-    // Multi-tenant: never leak the first store to an anonymous visitor.
-    return redirect()->route('login');
-})->name('home');
+// Public marketing pages. The landing screen is the first thing a visitor
+// sees; signup, terms, and privacy all hang off it.
+Route::get('/', [PageController::class, 'landing'])->name('home');
+Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 
 Route::prefix('s/{store:slug}')->name('storefront.')->middleware('store.active')->group(function () {
     Route::get('/', [ShopController::class, 'home'])->name('home');
@@ -114,6 +102,7 @@ Route::middleware('auth')->group(function () {
         ->name('verification.send');
 
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/dashboard/upgrade', [UpgradeController::class, 'show'])->name('upgrade');
 
     // Onboarding: the first screen after signup. The seller gets her live link,
     // adds a first product, and shares it. Both actions can finish onboarding.

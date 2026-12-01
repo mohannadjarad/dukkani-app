@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Store;
 use App\Models\StoreHour;
 use App\Models\User;
+use App\Services\PlanService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -104,7 +105,7 @@ class CreateStoreCommandTest extends TestCase
         $this->assertTrue($store->is_trial);
         $this->assertNotNull($store->plan_expires_at);
         $this->assertTrue($store->plan_expires_at->between(now()->addDays(2), now()->addDays(4)));
-        $this->assertNull(app(\App\Services\PlanService::class)->orderLimit($store));
+        $this->assertNull(app(PlanService::class)->orderLimit($store));
     }
 
     public function test_the_trial_can_be_skipped(): void
@@ -126,6 +127,6 @@ class CreateStoreCommandTest extends TestCase
         $this->assertSame('free', $store->plan);
         $this->assertFalse($store->is_trial);
         $this->assertNull($store->plan_expires_at);
-        $this->assertSame(15, app(\App\Services\PlanService::class)->orderLimit($store));
+        $this->assertSame(15, app(PlanService::class)->orderLimit($store));
     }
 }

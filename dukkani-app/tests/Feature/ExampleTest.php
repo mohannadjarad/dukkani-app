@@ -9,8 +9,13 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_sends_guests_to_the_login_screen_when_no_store_exists(): void
+    public function test_root_shows_the_landing_page_when_no_store_exists(): void
     {
-        $this->get('/')->assertRedirect(route('login'));
+        config(['app.demo_mode' => false, 'app.default_store_slug' => null]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('كيف يعمل')
+            ->assertSee(route('login'), false);
     }
 }

@@ -19,7 +19,7 @@ class PasswordResetTest extends TestCase
     {
         $this->get('/forgot-password')
             ->assertOk()
-            ->assertSee('نسيتِ كلمة المرور؟')
+            ->assertSee('نسيت كلمة المرور؟')
             ->assertSee('واتساب');
     }
 

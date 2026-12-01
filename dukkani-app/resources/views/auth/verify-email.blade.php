@@ -8,11 +8,11 @@
             <span class="size-1.5 rounded-full bg-brand"></span>
             تأكيد الحساب
         </span>
-        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">تأكيدي بريدك الإلكتروني</h1>
+        <h1 class="mt-5 font-display text-[2.2rem] font-bold leading-tight text-ink">تأكيد البريد الإلكتروني</h1>
         <p class="mt-3 text-sm leading-7 text-muted">
             أرسلنا رابط تأكيد إلى
             <span dir="ltr" class="font-bold text-ink-soft">{{ auth()->user()->email }}</span>.
-            افتحي الرسالة واضغطي على الرابط لتأكيد بريدك.
+            يمكن تأكيد البريد بفتح الرسالة والضغط على الرابط.
         </p>
     </div>
 

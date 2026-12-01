@@ -16,9 +16,9 @@
                 <h1 class="mt-2 font-display text-[2.1rem] font-bold leading-tight text-ink sm:text-[2.6rem]">سلة الطلب</h1>
                 <p class="mt-2 text-sm leading-7 text-muted">
                     @if ($items->isEmpty())
-                        سلتك فارغة الآن — اختاري شيئاً حلوًا من المنيو.
+                        السلة فارغة الآن — يمكن الاختيار من المنيو.
                     @else
-                        راجعي طلبك، عدّلي الكميات، وبعدها نكمل بيانات التوصيل أو الاستلام.
+                        مراجعة الطلب، وتعديل الكميات، ثم إكمال بيانات التوصيل أو الاستلام.
                     @endif
                 </p>
             </div>
@@ -36,10 +36,10 @@
                 <span class="flex size-16 items-center justify-center rounded-full bg-canvas text-muted">
                     <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
                 </span>
-                <p class="mt-4 font-display text-xl font-bold text-ink">سلتك فارغة</p>
-                <p class="mt-1.5 max-w-sm text-xs leading-6 text-muted">تصفّحي المنيو واختاري ما يناسب مناسبتك. كل طلب يُحضّر طازجاً بعد تأكيده.</p>
+                <p class="mt-4 font-display text-xl font-bold text-ink">السلة فارغة</p>
+                <p class="mt-1.5 max-w-sm text-xs leading-6 text-muted">المنيو جاهز للتصفح والاختيار حسب المناسبة. كل طلب يُحضّر طازجاً بعد تأكيده.</p>
                 <a href="{{ route('storefront.menu', $store) }}" class="btn-primary mt-5">
-                    تصفّحي المنيو
+                    عرض المنيو
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
                 </a>
             </div>
@@ -92,12 +92,15 @@
                                                 class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="تقليل الكمية">
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
                                         </button>
-                                        <input type="number" name="quantity" min="1" max="20" x-model.number="q" @change="$el.form.requestSubmit()"
+                                        <input type="number" name="quantity" min="1" max="20" x-model.number="q" value="{{ $item['quantity'] }}" @change="$el.form.requestSubmit()"
                                                class="w-8 border-0 bg-transparent p-0 text-center text-xs font-bold text-ink focus:ring-0" aria-label="الكمية">
                                         <button type="button" @click="q = Math.min(20, q + 1); $nextTick(() => $el.form.requestSubmit())"
                                                 class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="زيادة الكمية">
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                                         </button>
+                                        <noscript>
+                                            <button type="submit" class="rounded-full bg-brand px-2.5 py-1 text-[9px] font-bold text-white">تحديث</button>
+                                        </noscript>
                                     </form>
 
                                     <div class="flex items-center gap-3">
@@ -150,7 +153,7 @@
 
                         <a href="{{ route('storefront.menu', $store) }}" class="btn-ghost mt-1 w-full">متابعة التسوق</a>
 
-                        <form method="POST" action="{{ route('storefront.cart.clear', $store) }}" onsubmit="return confirm('هل تريدين تفريغ السلة بالكامل؟')" class="mt-2 text-center">
+                        <form method="POST" action="{{ route('storefront.cart.clear', $store) }}" onsubmit="return confirm('تفريغ السلة بالكامل؟')" class="mt-2 text-center">
                             @csrf
                             <button type="submit" class="text-[10px] font-medium text-muted/60 transition hover:text-danger">تفريغ السلة</button>
                         </form>
@@ -167,7 +170,7 @@
                 <div class="mt-12">
                     <div class="flex items-end justify-between gap-4">
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">أضيفي لطلبك</p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">إضافات لطلبك</p>
                             <h2 class="mt-2 font-display text-2xl font-bold text-ink">اقتراحات سريعة</h2>
                         </div>
                         <a href="{{ route('storefront.menu', $store) }}" class="text-[11px] font-bold text-brand">المنيو الكامل</a>

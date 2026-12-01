@@ -50,7 +50,7 @@
                     <div class="relative flex h-full flex-col justify-between p-10 xl:p-14">
                         <div class="flex justify-end">
                             <span class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-bold text-white/80 backdrop-blur">
-                                صُنع بحب في عمّان
+                                صُنع بحب للمتاجر العربية
                             </span>
                         </div>
 
@@ -66,7 +66,7 @@
                                 <span class="flex size-12 items-center justify-center rounded-full bg-white/10 font-display text-lg font-bold text-white ring-1 ring-white/20">أ</span>
                                 <div>
                                     <p class="text-sm font-bold text-white">أمل العبادي</p>
-                                    <p class="mt-0.5 text-[11px] text-white/55">المؤسسة وبائعة الحلويات</p>
+                                    <p class="mt-0.5 text-[11px] text-white/55">مؤسسة مشروع حلويات منزلي</p>
                                 </div>
                             </div>
                         </div>
@@ -106,14 +106,14 @@
                                 طلباتك ومنتجاتك<br>وعملاؤك في مكان واحد.
                             </p>
                             <p class="mt-5 text-sm leading-7 text-white/65">
-                                لوحة تحكم بسيطة صُممت لأصحاب المشاريع المنزلية: أضيفي منتجاتك، استقبلي الطلبات، وتابعي متجرك من هاتفك.
+                                لوحة تحكم بسيطة صُممت لأصحاب المشاريع المنزلية: إضافة المنتجات، واستقبال الطلبات، ومتابعة المتجر من الهاتف.
                             </p>
                         </div>
 
                         <div class="grid gap-3">
                             <div class="rounded-2xl border border-white/12 bg-white/8 p-4 backdrop-blur-sm">
                                 <p class="text-sm font-bold text-white">متجر جاهز برابط خاص</p>
-                                <p class="mt-1 text-[11px] text-white/55">شاركي رابط متجرك مع عملائك على واتساب.</p>
+                                <p class="mt-1 text-[11px] text-white/55">رابط المتجر جاهز للمشاركة مع العملاء على واتساب.</p>
                             </div>
                             <div class="rounded-2xl border border-white/12 bg-white/8 p-4 backdrop-blur-sm">
                                 <p class="text-sm font-bold text-white">طلبات منظّمة</p>
@@ -121,7 +121,7 @@
                             </div>
                             <div class="rounded-2xl border border-white/12 bg-white/8 p-4 backdrop-blur-sm">
                                 <p class="text-sm font-bold text-white">تقارير شهرية بسيطة</p>
-                                <p class="mt-1 text-[11px] text-white/55">اعرفي أكثر منتجاتك مبيعاً وإيراداتك.</p>
+                                <p class="mt-1 text-[11px] text-white/55">أكثر المنتجات مبيعاً والإيرادات في لمحة.</p>
                             </div>
                         </div>
                     </div>

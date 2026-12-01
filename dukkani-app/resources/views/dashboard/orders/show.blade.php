@@ -94,7 +94,7 @@
                         @endforeach
 
                         @if ($canCancel)
-                            <form method="POST" action="{{ route('orders.status', $order) }}" onsubmit="return confirm('هل تريدين إلغاء الطلب {{ $order->number }}؟')" class="ms-auto">
+                            <form method="POST" action="{{ route('orders.status', $order) }}" onsubmit="return confirm('تأكيد إلغاء الطلب {{ $order->number }}؟')" class="ms-auto">
                                 @csrf
                                 @method('PATCH')
                                 <input type="hidden" name="status" value="{{ OrderStatus::Cancelled->value }}">
@@ -260,7 +260,7 @@
                     @if ($order->payment_method === \App\Enums\PaymentMethod::Cash)
                         تحصّلين المبلغ نقداً عند {{ $isDelivery ? 'التوصيل' : 'الاستلام' }}.
                     @else
-                        تتأكدين من وصول التحويل يدوياً، ثم تنقلين الطلب إلى «مؤكد».
+                        التأكد من وصول التحويل يدوياً، ثم نقل الطلب إلى «مؤكد».
                     @endif
                 </p>
             </div>
@@ -336,7 +336,7 @@
                         <span class="demo-pill !px-2 !py-0.5 !text-[9px]">تجريبي</span>
                     @endif
                 </div>
-                <p class="mt-1.5 text-[10px] leading-5 text-muted">اختاري قالباً ليُفتح واتساب برسالة جاهزة، مع تسجيل الرسالة في سجل الطلب.</p>
+                <p class="mt-1.5 text-[10px] leading-5 text-muted">اختيار قالب ليُفتح واتساب برسالة جاهزة، مع تسجيل الرسالة في سجل الطلب.</p>
 
                 <form id="msg-form-{{ $order->id }}" method="POST" action="{{ route('orders.messages.store', $order) }}" class="hidden">
                     @csrf

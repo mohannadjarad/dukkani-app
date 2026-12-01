@@ -42,6 +42,8 @@ class StoreController extends Controller
             'override' => (int) ($store->order_limit_override ?? 0),
             'expires_at' => $store->plan_expires_at,
             'active' => $store->status === 'active',
+            'signup_source' => $store->owner?->signup_source,
+            'terms_accepted_at' => $store->owner?->terms_accepted_at,
         ]);
 
         return view('admin.stores.index', [
@@ -96,7 +98,7 @@ class StoreController extends Controller
             'password.confirmed' => 'كلمتا المرور غير متطابقتين.',
             'phone.required' => 'رقم الهاتف مطلوب.',
             'city.required' => 'المدينة مطلوبة.',
-            'country_code.in' => 'اختاري دولة من القائمة.',
+            'country_code.in' => 'يجب اختيار دولة من القائمة.',
         ]);
 
         $country = (array) config("app.countries.{$data['country_code']}", []);
@@ -119,7 +121,7 @@ class StoreController extends Controller
             'ends_at' => ['nullable', 'date'],
             'is_trial' => ['nullable', 'boolean'],
         ], [
-            'plan.required' => 'اختاري الخطة.',
+            'plan.required' => 'الخطة مطلوبة.',
             'plan.in' => 'الخطة غير متاحة للبيع حالياً.',
             'months.in' => 'المدة يجب أن تكون 1 أو 3 أو 12 شهراً.',
             'ends_at.date' => 'تاريخ الانتهاء غير صحيح.',
@@ -181,13 +183,13 @@ class StoreController extends Controller
         $data = $request->validate([
             'extend_months' => ['required', 'integer', Rule::in([1, 3, 6, 12])],
         ], [
-            'extend_months.required' => 'اختاري مدة التمديد.',
+            'extend_months.required' => 'مدة التمديد مطلوبة.',
             'extend_months.in' => 'مدة التمديد يجب أن تكون 1 أو 3 أو 6 أو 12 شهراً.',
         ]);
 
         if ($this->plans->storedPlan($store) === 'free') {
             return back()->withErrors([
-                'extend_months' => 'المتجر على الخطة المجانية — فعّلي خطة مدفوعة أو تجربة أولاً.',
+                'extend_months' => 'المتجر على الخطة المجانية — تفعيل خطة مدفوعة أو تجربة أولاً.',
             ]);
         }
 

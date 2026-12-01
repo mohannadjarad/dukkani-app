@@ -74,7 +74,7 @@
                 <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.menu', 'storefront.product') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-white hover:text-ink' }}">المنيو</a>
                 <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.track.lookup', 'track.show') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-white hover:text-ink' }}">متابعة طلبي</a>
                 <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-white hover:text-ink">عن المتجر</a>
-                <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-white hover:text-ink">تواصلي معنا</a>
+                <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-white hover:text-ink">التواصل معنا</a>
             </nav>
 
             <div class="ms-auto flex items-center gap-1.5 sm:gap-2">
@@ -87,7 +87,7 @@
 
                 <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="btn-secondary btn-sm hidden sm:inline-flex">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
-                    {{ auth()->check() ? 'لوحة التحكم' : 'دخول البائعة' }}
+                    {{ auth()->check() ? 'لوحة التحكم' : 'دخول المتجر' }}
                 </a>
 
                 <button class="icon-btn lg:hidden" @click="mobile = !mobile" :aria-expanded="mobile" aria-label="القائمة">
@@ -103,13 +103,25 @@
                 <a href="{{ route('storefront.menu', $store) }}" @click="mobile = false" class="sidebar-link">المنيو</a>
                 <a href="{{ route('storefront.track.lookup', $store) }}" @click="mobile = false" class="sidebar-link">متابعة طلبي</a>
                 <a href="{{ route('storefront.home', $store) }}#about" @click="mobile = false" class="sidebar-link">عن المتجر</a>
-                <a href="{{ route('storefront.home', $store) }}#contact" @click="mobile = false" class="sidebar-link">تواصلي معنا</a>
+                <a href="{{ route('storefront.home', $store) }}#contact" @click="mobile = false" class="sidebar-link">التواصل معنا</a>
                 <div class="my-1 border-t border-line/70"></div>
                 <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" @click="mobile = false" class="btn-secondary mt-1 w-full">
-                    {{ auth()->check() ? 'لوحة التحكم' : 'دخول البائعة' }}
+                    {{ auth()->check() ? 'لوحة التحكم' : 'دخول المتجر' }}
                 </a>
             </nav>
         </div>
+
+        <noscript>
+            <div class="border-t border-line/70 bg-surface lg:hidden">
+                <nav class="mx-auto flex max-w-6xl flex-wrap gap-1 px-5 py-3 sm:px-8" aria-label="قائمة التنقل">
+                    <a href="{{ route('storefront.home', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">الرئيسية</a>
+                    <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">المنيو</a>
+                    <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">متابعة طلبي</a>
+                    <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">عن المتجر</a>
+                    <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">التواصل معنا</a>
+                </nav>
+            </div>
+        </noscript>
     </header>
 
     <main>
@@ -145,7 +157,7 @@
                         <a href="{{ route('storefront.menu', $store) }}" class="transition hover:text-brand">المنيو الكامل</a>
                         <a href="{{ route('storefront.cart', $store) }}" class="transition hover:text-brand">سلة الطلب</a>
                         <a href="{{ route('storefront.track.lookup', $store) }}" class="transition hover:text-brand">متابعة طلبي</a>
-                        <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="transition hover:text-brand">{{ auth()->check() ? 'لوحة التحكم' : 'دخول البائعة' }}</a>
+                        <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="transition hover:text-brand">{{ auth()->check() ? 'لوحة التحكم' : 'دخول المتجر' }}</a>
                     </div>
                 </div>
 
@@ -167,7 +179,7 @@
                 </div>
 
                 <div id="contact">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-muted/60">تواصلي معنا</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-muted/60">التواصل معنا</p>
                     <div class="mt-4 space-y-3 text-xs text-ink-soft">
                         <a href="tel:{{ preg_replace('/\D+/', '', $store->phone) }}" class="flex items-center gap-2.5 transition hover:text-brand">
                             <span class="flex size-8 items-center justify-center rounded-xl bg-canvas text-muted"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></span>

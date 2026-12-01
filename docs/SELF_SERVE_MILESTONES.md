@@ -322,21 +322,23 @@ Flag off hides registration, but the welcome route can stay for existing users. 
 
 ### Tasks
 
-- [ ] Arabic `/terms` and `/privacy` pages (draft, flagged for legal review).
-- [ ] Consent line at checkout: "بإرسال الطلب توافقين على سياسة الخصوصية."
-- [ ] `terms_accepted_at` recorded at signup (already captured in M2; surface it in admin).
-- [ ] Upgrade page: Starter price in store currency, CliQ/bank details, prefilled WhatsApp button.
-- [ ] Explain the ladder: 3-day trial → Free limits → Starter.
-- [ ] Optional: delete store from settings with password confirmation.
-- [ ] UTM capture on `/register` → `signup_source`.
+- [x] Arabic `/terms` and `/privacy` pages (draft, flagged for legal review).
+- [x] Consent line at checkout: "بإرسال الطلب تكون الموافقة على سياسة الخصوصية."
+- [x] `terms_accepted_at` recorded at signup (already captured in M2; surface it in admin).
+- [x] Upgrade page: Starter price in store currency, CliQ/bank details, prefilled WhatsApp button.
+- [x] Explain the ladder: 3-day trial → Free limits → Starter.
+- [ ] Optional: delete store from settings with password confirmation. *(deferred — not needed for the pilot)*
+- [x] UTM capture on `/register` → `signup_source`.
+- [x] App root shows the landing page with signup, terms, and privacy links (demo and single-store redirects preserved).
 
 ### Acceptance criteria
 
-- [ ] Terms and privacy links work from signup and checkout.
-- [ ] Checkout records consent without adding friction.
-- [ ] Upgrade page shows the correct price and a working WhatsApp deep link with the store name.
-- [ ] `signup_source` stores `utm_source` when present.
-- [ ] Deleting a store removes its products, orders, and customers.
+- [x] Terms and privacy links work from signup and checkout.
+- [x] Checkout records consent without adding friction.
+- [x] Upgrade page shows the correct price and a working WhatsApp deep link with the store name.
+- [x] `signup_source` stores `utm_source` when present.
+- [x] `/` shows the landing page with working `/register`, `/terms`, and `/privacy` links at 320px.
+- [ ] Deleting a store removes its products, orders, and customers. *(optional, deferred)*
 
 ### Demo script
 
@@ -350,6 +352,64 @@ Pages are additive. Remove the links if legal review is not ready; signup still 
 
 ---
 
+## M5.1 — Pan-Arab + inclusive Arabic (M5 follow-up)
+
+**Goal:** Dukkani reads naturally to sellers and customers across the 12 supported Arab countries, and never assumes the reader is a woman.
+
+### Scope
+
+- 12 countries: Jordan, Palestine (`970`/`972`), Syria, Lebanon, Egypt, Saudi Arabia, UAE, Qatar, Bahrain, Kuwait, Oman.
+- Arabic-only UI. Country names, currency symbols, phone examples, and legal copy stay Arabic.
+- Marketing, auth, dashboard, storefront, emails, validation messages, and legal drafts.
+- Starter pricing for currencies outside JOD/ILS/EGP.
+
+### Copy rules
+
+1. **No feminine-only address.** Avoid feminine imperatives and pronouns such as `أنشئي`, `أضيفي`, `شاركي`, `سجّلي`, `يمكنكِ`, `أنتِ`, `عميلاتك`.
+2. **Prefer masdar / impersonal phrasing.** Use `إنشاء متجر`, `إضافة منتج`, `مشاركة الرابط`, `تسجيل الدخول`, `اختيار الخطة`.
+3. **When a verb is unavoidable, use the unvocalized masculine singular as the neutral form** (e.g. `يمكنك`, `لديك`), never a feminine form.
+4. **Do not assume the customer is a woman either.** Storefront copy uses `السلة`, `الطلب`, `العميل`, `العملاء` — not `عميلات`.
+5. **Keep female testimonials as testimonials**, but never use them as the default voice for the reader.
+6. **Remove Jordan-only defaults** from copy, city placeholders, map fallbacks, and examples.
+
+### Pricing rule
+
+- Starter keeps local prices in JOD (`29`), ILS (`131`), and EGP (`2200`).
+- Every other supported currency falls back to a fixed USD price (`39 USD/month`).
+- Free stays `0`. Pro is roadmap-only and is not sold.
+- The upgrade page shows the currency symbol that matches the amount; a SAR store must not see `29 ر.س`.
+
+### Acceptance criteria
+
+- [x] No feminine-only address remains in `resources/views`, `app/Http`, `app/Services`, or `app/Models` user-facing strings.
+- [x] Storefront works for a male or female customer without gendered copy.
+- [x] Landing, terms, privacy, footer, and emails no longer present the service as Jordan-only.
+- [x] A store in SAR/AED/QAR/KWD/BHD/OMR/SYP/LBP sees the USD fallback price.
+- [x] `DEFAULT_STORE_SLUG` cannot override `/` when `SELF_SERVE=true`.
+- [x] 320px/360px and no-JS checks still pass.
+- [x] Full suite + Pint green.
+
+### Files touched
+
+- `resources/views/landing.blade.php`, `layouts/marketing.blade.php`, `legal/*`.
+- `resources/views/auth/*`, `dashboard/*`, `storefront/*`, `emails/*`.
+- `app/Http/Requests/RegisterRequest.php`, auth controllers, storefront controllers, dashboard controllers.
+- `config/plans.php`, `app/Http/Controllers/PageController.php`, `app/Http/Controllers/Dashboard/UpgradeController.php`.
+- `tests/Feature/MarketingPagesTest.php`, `UpgradePageTest.php`, copy assertions elsewhere.
+
+### Demo script
+
+1. Open `/` in Arabic and confirm no sentence addresses the reader as a woman.
+2. Register a store with country `SA` and open `/dashboard/upgrade`; confirm the price is `39 $` and not `29 ر.س`.
+3. Open a storefront and place an order as a male customer; confirm the copy is neutral.
+4. Open `/terms` and `/privacy`; confirm the jurisdiction and contact wording are not Jordan-only.
+
+### Rollback
+
+Copy and pricing are data/config changes. Revert the commit; no schema or infrastructure changes are involved.
+
+---
+
 ## M6 — Hardening + launch
 
 **Goal:** Turn the flag on for real sellers and know quickly if something breaks.
@@ -360,7 +420,7 @@ Pages are additive. Remove the links if legal review is not ready; signup still 
 - [ ] Update `AdminPanelTest`, `CreateStoreCommandTest`, `DemoSeparationTest`, `LaunchE2ETest`.
 - [ ] Add `SELF_SERVE=true`, `APP_URL`, mail, and admin email to `render.yaml`.
 - [ ] Confirm demo service has no `SELF_SERVE`.
-- [ ] Switch the landing CTA from waitlist to "أنشئي متجرك مجاناً".
+- [ ] Switch the landing CTA from waitlist to "إنشاء متجر مجاناً".
 - [ ] Production smoke test (below).
 - [ ] Monitoring: failed-mail log line, admin new-store email, error tracking.
 - [ ] Launch checklist signed off.
@@ -395,8 +455,9 @@ Set `SELF_SERVE=false` and restore the waitlist CTA. Existing stores and account
 Do not set `SELF_SERVE=true` publicly until all of these are true:
 
 - [ ] M0 email deliverability verified (9+/10).
-- [ ] M1–M5 acceptance criteria met.
-- [ ] Full test suite green.
+- [x] M1–M5 acceptance criteria met.
+- [x] M5.1 pan-Arab + inclusive-Arabic acceptance criteria met.
+- [x] Full test suite green.
 - [ ] Terms and privacy published.
 - [ ] Support WhatsApp number monitored.
 - [ ] A named person owns the first 48 hours of support.

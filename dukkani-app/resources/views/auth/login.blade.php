@@ -6,32 +6,31 @@
     <div class="mb-8">
         <span class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[11px] font-bold text-brand-dark">
             <span class="size-1.5 rounded-full bg-brand"></span>
-            لوحة تحكم البائعة
+            لوحة تحكم المتجر
         </span>
         <h1 class="mt-5 font-display text-[2.6rem] font-bold leading-tight text-ink">{{ config('app.demo_mode') ? 'أهلاً بعودتك، أمل' : 'أهلاً بعودتك' }}</h1>
         <p class="mt-3 text-sm leading-7 text-muted">
-            سجّلي الدخول لمتابعة طلبات اليوم، إدارة المنتجات، ومعرفة ما يحدث في متجرك.
+            تسجيل الدخول لمتابعة طلبات اليوم، وإدارة المنتجات، ومعرفة ما يحدث في المتجر.
         </p>
     </div>
 
     @if (config('app.demo_mode'))
-        <form method="POST" action="{{ route('demo-login') }}" class="mb-7">
+        <form method="POST" action="{{ route('demo-login') }}" class="mb-7"
+              x-data="{ loading: false }" x-on:pageshow.window="loading = false" @submit="loading = true">
             @csrf
             <div class="relative overflow-hidden rounded-3xl border border-brand/20 bg-gradient-to-bl from-brand-soft via-surface to-gold-soft/60 p-5">
                 <div class="absolute -left-8 -top-8 size-28 rounded-full bg-brand/10 blur-2xl"></div>
                 <div class="relative">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <p class="text-sm font-bold text-ink">جرّبي العرض التجريبي فوراً</p>
+                            <p class="text-sm font-bold text-ink">العرض التجريبي متاح فوراً</p>
                             <p class="mt-1 text-xs leading-6 text-muted">دخول بنقرة واحدة بحساب جاهز ومليء ببيانات واقعية.</p>
                         </div>
                         <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-brand shadow-sm">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                         </span>
                     </div>
-                    <button type="submit" class="btn-primary mt-4 w-full">
-                        دخول سريع إلى لوحة التحكم
-                    </button>
+                    <x-loading-button label="دخول سريع إلى لوحة التحكم" loading-label="جارٍ الدخول…" class="mt-4 w-full" />
                     <p class="mt-2.5 text-center text-[10px] text-muted/80">لن يتم إرسال أي رسائل واتساب أو بريد حقيقية.</p>
                 </div>
             </div>
@@ -51,7 +50,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('login.store') }}" x-data="{ show: false }" class="space-y-4">
+    <form method="POST" action="{{ route('login.store') }}" x-data="{ show: false, loading: false }" x-on:pageshow.window="loading = false" @submit="loading = true" class="space-y-4">
         @csrf
 
         <div>
@@ -93,21 +92,19 @@
                 تذكّرني على هذا الجهاز
             </label>
             @if (Route::has('password.request'))
-                <a href="{{ route('password.request') }}" class="text-[11px] font-bold text-brand hover:text-brand-dark">نسيتِ كلمة المرور؟</a>
+                <a href="{{ route('password.request') }}" class="text-[11px] font-bold text-brand hover:text-brand-dark">نسيت كلمة المرور؟</a>
             @else
-                <span class="text-[11px] text-muted/60">نسيتِ كلمة المرور؟</span>
+                <span class="text-[11px] text-muted/60">نسيت كلمة المرور؟</span>
             @endif
         </div>
 
-        <button type="submit" class="btn-primary mt-2 w-full py-3.5">
-            تسجيل الدخول
-        </button>
+        <x-loading-button label="تسجيل الدخول" loading-label="جارٍ تسجيل الدخول…" class="mt-2 w-full py-3.5" />
     </form>
 
     @if (config('app.self_serve') && ! config('app.demo_mode'))
         <p class="mt-7 text-center text-sm text-muted">
             ليس لديك حساب؟
-            <a href="{{ route('register') }}" class="font-bold text-brand hover:text-brand-dark">أنشئي متجرك مجاناً</a>
+            <a href="{{ route('register') }}" class="font-bold text-brand hover:text-brand-dark">إنشاء متجر مجاني</a>
         </p>
     @endif
 

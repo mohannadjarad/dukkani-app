@@ -47,23 +47,7 @@ class SettingsController extends Controller
             'productLimit' => $this->plans->productLimit($store),
             'productsUsed' => $this->plans->monthlyProducts($store),
             'comingSoon' => $this->plans->comingSoon(),
-            'upgradeLink' => $this->upgradeLink($store),
         ]);
-    }
-
-    protected function upgradeLink(Store $store): ?string
-    {
-        $number = (string) config('plans.support.whatsapp');
-
-        if ($number === '') {
-            return null;
-        }
-
-        return \App\Support\Phone::whatsappLink(
-            $number,
-            'مرحباً، بدي أرقّي متجر "'.$store->name.'" من الخطة المجانية.',
-            $store->dialCode(),
-        );
     }
 
     public function updateProfile(Request $request): RedirectResponse
@@ -100,7 +84,7 @@ class SettingsController extends Controller
         $slug = Str::slug($data['slug']);
 
         if ($slug === '') {
-            throw ValidationException::withMessages(['slug' => 'استخدمي أحرفاً إنجليزية أو أرقاماً في رابط المتجر.']);
+            throw ValidationException::withMessages(['slug' => 'يجب استخدام أحرف إنجليزية أو أرقام في رابط المتجر.']);
         }
 
         $taken = Store::where('slug', $slug)->whereKeyNot($store->id)->exists();
@@ -179,9 +163,9 @@ class SettingsController extends Controller
             'bank_account_name' => ['nullable', 'string', 'max:120'],
             'bank_iban' => ['nullable', 'string', 'max:60'],
         ], [
-            'delivery_fee.required' => 'أدخلي رسوم التوصيل (0 إن كان مجانياً).',
+            'delivery_fee.required' => 'رسوم التوصيل مطلوبة (0 إن كانت مجانية).',
             'delivery_fee.numeric' => 'رسوم التوصيل يجب أن تكون رقماً.',
-            'lead_time_hours.required' => 'حددي أقل مدة تحضير.',
+            'lead_time_hours.required' => 'أقل مدة تحضير مطلوبة.',
             'lead_time_hours.min' => 'أقل مدة تحضير هي ساعة واحدة.',
             'bank_name.max' => 'اسم البنك طويل جداً.',
             'bank_account_name.max' => 'اسم صاحب الحساب طويل جداً.',
@@ -193,7 +177,7 @@ class SettingsController extends Controller
 
         if (! $pickup && ! $delivery) {
             throw ValidationException::withMessages([
-                'delivery_enabled' => 'اختاري الاستلام من المتجر أو التوصيل على الأقل.',
+                'delivery_enabled' => 'يجب اختيار الاستلام من المتجر أو التوصيل على الأقل.',
             ]);
         }
 
@@ -233,7 +217,7 @@ class SettingsController extends Controller
 
             if (! $closed && (! $open || ! $close)) {
                 throw ValidationException::withMessages([
-                    "hours.{$day}.open_time" => 'حددي وقت الفتح والإغلاق، أو علّمي اليوم كمغلق.',
+                    "hours.{$day}.open_time" => 'وقت الفتح والإغلاق مطلوب، أو تحديد اليوم كمغلق.',
                 ]);
             }
 
@@ -256,9 +240,9 @@ class SettingsController extends Controller
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'current_password.required' => 'أدخلي كلمة المرور الحالية.',
+            'current_password.required' => 'كلمة المرور الحالية مطلوبة.',
             'current_password.current_password' => 'كلمة المرور الحالية غير صحيحة.',
-            'password.required' => 'أدخلي كلمة المرور الجديدة.',
+            'password.required' => 'كلمة المرور الجديدة مطلوبة.',
             'password.min' => 'كلمة المرور يجب ألا تقل عن 8 أحرف.',
             'password.confirmed' => 'كلمتا المرور غير متطابقتين.',
         ]);
@@ -278,9 +262,9 @@ class SettingsController extends Controller
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'reason' => ['nullable', 'string', 'max:120'],
         ], [
-            'date.required' => 'اختاري التاريخ.',
+            'date.required' => 'التاريخ مطلوب.',
             'date.date_format' => 'صيغة التاريخ غير صحيحة.',
-            'date.after_or_equal' => 'اختاري تاريخاً اليوم أو بعده.',
+            'date.after_or_equal' => 'يجب اختيار تاريخ اليوم أو بعده.',
         ]);
 
         $existing = $store->blockedDates()->whereDate('date', $data['date'])->exists();

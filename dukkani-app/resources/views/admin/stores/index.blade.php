@@ -86,6 +86,12 @@
                                 واتساب: <span dir="ltr">{{ $store->whatsapp ?: $store->phone ?: '—' }}</span>
                                 @if ($store->city) • {{ $store->city }} @endif
                             </p>
+                            <p class="mt-0.5 text-[10px] text-muted/80">
+                                الموافقة على الشروط: {{ $row['terms_accepted_at']?->translatedFormat('j F Y') ?? '—' }}
+                                @if ($row['signup_source'])
+                                    • المصدر: <span dir="ltr">{{ $row['signup_source'] }}</span>
+                                @endif
+                            </p>
                         </div>
                     </div>
 
@@ -155,7 +161,7 @@
                         </label>
                         <button class="btn-primary btn-sm">حفظ الخطة</button>
                         <p class="basis-full text-[10px] leading-4 text-muted/70">
-                            اتركي التاريخ فارغاً لخطة بلا انتهاء. التجربة تُحسب حتى نهاية اليوم المحدد.
+                            ترك التاريخ فارغاً يعني خطة بلا انتهاء. التجربة تُحسب حتى نهاية اليوم المحدد.
                         </p>
                     </form>
 
@@ -176,7 +182,7 @@
                             </form>
                         @else
                             <p class="pb-2 text-[10px] leading-4 text-muted/70">
-                                {{ $row['stored_plan'] === 'free' ? 'فعّلي خطة بتاريخ انتهاء أولاً، ثم يمكنك تمديدها.' : 'هذه الخطة بلا تاريخ انتهاء.' }}
+                                {{ $row['stored_plan'] === 'free' ? 'تفعيل خطة بتاريخ انتهاء أولاً، ثم يمكن تمديدها.' : 'هذه الخطة بلا تاريخ انتهاء.' }}
                             </p>
                         @endif
 
@@ -194,7 +200,7 @@
         @empty
             <div class="card p-10 text-center">
                 <p class="text-sm font-bold text-ink">لا توجد متاجر بعد.</p>
-                <p class="mt-1 text-[11px] text-muted">أنشئي أول متجر من زر «متجر جديد» في الأعلى.</p>
+                <p class="mt-1 text-[11px] text-muted">إنشاء أول متجر من زر «متجر جديد» في الأعلى.</p>
             </div>
         @endforelse
     </div>
