@@ -104,9 +104,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/dashboard/upgrade', [UpgradeController::class, 'show'])->name('upgrade');
 
-    // Onboarding: the first screen after signup. The seller gets her live link,
-    // adds a first product, and shares it. Both actions can finish onboarding.
+    // Onboarding: a multi-screen setup wizard shown right after signup. Each
+    // screen is a plain form POST so the whole flow works without JavaScript.
     Route::get('/dashboard/welcome', [OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('/dashboard/welcome/store', [OnboardingController::class, 'updateStore'])->name('onboarding.store');
+    Route::post('/dashboard/welcome/location', [OnboardingController::class, 'updateLocation'])->name('onboarding.location');
     Route::post('/dashboard/welcome/product', [OnboardingController::class, 'storeProduct'])->name('onboarding.product');
     Route::post('/dashboard/welcome/shared', [OnboardingController::class, 'markShared'])->name('onboarding.shared');
 

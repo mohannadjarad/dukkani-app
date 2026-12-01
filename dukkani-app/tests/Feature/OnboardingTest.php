@@ -19,12 +19,60 @@ class OnboardingTest extends TestCase
     {
         [$user, $store] = $this->seller();
 
+        // The wizard opens on the first unfinished screen and always shows the
+        // live link in its header.
         $this->actingAs($user)
             ->get('/dashboard/welcome')
             ->assertOk()
             ->assertSee('متجرك جاهز')
-            ->assertSee(route('storefront.home', $store), false)
-            ->assertSee('مشاركة على واتساب');
+            ->assertSee(route('storefront.home', $store), false);
+
+        // The share screen carries the WhatsApp action.
+        $this->actingAs($user)
+            ->get('/dashboard/welcome?step=share')
+            ->assertOk()
+            ->assertSee('مشاركة على واتساب')
+            ->assertSee(route('storefront.home', $store), false);
+    }
+
+    public function test_saving_the_store_screen_updates_the_name_and_advances(): void
+    {
+        [$user, $store] = $this->seller();
+
+        $this->actingAs($user)
+            ->post(route('onboarding.store'), ['name' => 'مخبز أمل', 'tagline' => 'خبز طازج كل صباح'])
+            ->assertRedirect(route('onboarding.show', ['step' => 'location']));
+
+        $store->refresh();
+        $this->assertSame('مخبز أمل', $store->name);
+        $this->assertSame('خبز طازج كل صباح', $store->tagline);
+    }
+
+    public function test_saving_the_location_screen_advances_to_the_product(): void
+    {
+        [$user, $store] = $this->seller();
+
+        $this->actingAs($user)
+            ->post(route('onboarding.location'), [
+                'city' => 'إربد',
+                'address' => 'شارع الحصن',
+                'phone' => '0791111001',
+                'whatsapp' => '0791111001',
+            ])
+            ->assertRedirect(route('onboarding.show', ['step' => 'product']));
+
+        $store->refresh();
+        $this->assertSame('إربد', $store->city);
+        $this->assertSame('شارع الحصن', $store->address);
+    }
+
+    public function test_the_product_form_continues_to_the_share_screen(): void
+    {
+        [$user] = $this->seller();
+
+        $this->actingAs($user)
+            ->post(route('onboarding.product'), ['name' => 'كيكة عسل', 'price' => '9', 'step' => 'share'])
+            ->assertRedirect(route('onboarding.show', ['step' => 'share']));
     }
 
     public function test_a_guest_is_redirected_to_login(): void
