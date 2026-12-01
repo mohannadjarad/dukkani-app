@@ -8,7 +8,8 @@
     <title>@yield('title', 'دكّاني — متجرك الإلكتروني جاهز في دقيقة')</title>
     <meta name="description" content="@yield('meta_description', 'دكّاني منصة عربية تمنح أصحاب المشاريع المنزلية متجراً إلكترونياً برابط خاص، ولوحة طلبات بسيطة تعمل من الهاتف. بدء مجاني.')">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $brandName }}">
@@ -29,30 +30,7 @@
         $signupOpen = (bool) config('app.self_serve') && ! config('app.demo_mode');
     @endphp
 
-    <header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/90 backdrop-blur">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $brandName }} — الصفحة الرئيسية">
-                <x-brand-mark size="sm" />
-            </a>
-
-            <nav class="hidden items-center gap-6 text-[13px] font-bold text-muted lg:flex" aria-label="روابط الصفحة">
-                <a href="{{ route('home') }}#how" class="transition hover:text-brand">كيف يعمل</a>
-                <a href="{{ route('home') }}#features" class="transition hover:text-brand">المزايا</a>
-                <a href="{{ route('home') }}#pricing" class="transition hover:text-brand">الأسعار</a>
-                <a href="{{ route('home') }}#faq" class="transition hover:text-brand">الأسئلة</a>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <x-theme-toggle />
-                <a href="{{ route('login') }}" class="rounded-full px-3 py-2 text-[11px] font-bold text-ink-soft transition hover:text-brand sm:text-xs">دخول</a>
-                @if ($signupOpen)
-                    <a href="{{ route('register') }}" class="btn-primary !px-3.5 !py-2 text-[11px] sm:!px-5 sm:text-xs">إنشاء متجر</a>
-                @else
-                    <span class="rounded-full bg-gold-soft px-3 py-2 text-[10px] font-bold text-gold-ink">التسجيل قريباً</span>
-                @endif
-            </div>
-        </div>
-    </header>
+    @include('partials.marketing-header')
 
     <main id="main">
         @yield('content')

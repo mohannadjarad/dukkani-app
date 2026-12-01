@@ -78,7 +78,7 @@
                 <span class="kpi-icon bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
-                <span class="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-600">{{ $summary['repeat_rate'] }}% متكررون</span>
+                <span class="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">{{ $summary['repeat_rate'] }}% متكررون</span>
             </div>
             <p class="mt-5 text-[11px] font-bold text-muted">عملاء الفترة</p>
             <p class="mt-1 font-display text-[1.7rem] font-bold tracking-tight text-ink">{{ $summary['unique_customers'] }} <span class="font-sans text-xs font-medium text-muted">عميلاً</span></p>

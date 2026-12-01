@@ -4,7 +4,7 @@
     $done = ($hasProduct ? 1 : 0) + ($linkShared ? 1 : 0);
 @endphp
 
-<div class="mb-5 rounded-3xl border border-brand/20 bg-brand-soft/40 p-5">
+<div class="mt-7 mb-5 rounded-3xl border border-brand/20 bg-brand-soft/40 p-5">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
             <p class="text-sm font-bold text-ink">أكمل إعداد متجرك</p>

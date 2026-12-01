@@ -11,18 +11,18 @@
             <span class="text-ink-soft">شروط الاستخدام</span>
         </nav>
 
-        <h1 class="mt-4 font-display text-[2rem] font-bold leading-tight text-ink sm:text-[2.4rem]">شروط الاستخدام</h1>
-        <p class="mt-2 text-[12px] text-muted">آخر تحديث: {{ \Illuminate\Support\Carbon::parse(config('app.legal_updated_at'))->translatedFormat('j F Y') }}</p>
+        <h1 class="mt-4 text-[2.1rem] font-extrabold leading-[1.25] text-ink sm:text-[2.6rem]">شروط الاستخدام</h1>
+        <p class="mt-2 text-[13px] text-muted">آخر تحديث: {{ \Illuminate\Support\Carbon::parse(config('app.legal_updated_at'))->translatedFormat('j F Y') }}</p>
 
         @if (config('app.legal_draft', true))
-            <div class="mt-6 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3 text-[11px] leading-6 text-gold-ink">
+            <div class="mt-6 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3 text-[12.5px] leading-7 text-gold-ink">
                 نسخة أولية — تخضع هذه الصفحة لمراجعة قانونية قبل الإطلاق الرسمي. لأي سؤال، يمكن التواصل معنا قبل إنشاء المتجر.
             </div>
         @endif
 
-        <div class="mt-8 space-y-8 text-[13px] leading-7 text-ink-soft">
+        <div class="mt-8 space-y-8 text-[15px] leading-8 text-ink-soft sm:text-base">
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">١. من نحن</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">١. من نحن</h2>
                 <p class="mt-2">
                     دكّاني منصة إلكترونية تساعد أصحاب المشاريع المنزلية على إنشاء متجر إلكتروني برابط خاص،
                     وإدارة المنتجات والطلبات من الهاتف. تُقدَّم الخدمة لمالكي المتاجر في الدول العربية
@@ -31,7 +31,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٢. قبول الشروط</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٢. قبول الشروط</h2>
                 <p class="mt-2">
                     بإنشاء حساب أو استخدام المنصة، تكون الموافقة على هذه الشروط وعلى
                     <a href="{{ route('privacy') }}" class="font-bold text-brand underline underline-offset-2">سياسة الخصوصية</a>.
@@ -40,7 +40,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٣. وصف الخدمة</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٣. وصف الخدمة</h2>
                 <p class="mt-2">
                     توفّر المنصة متجراً إلكترونياً، وصفحة منتجات، وسلة، ونموذج طلب، ولوحة إدارة للطلبات.
                     المنصة أداة تنظيمية؛ ولا تبيع المنتجات بنفسها، ولا تتحمل مسؤولية جودة المنتج أو تنفيذ الطلب.
@@ -48,7 +48,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٤. الحساب والمتجر</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٤. الحساب والمتجر</h2>
                 <ul class="mt-2 list-disc space-y-1.5 pe-5">
                     <li>يجب أن يكون عمر مالك المتجر ١٨ سنة على الأقل، وأن تكون البيانات المقدّمة صحيحة ومحدّثة.</li>
                     <li>تقع مسؤولية سرية كلمة المرور وكل نشاط يجري من الحساب على مالك المتجر.</li>
@@ -58,7 +58,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٥. الطلبات والمدفوعات بين المتجر والعميل</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٥. الطلبات والمدفوعات بين المتجر والعميل</h2>
                 <p class="mt-2">
                     الطلب يُرسَل من المتجر ويظهر في اللوحة. الدفع مقابل المنتجات يتم بين المتجر والعميل
                     (نقداً، أو تحويلاً، أو أي طريقة يتفقان عليها)، ولا تمرّ أموال الطلبات عبر المنصة.
@@ -67,7 +67,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٦. الخطط والاشتراك</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٦. الخطط والاشتراك</h2>
                 <ul class="mt-2 list-disc space-y-1.5 pe-5">
                     <li>تبدأ المتاجر الجديدة بتجربة مجانية لمدة {{ (int) config('plans.trial_days', 3) }} أيام، ثم تنتقل إلى الخطة المجانية بحدودها.</li>
                     <li>خطة Starter اشتراك شهري يُفعّل يدوياً بعد الدفع عبر CliQ أو التحويل البنكي، ولا تتجدّد تلقائياً.</li>
@@ -77,7 +77,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٧. المحتوى والملكية</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٧. المحتوى والملكية</h2>
                 <p class="mt-2">
                     يحتفظ مالك المتجر بملكية صوره ومنتجاته وبيانات متجره، ويمنح المنصة ترخيصاً محدوداً لعرض هذا
                     المحتوى داخل المتجر وبما يلزم لتشغيل الخدمة. محتوى المنصة نفسه (التصميم، الشعار، النصوص)
@@ -86,7 +86,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٨. الاستخدام المحظور</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٨. الاستخدام المحظور</h2>
                 <p class="mt-2">يُمنع استخدام المنصة في:</p>
                 <ul class="mt-2 list-disc space-y-1.5 pe-5">
                     <li>بيع منتجات محظورة قانوناً أو مغشوشة أو مسروقة.</li>
@@ -97,7 +97,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">٩. التعليق والإنهاء</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">٩. التعليق والإنهاء</h2>
                 <p class="mt-2">
                     يحق لنا تعليق أو إغلاق أي متجر يخالف هذه الشروط أو يسبب ضرراً للعملاء أو للمنصة،
                     مع إشعار مالك المتجر قدر الإمكان. يمكن التوقف عن استخدام الخدمة في أي وقت، وطلب حذف المتجر
@@ -106,7 +106,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">١٠. حدود المسؤولية</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">١٠. حدود المسؤولية</h2>
                 <p class="mt-2">
                     تُقدَّم الخدمة «كما هي». نبذل جهداً معقولاً لاستمرارها وأمانها، لكننا لا نضمن انقطاعاً
                     صفرياً أو خلوّها من الأخطاء. لا نتحمل مسؤولية الخسائر غير المباشرة الناتجة عن انقطاع
@@ -115,7 +115,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">١١. تعديل الشروط</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">١١. تعديل الشروط</h2>
                 <p class="mt-2">
                     قد نحدّث هذه الشروط من وقت لآخر. التغييرات الجوهرية تُعلَن داخل لوحة التحكم أو بالبريد
                     الإلكتروني قبل سريانها. استمرار استخدام المنصة بعد التحديث يعني الموافقة على النسخة الجديدة.
@@ -123,7 +123,7 @@
             </section>
 
             <section>
-                <h2 class="font-display text-lg font-bold text-ink">١٢. القانون والتواصل</h2>
+                <h2 class="text-xl font-extrabold text-ink sm:text-2xl">١٢. القانون والتواصل</h2>
                 <p class="mt-2">
                     تخضع هذه الشروط للقوانين المعمول بها في البلد الذي تُدار منه المنصة، مع مراعاة القوانين
                     الآمرة في بلد إقامة مالك المتجر. لأي سؤال أو اعتراض، يمكن التواصل عبر
@@ -133,7 +133,7 @@
             </section>
         </div>
 
-        <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-line/70 pt-6 text-[11px] font-bold">
+        <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-line/70 pt-6 text-[12.5px] font-bold">
             <a href="{{ route('privacy') }}" class="text-brand hover:text-brand-dark">سياسة الخصوصية ←</a>
             <a href="{{ route('home') }}" class="text-muted hover:text-brand">العودة للرئيسية</a>
         </div>

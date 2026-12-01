@@ -7,7 +7,8 @@
     @include('partials.theme-script')
     <meta name="robots" content="noindex">
     <title>@yield('title', 'تسجيل الدخول') — {{ $brandName }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
     @include('partials.money-script')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -15,7 +16,9 @@
     <main class="grid min-h-screen lg:grid-cols-[1.02fr_0.98fr]">
         <section class="flex flex-col px-6 py-7 sm:px-10 lg:px-16">
             <header class="flex items-center justify-between gap-4">
-                <x-brand-mark size="sm" />
+                <a href="{{ route('home') }}" class="shrink-0 rounded-xl transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" aria-label="{{ $brandName }} — الصفحة الرئيسية">
+                    <x-brand-mark size="sm" />
+                </a>
                 <div class="flex items-center gap-2">
                     @if (config('app.demo_mode'))
                         <span class="demo-pill">

@@ -7,7 +7,8 @@
     @include('partials.theme-script')
     <meta name="robots" content="noindex">
     <title>@yield('title', 'لوحة الإدارة') — {{ $brandName }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-canvas">
