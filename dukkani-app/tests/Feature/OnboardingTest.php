@@ -118,7 +118,7 @@ class OnboardingTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertOk()
-            ->assertSee('خلّصي إعداد متجرك');
+            ->assertSee('أكمل إعداد متجرك');
     }
 
     public function test_the_dashboard_shows_the_share_card_after_onboarding(): void

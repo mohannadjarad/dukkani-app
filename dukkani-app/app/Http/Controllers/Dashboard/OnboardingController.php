@@ -56,7 +56,7 @@ class OnboardingController extends Controller
 
         if (! $this->plans->canAddProduct($store)) {
             throw ValidationException::withMessages([
-                'name' => 'وصلتِ حد المنتجات في خطتك الحالية. احذفي منتجاً أو رقّي إلى Starter لإضافة المزيد.',
+                'name' => 'وصلت إلى حد المنتجات في خطتك الحالية. احذف منتجاً أو قم بترقية خطتك إلى Starter لإضافة المزيد.',
             ]);
         }
 

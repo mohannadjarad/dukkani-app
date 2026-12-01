@@ -10,7 +10,7 @@
     @endphp
 
     <section class="mx-auto max-w-6xl px-5 pt-6 sm:px-8 sm:pt-8">
-        <div class="relative overflow-hidden rounded-[2.5rem] bg-ink shadow-[var(--shadow-lift)]">
+        <div class="relative overflow-hidden rounded-[2.5rem] bg-night shadow-[var(--shadow-lift)]">
             <x-store-cover :store="$store" class="absolute inset-0 size-full" />
             <div class="absolute inset-0 bg-gradient-to-l from-[#1d110c]/95 via-[#1d110c]/75 to-[#1d110c]/35"></div>
             <div class="absolute inset-0 pattern-dots opacity-20"></div>
@@ -37,7 +37,7 @@
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('storefront.menu', $store) }}" class="btn-primary bg-white text-ink shadow-none hover:bg-white/90 hover:text-ink">
+                        <a href="{{ route('storefront.menu', $store) }}" class="btn-primary bg-white text-night shadow-none hover:bg-white/90 hover:text-night">
                             عرض المنيو
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
                         </a>

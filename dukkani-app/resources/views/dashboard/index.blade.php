@@ -68,10 +68,10 @@
 
         <a href="{{ route('orders.index', ['status' => 'active']) }}" class="card card-hover block p-5">
             <div class="flex items-start justify-between">
-                <span class="kpi-icon bg-gold-soft text-[#a47b32]">
+                <span class="kpi-icon bg-gold-soft text-gold-ink">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                 </span>
-                <span class="rounded-full bg-gold-soft px-2.5 py-1 text-[10px] font-bold text-[#8a672c]">تحتاج متابعة</span>
+                <span class="rounded-full bg-gold-soft px-2.5 py-1 text-[10px] font-bold text-gold-ink">تحتاج متابعة</span>
             </div>
             <p class="mt-5 text-[11px] font-bold text-muted">قيد التنفيذ</p>
             <p class="mt-1 font-display text-[1.7rem] font-bold tracking-tight text-ink">{{ $kpis['pending'] }} <span class="font-sans text-xs font-medium text-muted">طلباً</span></p>
@@ -80,7 +80,7 @@
 
         <div class="card card-hover p-5">
             <div class="flex items-start justify-between">
-                <span class="kpi-icon bg-violet-50 text-violet-600">
+                <span class="kpi-icon bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"/></svg>
                 </span>
                 <span class="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-600">هذا الشهر</span>
@@ -123,7 +123,7 @@
                     <h3 class="text-sm font-bold text-ink">الأكثر مبيعاً</h3>
                     <p class="mt-1 text-[11px] text-muted">حسب الكمية المطلوبة</p>
                 </div>
-                <span class="flex size-9 items-center justify-center rounded-full bg-gold-soft text-[#a47b32]">
+                <span class="flex size-9 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/></svg>
                 </span>
             </div>
@@ -169,7 +169,7 @@
 
             <div class="mt-5 space-y-2.5">
                 @forelse ($todayOrders as $order)
-                    <a href="{{ route('orders.show', $order) }}" class="group flex items-center gap-3 rounded-2xl border border-line/60 bg-white/40 p-3 transition hover:border-brand/20 hover:bg-white">
+                    <a href="{{ route('orders.show', $order) }}" class="group flex items-center gap-3 rounded-2xl border border-line/60 bg-elevated/40 p-3 transition hover:border-brand/20 hover:bg-elevated">
                         <div class="flex w-14 shrink-0 flex-col items-center rounded-xl bg-canvas py-2">
                             <span class="text-[11px] font-bold text-ink">{{ $order->scheduled_at->translatedFormat('g:i') }}</span>
                             <span class="text-[9px] text-muted">{{ $order->scheduled_at->translatedFormat('A') }}</span>

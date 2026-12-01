@@ -86,7 +86,7 @@
             </div>
         </div>
         <div class="card flex items-center gap-3 p-4">
-            <span class="kpi-icon size-10 bg-violet-50 text-violet-600"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+            <span class="kpi-icon size-10 bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
             <div>
                 <p class="text-[11px] font-bold text-muted">مكتملة</p>
                 <p class="font-display text-xl font-bold text-ink">{{ $stats['completed'] }}</p>

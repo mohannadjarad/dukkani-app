@@ -162,7 +162,7 @@
                 </div>
 
                 <div class="card p-5">
-                    <span class="flex size-11 items-center justify-center rounded-2xl bg-gold-soft text-[#8a672c]">
+                    <span class="flex size-11 items-center justify-center rounded-2xl bg-gold-soft text-gold-ink">
                         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg>
                     </span>
                     <h3 class="mt-4 text-sm font-bold text-ink">واتساب جاهز</h3>
@@ -200,7 +200,7 @@
                     <p class="mt-1.5 text-[12px] leading-6 text-muted">صورة، اسم، وسعر. المنتجات تظهر فوراً على رابط المتجر.</p>
                 </li>
                 <li class="relative rounded-2xl border border-brand/25 bg-brand-soft/50 p-5">
-                    <span class="flex size-9 items-center justify-center rounded-full bg-brand-dark font-display text-sm font-bold text-white">٣</span>
+                    <span class="flex size-9 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white">٣</span>
                     <h3 class="mt-4 text-sm font-bold text-ink">مشاركة الرابط واستقبال الطلبات</h3>
                     <p class="mt-1.5 text-[12px] leading-6 text-muted">نشر الرابط على واتساب، ومتابعة الطلبات من اللوحة على الهاتف.</p>
                 </li>
@@ -331,7 +331,7 @@
 
     {{-- Final CTA --}}
     <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <div class="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-center sm:px-10 sm:py-16">
+        <div class="relative overflow-hidden rounded-[2rem] bg-night px-6 py-12 text-center sm:px-10 sm:py-16">
             <div class="absolute inset-0 pattern-dots opacity-10" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-xl">
                 <h2 class="font-display text-2xl font-bold leading-snug text-white sm:text-[2rem]">متجرك جاهز قبل ما يبرد الشاي</h2>

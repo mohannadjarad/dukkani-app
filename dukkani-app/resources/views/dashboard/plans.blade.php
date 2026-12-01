@@ -64,7 +64,7 @@
             </div>
 
             @if ($onTrial)
-                <div class="mt-4 rounded-2xl border border-gold/30 bg-gold-soft/70 px-4 py-3 text-[11px] leading-6 text-[#7a5a22]">
+                <div class="mt-4 rounded-2xl border border-gold/30 bg-gold-soft/70 px-4 py-3 text-[11px] leading-6 text-gold-ink">
                     🎁 الخطة الحالية: تجربة Starter مجاناً — باقي
                     <span class="font-bold">{{ $planUsage['trial_days'] }}</span>
                     {{ $planUsage['trial_days'] === 1 ? 'يوم' : 'أيام' }}.

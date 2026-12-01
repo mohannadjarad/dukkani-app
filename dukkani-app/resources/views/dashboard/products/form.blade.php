@@ -42,7 +42,7 @@
                 الرابط المخزَّن ما بيفتح، فالمتجر بيعرض صورة محايدة مكانها لحد ما تنحل.
             </p>
             <p class="mt-1 text-[10px] leading-5 text-danger/70">
-                ارفعي صورة جديدة أو الصقي رابطاً يفتح، وبعد الحفظ بيختفي التنبيه وترجع الصورة للمتجر.
+                ارفع صورة جديدة أو الصق رابطاً يفتح، وبعد الحفظ بيختفي التنبيه وترجع الصورة للمتجر.
             </p>
         </div>
     @endif
@@ -121,7 +121,7 @@
                     }
                 }">
                     <h2 class="text-sm font-bold text-ink">صورة المنتج</h2>
-                    <p class="mt-1 text-[10px] text-muted">ارفعي صورة واضحة، أو الصقي رابط صورة. النسبة الأفضل 4:3.</p>
+                    <p class="mt-1 text-[10px] text-muted">ارفع صورة واضحة، أو الصق رابط صورة. النسبة الأفضل 4:3.</p>
 
                     <div class="mt-4 grid gap-4 sm:grid-cols-[10rem_1fr]">
                         <div class="overflow-hidden rounded-2xl border border-line bg-canvas">
@@ -132,7 +132,7 @@
                             <div>
                                 <label class="label !mb-1.5 !text-[10px] !text-muted">رفع صورة</label>
                                 <input type="file" name="image_file" accept="image/*" @change="pick($event)"
-                                       class="block w-full cursor-pointer rounded-2xl border border-dashed border-line bg-white px-3 py-2.5 text-[11px] text-muted file:me-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:text-[10px] file:font-bold file:text-brand-dark hover:border-brand/30">
+                                       class="block w-full cursor-pointer rounded-2xl border border-dashed border-line bg-elevated px-3 py-2.5 text-[11px] text-muted file:me-3 file:rounded-full file:border-0 file:bg-brand-soft file:px-3 file:py-1.5 file:text-[10px] file:font-bold file:text-brand-dark hover:border-brand/30">
                                 @error('image_file') <p class="field-error">{{ $message }}</p> @enderror
                             </div>
 
@@ -197,7 +197,7 @@
                                             <option value="multiple">اختيار متعدد</option>
                                         </select>
                                     </div>
-                                    <label class="flex h-[2.7rem] items-center gap-2 rounded-2xl border border-line bg-white px-3 text-[10px] font-bold text-ink-soft">
+                                    <label class="flex h-[2.7rem] items-center gap-2 rounded-2xl border border-line bg-elevated px-3 text-[10px] font-bold text-ink-soft">
                                         <input type="hidden" :name="'options['+oIndex+'][is_required]'" value="0">
                                         <input type="checkbox" :name="'options['+oIndex+'][is_required]'" value="1" x-model="option.is_required" class="size-3.5 rounded border-line text-brand focus:ring-brand/30">
                                         مطلوب
@@ -211,7 +211,7 @@
                                     <template x-for="(value, vIndex) in option.values" :key="vIndex">
                                         <div class="flex items-center gap-2">
                                             <input type="text" :name="'options['+oIndex+'][values]['+vIndex+'][value]'" x-model="value.value" class="input !py-2 !text-xs" placeholder="القيمة، مثال: وسط" maxlength="80">
-                                            <div class="flex w-[7rem] shrink-0 items-center justify-start rounded-2xl border border-line bg-white px-2.5 py-2 shadow-[0_1px_1px_rgba(42,28,21,0.03)] transition focus-within:border-brand/60 focus-within:ring-4 focus-within:ring-brand/10">
+                                            <div class="flex w-[7rem] shrink-0 items-center justify-start rounded-2xl border border-line bg-elevated px-2.5 py-2 shadow-[0_1px_1px_rgba(42,28,21,0.03)] transition focus-within:border-brand/60 focus-within:ring-4 focus-within:ring-brand/10">
                                                 <input type="number" step="0.001" min="0" :name="'options['+oIndex+'][values]['+vIndex+'][price_delta]'" x-model.number="value.price_delta" class="min-w-[3.5ch] max-w-full border-0 bg-transparent p-0 text-right text-xs font-medium text-ink tabular-nums placeholder:text-muted/55 focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" style="field-sizing: content;" x-effect="$el.style.width = Math.max(3.5, (value.price_delta === null || value.price_delta === '' ? 5.5 : String(value.price_delta).length + 0.5)) + 'ch'" placeholder="0.000">
                                                 <span class="pointer-events-none shrink-0 ps-1 text-[9px] text-muted/60">{{ $store->currencySymbol() }}</span>
                                             </div>

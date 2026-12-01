@@ -22,7 +22,7 @@
                     <x-product-thumb :product="$product" size="large" loading="" class="aspect-square w-full object-cover" />
                     <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
                         @if ($product->is_featured)
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-soft/95 px-3 py-1.5 text-[10px] font-bold text-[#8a672c] shadow-sm backdrop-blur">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-soft/95 px-3 py-1.5 text-[10px] font-bold text-gold-ink shadow-sm backdrop-blur">
                                 <span class="size-1.5 rounded-full bg-gold"></span>
                                 الأكثر طلباً
                             </span>
@@ -30,7 +30,7 @@
                             <span></span>
                         @endif
                         @if ($product->category)
-                            <span class="rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-ink-soft shadow-sm backdrop-blur">{{ $product->category->name }}</span>
+                            <span class="rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-night shadow-sm backdrop-blur">{{ $product->category->name }}</span>
                         @endif
                     </div>
                 </div>
@@ -96,7 +96,7 @@
 
                             <div class="grid gap-2 sm:grid-cols-2">
                                 @foreach ($option->values as $value)
-                                    <label class="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white p-3.5 transition hover:border-brand/30 has-[:checked]:border-brand has-[:checked]:bg-brand-soft/40">
+                                    <label class="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-elevated p-3.5 transition hover:border-brand/30 has-[:checked]:border-brand has-[:checked]:bg-brand-soft/40">
                                         <input type="radio" name="options[{{ $option->id }}]" value="{{ $value->id }}"
                                                x-model="selected[{{ $option->id }}]"
                                                @checked((string) old('options.'.$option->id) === (string) $value->id)
@@ -130,7 +130,7 @@
                     <div class="flex flex-col gap-3 rounded-3xl border border-line/80 bg-surface p-4 sm:flex-row sm:items-center">
                         <div class="flex items-center justify-between gap-3 sm:justify-start">
                             <span class="text-[11px] font-bold text-muted">الكمية</span>
-                            <div class="flex items-center gap-1 rounded-full border border-line bg-white p-1">
+                            <div class="flex items-center gap-1 rounded-full border border-line bg-elevated p-1">
                                 <button type="button" @click="qty = Math.max(1, qty - 1)" class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="تقليل الكمية">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
                                 </button>

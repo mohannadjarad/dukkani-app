@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f3ea">
+    @include('partials.theme-script')
     <meta name="robots" content="noindex">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @if (filled(config('webpush.public_key')))
@@ -44,7 +45,7 @@
         $planUsage = $store ? $planService->ordersUsage($store) : null;
     @endphp
 
-    <div x-show="sidebar" x-transition.opacity class="fixed inset-0 z-40 cursor-pointer bg-ink/40 backdrop-blur-sm lg:hidden" @click="sidebar = false" x-cloak></div>
+    <div x-show="sidebar" x-transition.opacity class="fixed inset-0 z-40 cursor-pointer bg-night/40 backdrop-blur-sm lg:hidden" @click="sidebar = false" x-cloak></div>
 
     <div class="flex min-h-screen">
         <aside
@@ -92,7 +93,7 @@
                         <svg class="size-[19px] shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">{!! $item['icon'] !!}</svg>
                         <span class="flex-1">{{ $item['label'] }}</span>
                         @if (! empty($item['badge']))
-                            <span class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[9px] font-bold {{ $item['active'] ? 'bg-white text-brand-dark' : 'bg-brand text-white' }}">{{ $item['badge'] }}</span>
+                            <span class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[9px] font-bold {{ $item['active'] ? 'bg-elevated text-brand-dark' : 'bg-brand text-white' }}">{{ $item['badge'] }}</span>
                         @endif
                         @if ($item['active'])
                             <span class="size-1.5 rounded-full bg-white/70"></span>
@@ -111,7 +112,7 @@
 
             @if (config('app.demo_mode'))
                 <div class="mt-4 rounded-2xl bg-gradient-to-bl from-gold-soft/80 to-brand-soft/50 p-3.5">
-                    <div class="flex items-center gap-2 text-[10px] font-bold text-[#8a672c]">
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-gold-ink">
                         <span class="size-1.5 rounded-full bg-gold"></span>
                         عرض تجريبي
                     </div>
@@ -171,6 +172,8 @@
                             متجر تجريبي
                         </span>
                     @endif
+
+                    <x-theme-toggle />
 
                     @if (filled(config('webpush.public_key')))
                         <button type="button" id="push-toggle" class="icon-btn relative hidden" aria-label="تفعيل إشعارات الطلبات" aria-pressed="false" title="تفعيل إشعارات الطلبات">
@@ -253,7 +256,7 @@
 
                 @if (filled(config('webpush.public_key')))
                     <div id="push-banner" class="mb-5 hidden flex-wrap items-center gap-3 rounded-2xl border border-brand/20 bg-brand-soft/60 px-4 py-3.5">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-elevated text-brand shadow-sm">
                             <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
                         </span>
                         <div class="min-w-0 flex-1">
@@ -271,7 +274,7 @@
 
                 @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
                     <div class="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/30 bg-gold-soft/50 px-4 py-3.5">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#b07d20] shadow-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-elevated text-gold-ink shadow-sm">
                             <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
                         </span>
                         <div class="min-w-0 flex-1">
@@ -305,7 +308,7 @@
 
     @if (session('status'))
         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5500)" x-transition
-             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-white px-4 py-3.5 shadow-[var(--shadow-lift)]">
+             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-elevated px-4 py-3.5 shadow-[var(--shadow-lift)]">
             <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
             </span>
@@ -317,7 +320,7 @@
     @endif
 
     @if (filled(config('webpush.public_key')))
-        <div id="push-prompt" class="fixed inset-0 z-[80] hidden items-center justify-center bg-ink/45 px-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="push-prompt-title">
+        <div id="push-prompt" class="fixed inset-0 z-[80] hidden items-center justify-center bg-night/45 px-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="push-prompt-title">
             <div class="w-full max-w-sm rounded-[2rem] border border-line bg-surface p-6 shadow-[var(--shadow-lift)]">
                 <div class="flex items-start gap-4">
                     <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
@@ -344,7 +347,7 @@
     @endif
 
     <div id="push-toast" class="pointer-events-none fixed inset-x-4 bottom-20 z-[70] hidden justify-center">
-        <p class="max-w-sm rounded-2xl bg-ink px-4 py-2.5 text-center text-[11px] font-bold leading-5 text-white shadow-[var(--shadow-lift)]"></p>
+        <p class="max-w-sm rounded-2xl bg-night px-4 py-2.5 text-center text-[11px] font-bold leading-5 text-white shadow-[var(--shadow-lift)]"></p>
     </div>
 
     @stack('scripts')

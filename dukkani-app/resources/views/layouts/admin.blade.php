@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f3ea">
+    @include('partials.theme-script')
     <meta name="robots" content="noindex">
     <title>@yield('title', 'لوحة الإدارة') — {{ $brandName }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
@@ -18,6 +19,8 @@
                 <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted/60">لوحة الإدارة</p>
                 <h2 class="truncate text-sm font-bold text-ink">@yield('page-title', 'المتاجر')</h2>
             </div>
+
+            <x-theme-toggle class="icon-btn hidden sm:inline-flex" />
 
             <span class="hidden items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[10px] font-bold text-muted sm:inline-flex">
                 <span class="size-1.5 rounded-full bg-emerald-500"></span>
@@ -44,7 +47,7 @@
 
     @if (session('status'))
         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5500)" x-transition
-             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-white px-4 py-3.5 shadow-[var(--shadow-lift)]">
+             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-elevated px-4 py-3.5 shadow-[var(--shadow-lift)]">
             <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
             </span>

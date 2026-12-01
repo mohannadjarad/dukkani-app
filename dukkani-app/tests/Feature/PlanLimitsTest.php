@@ -533,14 +533,14 @@ class PlanLimitsTest extends TestCase
         $this->actingAs($store->owner)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('استعملتِ 12 من 15 طلباً');
+            ->assertSee('تم استعمال 12 من 15 طلباً');
 
         $this->fillMonth($store, 3);
 
         $this->actingAs($store->owner)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('وصلتِ 15/15');
+            ->assertSee('وصلت إلى 15/15');
     }
 
     // Expiry command ---------------------------------------------------------

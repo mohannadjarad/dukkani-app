@@ -16,7 +16,7 @@
 
     <section class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <div class="card overflow-hidden p-6 text-center sm:p-10">
-            <span class="mx-auto flex size-16 items-center justify-center rounded-3xl bg-gold-soft text-[#a47b32]">
+            <span class="mx-auto flex size-16 items-center justify-center rounded-3xl bg-gold-soft text-gold-ink">
                 <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
             </span>
 

@@ -28,7 +28,7 @@
 
             <div class="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div class="flex items-start gap-4">
-                    <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl {{ $cancelled ? 'bg-danger/10 text-danger' : 'bg-white/70 text-sage' }} shadow-sm">
+                    <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl {{ $cancelled ? 'bg-danger/10 text-danger' : 'bg-elevated/70 text-sage' }} shadow-sm">
                         @if ($cancelled)
                             <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                         @elseif ($order->status === \App\Enums\OrderStatus::Delivered)
@@ -45,7 +45,7 @@
                         <h1 class="mt-1.5 font-display text-[1.8rem] font-bold leading-tight text-ink sm:text-[2.2rem]">{{ $headline }}</h1>
                         <p class="mt-1.5 max-w-md text-xs leading-6 text-muted">{{ $order->status->description() }}</p>
                         <div class="mt-3 flex flex-wrap items-center gap-2">
-                            <span class="rounded-full bg-white/70 px-3 py-1 font-mono text-[10px] font-bold text-ink" dir="ltr">{{ $order->number }}</span>
+                            <span class="rounded-full bg-elevated/70 px-3 py-1 font-mono text-[10px] font-bold text-ink" dir="ltr">{{ $order->number }}</span>
                             <x-status-badge :status="$order->status" />
                         </div>
                     </div>
@@ -54,12 +54,12 @@
                 <div class="flex shrink-0 flex-wrap items-center gap-2">
                     <button type="button" x-data="{ copied: false }"
                             @click="navigator.clipboard?.writeText(@js($trackingUrl)).then(() => { copied = true; setTimeout(() => copied = false, 2000); }).catch(() => {})"
-                            class="btn-secondary btn-sm bg-white/70">
+                            class="btn-secondary btn-sm bg-elevated/70">
                         <svg x-show="!copied" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg>
                         <svg x-show="copied" x-cloak class="size-4 text-sage" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                         <span x-text="copied ? 'تم نسخ الرابط' : 'نسخ رابط المتابعة'">نسخ رابط المتابعة</span>
                     </button>
-                    <button type="button" onclick="window.print()" class="btn-ghost btn-sm bg-white/60">
+                    <button type="button" onclick="window.print()" class="btn-ghost btn-sm bg-elevated/60">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z"/></svg>
                         طباعة
                     </button>
@@ -126,7 +126,7 @@
                     </ol>
 
                     @if ($order->status === \App\Enums\OrderStatus::New && ! $cancelled)
-                        <div class="mt-4 rounded-2xl bg-gold-soft/60 px-4 py-3 text-[10px] leading-5 text-[#8a672c]">
+                        <div class="mt-4 rounded-2xl bg-gold-soft/60 px-4 py-3 text-[10px] leading-5 text-gold-ink">
                             سنتواصل معك على واتساب لتأكيد الطلب خلال ساعات العمل. التأكد من أن رقم الهاتف متاح.
                         </div>
                     @endif
@@ -156,7 +156,7 @@
                                                 <p class="mt-1 text-[9px] leading-5 text-muted/70">{{ $item->optionsLabel() }}</p>
                                             @endif
                                             @if ($item->notes)
-                                                <p class="mt-1 rounded-lg bg-gold-soft/40 px-2 py-1 text-[9px] leading-5 text-[#8a672c]">{{ $item->notes }}</p>
+                                                <p class="mt-1 rounded-lg bg-gold-soft/40 px-2 py-1 text-[9px] leading-5 text-gold-ink">{{ $item->notes }}</p>
                                             @endif
                                         </div>
                                         <span class="shrink-0 text-xs font-bold text-ink">{{ $item->lineTotalFormatted() }}</span>
@@ -192,7 +192,7 @@
                 @if (! $cancelled && $order->payment_method !== \App\Enums\PaymentMethod::Cash && ! $order->status->isFinal())
                     <div class="rounded-[2rem] border border-line/70 bg-canvas/50 p-5">
                         <div class="flex items-start gap-3">
-                            <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/70 text-brand">
+                            <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-elevated/70 text-brand">
                                 <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
                             </span>
                             <div class="min-w-0 flex-1">
@@ -215,7 +215,7 @@
                                 @endif
 
                                 <div class="mt-3 flex flex-wrap items-center gap-3">
-                                    <span class="rounded-full bg-white/70 px-3 py-1 text-[10px] font-bold text-ink">المبلغ: {{ $order->totalFormatted() }}</span>
+                                    <span class="rounded-full bg-elevated/70 px-3 py-1 text-[10px] font-bold text-ink">المبلغ: {{ $order->totalFormatted() }}</span>
                                     <a href="{{ $store->whatsappLink("مرحباً، هذه صورة تحويل الطلب {$order->number}.") }}" target="_blank" rel="noopener" class="btn-primary btn-sm">
                                         إرسال صورة التحويل
                                     </a>

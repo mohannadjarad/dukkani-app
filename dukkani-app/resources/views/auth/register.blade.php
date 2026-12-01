@@ -62,7 +62,7 @@
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" value="{{ old('website') }}">
         </div>
 
-        <section class="rounded-3xl border border-line/80 bg-white/70 p-5 shadow-[var(--shadow-soft)]">
+        <section class="rounded-3xl border border-line/80 bg-elevated/70 p-5 shadow-[var(--shadow-soft)]">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-dark">1</span>
                 <div>
@@ -111,7 +111,7 @@
             </div>
         </section>
 
-        <section class="rounded-3xl border border-line/80 bg-white/70 p-5 shadow-[var(--shadow-soft)]">
+        <section class="rounded-3xl border border-line/80 bg-elevated/70 p-5 shadow-[var(--shadow-soft)]">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-dark">2</span>
                 <div>
@@ -186,7 +186,7 @@
         </section>
 
         <div>
-            <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-line/70 bg-white/50 px-4 py-3.5 text-xs leading-6 text-muted">
+            <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-line/70 bg-elevated/50 px-4 py-3.5 text-xs leading-6 text-muted">
                 <input type="checkbox" name="terms" value="1" @checked(old('terms')) required
                        class="mt-0.5 size-4 shrink-0 rounded border-line text-brand focus:ring-brand/20">
                 <span>

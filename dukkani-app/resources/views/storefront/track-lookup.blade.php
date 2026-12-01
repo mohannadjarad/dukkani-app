@@ -14,7 +14,7 @@
             <div class="absolute -end-10 -top-14 size-44 rounded-full bg-sage/10 blur-2xl"></div>
 
             <div class="relative flex items-start gap-4">
-                <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/70 text-sage shadow-sm">
+                <span class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-elevated/70 text-sage shadow-sm">
                     <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
                 </span>
 

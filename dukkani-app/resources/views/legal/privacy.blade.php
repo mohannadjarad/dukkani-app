@@ -15,7 +15,7 @@
         <p class="mt-2 text-[12px] text-muted">آخر تحديث: {{ \Illuminate\Support\Carbon::parse(config('app.legal_updated_at'))->translatedFormat('j F Y') }}</p>
 
         @if (config('app.legal_draft', true))
-            <div class="mt-6 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3 text-[11px] leading-6 text-[#7a5a22]">
+            <div class="mt-6 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3 text-[11px] leading-6 text-gold-ink">
                 نسخة أولية — تخضع هذه الصفحة لمراجعة قانونية قبل الإطلاق الرسمي. لأي سؤال عن البيانات، يمكن التواصل معنا.
             </div>
         @endif

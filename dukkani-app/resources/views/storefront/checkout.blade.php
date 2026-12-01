@@ -122,7 +122,7 @@
                     <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
                         @if ($store->delivery_enabled)
                             <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition"
-                                   :class="fulfillment === 'delivery' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-white hover:border-brand/30'">
+                                   :class="fulfillment === 'delivery' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-elevated hover:border-brand/30'">
                                 <input type="radio" name="fulfillment_type" value="delivery" x-model="fulfillment" @checked($checkoutConfig['fulfillment'] === 'delivery') class="sr-only">
                                 <span class="flex size-9 shrink-0 items-center justify-center rounded-xl" :class="fulfillment === 'delivery' ? 'bg-brand text-white' : 'bg-canvas text-muted'">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
@@ -139,7 +139,7 @@
 
                         @if ($store->pickup_enabled)
                             <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition"
-                                   :class="fulfillment === 'pickup' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-white hover:border-brand/30'">
+                                   :class="fulfillment === 'pickup' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-elevated hover:border-brand/30'">
                                 <input type="radio" name="fulfillment_type" value="pickup" x-model="fulfillment" @checked($checkoutConfig['fulfillment'] === 'pickup') class="sr-only">
                                 <span class="flex size-9 shrink-0 items-center justify-center rounded-xl" :class="fulfillment === 'pickup' ? 'bg-brand text-white' : 'bg-canvas text-muted'">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z"/></svg>
@@ -217,7 +217,7 @@
                     <div class="mt-4 space-y-2">
                         @foreach (collect(config('payments.methods'))->only($store->allowedPaymentMethods()) as $value => $method)
                             <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition"
-                                   :class="payment === '{{ $value }}' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-white hover:border-brand/30'">
+                                   :class="payment === '{{ $value }}' ? 'border-brand bg-brand-soft/40 ring-1 ring-brand/15' : 'border-line bg-elevated hover:border-brand/30'">
                                 <input type="radio" name="payment_method" value="{{ $value }}" x-model="payment" @checked($checkoutConfig['payment'] === $value) class="sr-only">
                                 <span class="flex size-9 shrink-0 items-center justify-center rounded-xl" :class="payment === '{{ $value }}' ? 'bg-brand text-white' : 'bg-canvas text-muted'">
                                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $method['icon'] }}"/></svg>
@@ -242,7 +242,7 @@
                     </div>
 
                     @if ($store->hasBankDetails())
-                        <div x-show="payment === 'bank_transfer'" x-cloak class="mt-3 space-y-1.5 rounded-2xl border border-line/70 bg-white p-3.5 text-[10px] text-muted">
+                        <div x-show="payment === 'bank_transfer'" x-cloak class="mt-3 space-y-1.5 rounded-2xl border border-line/70 bg-elevated p-3.5 text-[10px] text-muted">
                             <p class="text-[10px] font-bold text-ink">بيانات التحويل البنكي</p>
                             @if ($store->bank_name)
                                 <div class="flex items-center justify-between gap-2"><span>البنك</span><span class="font-bold text-ink-soft">{{ $store->bank_name }}</span></div>

@@ -6,7 +6,7 @@
 
         <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
             @if ($product->is_featured)
-                <span class="inline-flex items-center gap-1 rounded-full bg-gold-soft/95 px-2.5 py-1 text-[9px] font-bold text-[#8a672c] shadow-sm backdrop-blur">
+                <span class="inline-flex items-center gap-1 rounded-full bg-gold-soft/95 px-2.5 py-1 text-[9px] font-bold text-gold-ink shadow-sm backdrop-blur">
                     <span class="size-1.5 rounded-full bg-gold"></span>
                     الأكثر طلباً
                 </span>
@@ -15,7 +15,7 @@
             @endif
 
             @if ($product->category)
-                <span class="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold text-ink-soft shadow-sm backdrop-blur">{{ $product->category->name }}</span>
+                <span class="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold text-night shadow-sm backdrop-blur">{{ $product->category->name }}</span>
             @endif
         </div>
     </div>

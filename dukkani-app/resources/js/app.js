@@ -19,19 +19,48 @@ function currencyAmount(value, decimals = null) {
     return `${Number(value || 0).toFixed(digits)} ${meta.symbol}`;
 }
 
-Chart.defaults.font.family = fontFamily;
-Chart.defaults.color = '#837164';
+function chartPalette() {
+    const dark = document.documentElement.classList.contains('dark');
+
+    return {
+        dark,
+        text: dark ? '#a08d7e' : '#9a8877',
+        grid: dark ? 'rgba(55, 45, 37, 0.85)' : 'rgba(233, 222, 206, 0.7)',
+        tooltip: dark ? '#28211c' : '#2a1c15',
+        surface: dark ? '#1d1814' : '#fffdf9',
+        brand: dark ? '#c9724e' : '#b25c38',
+        brandRgb: dark ? '201, 114, 78' : '178, 92, 56',
+        idleBar: dark ? '#3f332a' : '#e7d8c8',
+    };
+}
+
+function chartDefaults() {
+    Chart.defaults.font.family = fontFamily;
+    Chart.defaults.color = chartPalette().text;
+}
+
+chartDefaults();
+
+// Remember each payload so charts can be repainted when the theme flips.
+function mountChart(canvas, type, payload) {
+    canvas.dataset.dukkaniChart = type;
+    canvas.__dukkaniPayload = payload;
+}
 
 function revenueChart(canvas, payload) {
     if (!canvas) {
         return;
     }
 
+    const palette = chartPalette();
+    mountChart(canvas, 'revenueChart', payload);
+    Chart.getChart(canvas)?.destroy();
+
     const ctx = canvas.getContext('2d');
     const gradient = ctx.createLinearGradient(0, 0, 0, 280);
-    gradient.addColorStop(0, 'rgba(178, 92, 56, 0.24)');
-    gradient.addColorStop(0.65, 'rgba(178, 92, 56, 0.06)');
-    gradient.addColorStop(1, 'rgba(178, 92, 56, 0)');
+    gradient.addColorStop(0, `rgba(${palette.brandRgb}, 0.24)`);
+    gradient.addColorStop(0.65, `rgba(${palette.brandRgb}, 0.06)`);
+    gradient.addColorStop(1, `rgba(${palette.brandRgb}, 0)`);
 
     new Chart(canvas, {
         type: 'line',
@@ -40,15 +69,15 @@ function revenueChart(canvas, payload) {
             datasets: [
                 {
                     data: payload.values,
-                    borderColor: '#b25c38',
+                    borderColor: palette.brand,
                     backgroundColor: gradient,
                     borderWidth: 2.5,
                     fill: true,
                     tension: 0.42,
                     pointRadius: 0,
                     pointHoverRadius: 5,
-                    pointHoverBackgroundColor: '#fffdf9',
-                    pointHoverBorderColor: '#b25c38',
+                    pointHoverBackgroundColor: palette.surface,
+                    pointHoverBorderColor: palette.brand,
                     pointHoverBorderWidth: 2.5,
                 },
             ],
@@ -65,7 +94,7 @@ function revenueChart(canvas, payload) {
                 tooltip: {
                     rtl: true,
                     textDirection: 'rtl',
-                    backgroundColor: '#2a1c15',
+                    backgroundColor: palette.tooltip,
                     titleFont: { family: fontFamily, weight: '700', size: 12 },
                     bodyFont: { family: fontFamily, size: 12 },
                     padding: 12,
@@ -82,7 +111,7 @@ function revenueChart(canvas, payload) {
                     grid: { display: false },
                     border: { display: false },
                     ticks: {
-                        color: '#9a8877',
+                        color: palette.text,
                         font: { family: fontFamily, size: 11 },
                         maxRotation: 0,
                         autoSkipPadding: 14,
@@ -91,10 +120,10 @@ function revenueChart(canvas, payload) {
                 },
                 y: {
                     beginAtZero: true,
-                    grid: { color: 'rgba(233, 222, 206, 0.7)' },
+                    grid: { color: palette.grid },
                     border: { display: false },
                     ticks: {
-                        color: '#9a8877',
+                        color: palette.text,
                         font: { family: fontFamily, size: 11 },
                         padding: 8,
                         callback: (value) => currencyAmount(value),
@@ -110,6 +139,10 @@ function doughnutChart(canvas, payload) {
         return;
     }
 
+    const palette = chartPalette();
+    mountChart(canvas, 'doughnutChart', payload);
+    Chart.getChart(canvas)?.destroy();
+
     const unit = payload.unit ? ` ${payload.unit}` : '';
 
     new Chart(canvas, {
@@ -120,7 +153,7 @@ function doughnutChart(canvas, payload) {
                 {
                     data: payload.values,
                     backgroundColor: payload.colors,
-                    borderColor: '#fffdf9',
+                    borderColor: palette.surface,
                     borderWidth: 3,
                     hoverOffset: 6,
                 },
@@ -135,7 +168,7 @@ function doughnutChart(canvas, payload) {
                 tooltip: {
                     rtl: true,
                     textDirection: 'rtl',
-                    backgroundColor: '#2a1c15',
+                    backgroundColor: palette.tooltip,
                     titleFont: { family: fontFamily, weight: '700', size: 12 },
                     bodyFont: { family: fontFamily, size: 12 },
                     padding: 12,
@@ -155,7 +188,12 @@ function barChart(canvas, payload) {
         return;
     }
 
+    const palette = chartPalette();
+    mountChart(canvas, 'barChart', payload);
+    Chart.getChart(canvas)?.destroy();
+
     const unit = payload.unit ? ` ${payload.unit}` : '';
+    const bars = (payload.colors || [palette.brand]).map((color) => (color === '#e7d8c8' ? palette.idleBar : color));
 
     new Chart(canvas, {
         type: 'bar',
@@ -164,7 +202,7 @@ function barChart(canvas, payload) {
             datasets: [
                 {
                     data: payload.values,
-                    backgroundColor: payload.colors || '#b25c38',
+                    backgroundColor: bars,
                     borderRadius: 8,
                     borderSkipped: false,
                     maxBarThickness: 34,
@@ -179,7 +217,7 @@ function barChart(canvas, payload) {
                 tooltip: {
                     rtl: true,
                     textDirection: 'rtl',
-                    backgroundColor: '#2a1c15',
+                    backgroundColor: palette.tooltip,
                     titleFont: { family: fontFamily, weight: '700', size: 12 },
                     bodyFont: { family: fontFamily, size: 12 },
                     padding: 12,
@@ -196,17 +234,17 @@ function barChart(canvas, payload) {
                     grid: { display: false },
                     border: { display: false },
                     ticks: {
-                        color: '#9a8877',
+                        color: palette.text,
                         font: { family: fontFamily, size: 11 },
                         maxRotation: 0,
                     },
                 },
                 y: {
                     beginAtZero: true,
-                    grid: { color: 'rgba(233, 222, 206, 0.7)' },
+                    grid: { color: palette.grid },
                     border: { display: false },
                     ticks: {
-                        color: '#9a8877',
+                        color: palette.text,
                         font: { family: fontFamily, size: 11 },
                         padding: 8,
                         precision: 0,
@@ -218,6 +256,18 @@ function barChart(canvas, payload) {
 }
 
 window.Dukkani = { revenueChart, doughnutChart, barChart };
+
+document.addEventListener('dukkani:theme', () => {
+    chartDefaults();
+
+    document.querySelectorAll('canvas[data-dukkani-chart]').forEach((canvas) => {
+        const render = window.Dukkani[canvas.dataset.dukkaniChart];
+
+        if (render && canvas.__dukkaniPayload) {
+            render(canvas, canvas.__dukkaniPayload);
+        }
+    });
+});
 
 function money(value) {
     const meta = moneyMeta();

@@ -137,7 +137,7 @@
                                         </template>
                                     </span>
                                     <div class="min-w-0 flex-1">
-                                        <input type="file" name="logo_file" accept="image/*" @change="pick($event, 'logo')" class="block w-full cursor-pointer rounded-xl border border-dashed border-line bg-white px-2.5 py-2 text-[10px] text-muted file:me-2 file:rounded-full file:border-0 file:bg-brand-soft file:px-2.5 file:py-1 file:text-[9px] file:font-bold file:text-brand-dark hover:border-brand/30">
+                                        <input type="file" name="logo_file" accept="image/*" @change="pick($event, 'logo')" class="block w-full cursor-pointer rounded-xl border border-dashed border-line bg-elevated px-2.5 py-2 text-[10px] text-muted file:me-2 file:rounded-full file:border-0 file:bg-brand-soft file:px-2.5 file:py-1 file:text-[9px] file:font-bold file:text-brand-dark hover:border-brand/30">
                                         <input type="url" name="logo_url" value="{{ old('logo_url', str_starts_with((string) $store->logo_path, 'http') ? $store->logo_path : '') }}" dir="ltr" class="input mt-2 !py-2 !text-[10px]" placeholder="https://...">
                                         @if ($store->logo_path)
                                             <label class="mt-1.5 flex items-center gap-1.5 text-[9px] text-muted">
@@ -163,7 +163,7 @@
                                         </template>
                                     </span>
                                     <div class="min-w-0 flex-1">
-                                        <input type="file" name="cover_file" accept="image/*" @change="pick($event, 'cover')" class="block w-full cursor-pointer rounded-xl border border-dashed border-line bg-white px-2.5 py-2 text-[10px] text-muted file:me-2 file:rounded-full file:border-0 file:bg-brand-soft file:px-2.5 file:py-1 file:text-[9px] file:font-bold file:text-brand-dark hover:border-brand/30">
+                                        <input type="file" name="cover_file" accept="image/*" @change="pick($event, 'cover')" class="block w-full cursor-pointer rounded-xl border border-dashed border-line bg-elevated px-2.5 py-2 text-[10px] text-muted file:me-2 file:rounded-full file:border-0 file:bg-brand-soft file:px-2.5 file:py-1 file:text-[9px] file:font-bold file:text-brand-dark hover:border-brand/30">
                                         <input type="url" name="cover_url" value="{{ old('cover_url', str_starts_with((string) $store->cover_path, 'http') ? $store->cover_path : '') }}" dir="ltr" class="input mt-2 !py-2 !text-[10px]" placeholder="https://...">
                                         @if ($store->cover_path)
                                             <label class="mt-1.5 flex items-center gap-1.5 text-[9px] text-muted">
@@ -375,7 +375,7 @@
                     </div>
 
                     @if ($planUsage['trial'])
-                        <div class="mt-4 rounded-2xl border border-gold/30 bg-gold-soft/70 px-4 py-3 text-[11px] leading-6 text-[#7a5a22]">
+                        <div class="mt-4 rounded-2xl border border-gold/30 bg-gold-soft/70 px-4 py-3 text-[11px] leading-6 text-gold-ink">
                             🎁 الحساب على تجربة Starter مجاناً — باقي <span class="font-bold">{{ $planUsage['trial_days'] }}</span> {{ $planUsage['trial_days'] === 1 ? 'يوم' : 'أيام' }}.
                             المنتجات محدودة بـ12 خلال التجربة، والاشتراك في Starter بيفتحها بلا حد.
                         </div>
@@ -422,7 +422,7 @@
                     <div class="card p-5 sm:p-6">
                         <div class="flex items-center gap-2">
                             <h2 class="text-sm font-bold text-ink">مزايا Pro</h2>
-                            <span class="rounded-full bg-violet-50 px-2.5 py-0.5 text-[10px] font-bold text-violet-600">قريباً</span>
+                            <span class="rounded-full bg-violet-50 px-2.5 py-0.5 text-[10px] font-bold text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">قريباً</span>
                         </div>
                         <p class="mt-1 text-[10px] text-muted">هذي المزايا قيد التطوير — ما منبيع شي مش شغال.</p>
                         <ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -531,7 +531,7 @@
 
             @if (config('app.demo_mode'))
                 <div class="rounded-2xl bg-gradient-to-bl from-gold-soft/80 to-brand-soft/50 p-3.5">
-                    <div class="flex items-center gap-2 text-[10px] font-bold text-[#8a672c]">
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-gold-ink">
                         <span class="size-1.5 rounded-full bg-gold"></span>
                         عرض تجريبي
                     </div>

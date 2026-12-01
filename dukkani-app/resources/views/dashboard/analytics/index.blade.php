@@ -63,7 +63,7 @@
 
         <div class="card card-hover p-5">
             <div class="flex items-start justify-between">
-                <span class="kpi-icon bg-gold-soft text-[#a47b32]">
+                <span class="kpi-icon bg-gold-soft text-gold-ink">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                 </span>
                 @include('dashboard.partials.change', ['value' => $summary['avg_order_change'], 'positive' => $summary['avg_order_change'] >= 0])
@@ -75,7 +75,7 @@
 
         <div class="card card-hover p-5">
             <div class="flex items-start justify-between">
-                <span class="kpi-icon bg-violet-50 text-violet-600">
+                <span class="kpi-icon bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
                 <span class="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-600">{{ $summary['repeat_rate'] }}% متكررون</span>
@@ -243,7 +243,7 @@
                     <h2 class="text-sm font-bold text-ink">أيام الذروة</h2>
                     <p class="mt-1 text-[11px] text-muted">توزيع الطلبات على أيام الأسبوع</p>
                 </div>
-                <span class="flex size-9 items-center justify-center rounded-full bg-gold-soft text-[#a47b32]">
+                <span class="flex size-9 items-center justify-center rounded-full bg-gold-soft text-gold-ink">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
                 </span>
             </div>

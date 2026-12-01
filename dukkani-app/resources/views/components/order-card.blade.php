@@ -6,7 +6,7 @@
         ->first();
 @endphp
 
-<div class="relative rounded-2xl border border-line/70 bg-white p-3.5 shadow-[0_1px_2px_rgba(42,28,21,0.03)] transition hover:border-brand/30 hover:shadow-[var(--shadow-soft)]">
+<div class="relative rounded-2xl border border-line/70 bg-elevated p-3.5 shadow-[0_1px_2px_rgba(42,28,21,0.03)] transition hover:border-brand/30 hover:shadow-[var(--shadow-soft)]">
     <a href="{{ route('orders.show', $order) }}" class="absolute inset-0 rounded-2xl" aria-label="فتح الطلب {{ $order->number }}"></a>
 
     <div class="pointer-events-none relative z-10">

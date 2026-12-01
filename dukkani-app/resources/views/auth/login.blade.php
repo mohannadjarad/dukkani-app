@@ -26,7 +26,7 @@
                             <p class="text-sm font-bold text-ink">العرض التجريبي متاح فوراً</p>
                             <p class="mt-1 text-xs leading-6 text-muted">دخول بنقرة واحدة بحساب جاهز ومليء ببيانات واقعية.</p>
                         </div>
-                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/70 text-brand shadow-sm">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-elevated/70 text-brand shadow-sm">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                         </span>
                     </div>
@@ -109,7 +109,7 @@
     @endif
 
     @if (config('app.demo_mode'))
-        <div class="mt-7 rounded-2xl border border-line/70 bg-white/50 px-4 py-3 text-center text-[11px] leading-6 text-muted">
+        <div class="mt-7 rounded-2xl border border-line/70 bg-elevated/50 px-4 py-3 text-center text-[11px] leading-6 text-muted">
             حساب العرض: <span dir="ltr" class="font-bold text-ink-soft">demo@dukkani.jo</span> — كلمة المرور: <span dir="ltr" class="font-bold text-ink-soft">demo1234</span>
         </div>
     @endif

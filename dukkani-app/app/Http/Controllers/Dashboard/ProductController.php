@@ -464,9 +464,9 @@ class ProductController extends Controller
         $limit = $this->plans->productLimit($store) ?? 12;
         $upgrade = $this->plans->isOnTrial($store)
             ? 'بعد الاشتراك في Starter، المنتجات بلا حد.'
-            : 'رقّي إلى Starter لإضافة منتجات بلا حد.';
+            : 'قم بترقية خطتك إلى Starter لإضافة منتجات بلا حد.';
 
-        return 'وصلتِ حد المنتجات ('.$limit.' منتجاً). '.$upgrade.' أو احذفي منتجاً لإفساح مجال.';
+        return 'وصلت إلى حد المنتجات ('.$limit.' منتجاً). '.$upgrade.' أو احذف منتجاً لإفساح مجال.';
     }
 
     protected function authorizeProduct(Product $product): Store

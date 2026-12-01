@@ -10,7 +10,7 @@
     };
     $tones = match ($tone) {
         'sage' => 'bg-sage-soft text-sage',
-        'gold' => 'bg-gold-soft text-[#8a672c]',
+        'gold' => 'bg-gold-soft text-gold-ink',
         'stone' => 'bg-canvas text-muted',
         default => 'bg-brand-soft text-brand-dark',
     };

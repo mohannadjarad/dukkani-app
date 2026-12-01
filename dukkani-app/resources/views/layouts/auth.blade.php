@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f3ea">
+    @include('partials.theme-script')
     <meta name="robots" content="noindex">
     <title>@yield('title', 'تسجيل الدخول') — {{ $brandName }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
@@ -15,12 +16,15 @@
         <section class="flex flex-col px-6 py-7 sm:px-10 lg:px-16">
             <header class="flex items-center justify-between gap-4">
                 <x-brand-mark size="sm" />
-                @if (config('app.demo_mode'))
-                    <span class="demo-pill">
-                        <span class="size-1.5 rounded-full bg-gold"></span>
-                        عرض تجريبي
-                    </span>
-                @endif
+                <div class="flex items-center gap-2">
+                    @if (config('app.demo_mode'))
+                        <span class="demo-pill">
+                            <span class="size-1.5 rounded-full bg-gold"></span>
+                            عرض تجريبي
+                        </span>
+                    @endif
+                    <x-theme-toggle />
+                </div>
             </header>
 
             <div class="mx-auto flex w-full max-w-[26rem] flex-1 flex-col justify-center py-12">
@@ -39,8 +43,8 @@
         </section>
 
         @if (config('app.demo_mode'))
-            <aside class="relative hidden p-4 lg:block">
-                <div class="relative h-full min-h-[calc(100vh-2rem)] overflow-hidden rounded-[2.5rem] bg-ink">
+            <aside class="relative hidden p-4 lg:sticky lg:top-0 lg:block lg:h-screen lg:self-start">
+                <div class="relative h-full min-h-[calc(100vh-2rem)] overflow-hidden rounded-[2.5rem] bg-night">
                     <img src="{{ asset('images/amal-bakes/store-cover.webp') }}"
                          alt="داخل مخبز أمل بيكنز"
                          class="absolute inset-0 size-full object-cover opacity-90">
@@ -89,9 +93,13 @@
                 </div>
             </aside>
         @else
-            <aside class="relative hidden p-4 lg:block">
-                <div class="relative h-full min-h-[calc(100vh-2rem)] overflow-hidden rounded-[2.5rem] bg-ink">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1d110c] via-[#2b1710] to-[#4a2416]"></div>
+            <aside class="relative hidden p-4 lg:sticky lg:top-0 lg:block lg:h-screen lg:self-start">
+                <div class="relative h-full min-h-[calc(100vh-2rem)] overflow-hidden rounded-[2.5rem] bg-night">
+                    <img src="{{ asset('images/amal-bakes/store-cover.webp') }}"
+                         alt=""
+                         aria-hidden="true"
+                         class="absolute inset-0 size-full object-cover opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1d110c]/95 via-[#1d110c]/60 to-[#1d110c]/25"></div>
                     <div class="absolute inset-0 pattern-dots opacity-20"></div>
 
                     <div class="relative flex h-full flex-col justify-between p-10 xl:p-14">

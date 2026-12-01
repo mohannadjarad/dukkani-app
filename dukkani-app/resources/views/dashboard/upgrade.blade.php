@@ -39,7 +39,7 @@
             <h1 class="mt-5 font-display text-2xl font-bold text-ink">{{ $meta['title'] }}</h1>
             <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">{{ $meta['desc'] }}</p>
 
-            <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2 text-[11px] font-bold text-[#8a672c]">
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2 text-[11px] font-bold text-gold-ink">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
                 متاحة في خطة Starter
             </div>

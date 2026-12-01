@@ -78,14 +78,14 @@
                                 @endif
 
                                 @if ($item['notes'])
-                                    <p class="mt-2 rounded-xl bg-gold-soft/50 px-3 py-1.5 text-[10px] leading-5 text-[#8a672c]">
+                                    <p class="mt-2 rounded-xl bg-gold-soft/50 px-3 py-1.5 text-[10px] leading-5 text-gold-ink">
                                         <span class="font-bold">ملاحظة:</span> {{ $item['notes'] }}
                                     </p>
                                 @endif
 
                                 <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
                                     <form method="POST" action="{{ route('storefront.cart.update', [$store, $item['key']]) }}"
-                                          x-data="{ q: {{ $item['quantity'] }} }" class="flex items-center gap-1 rounded-full border border-line bg-white p-1">
+                                          x-data="{ q: {{ $item['quantity'] }} }" class="flex items-center gap-1 rounded-full border border-line bg-elevated p-1">
                                         @csrf
                                         @method('PATCH')
                                         <button type="button" @click="q = Math.max(1, q - 1); $nextTick(() => $el.form.requestSubmit())"

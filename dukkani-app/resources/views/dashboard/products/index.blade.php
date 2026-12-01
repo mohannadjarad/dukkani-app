@@ -42,8 +42,8 @@
 
         @if ($atProductLimit)
             <div class="mt-5 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3">
-                <p class="text-xs font-bold text-[#7a5a22]">وصل عدد المنتجات إلى حد {{ $productLimit }} منتجاً.</p>
-                <p class="mt-0.5 text-[10px] leading-5 text-[#8a672c]">الاشتراك في Starter يتيح إضافة منتجات بلا حد، أو يمكن حذف منتج لإفساح مجال لمنتج جديد.</p>
+                <p class="text-xs font-bold text-gold-ink">وصل عدد المنتجات إلى حد {{ $productLimit }} منتجاً.</p>
+                <p class="mt-0.5 text-[10px] leading-5 text-gold-ink">الاشتراك في Starter يتيح إضافة منتجات بلا حد، أو يمكن حذف منتج لإفساح مجال لمنتج جديد.</p>
             </div>
         @endif
 
@@ -96,7 +96,7 @@
                 </div>
             </div>
             <div class="card flex items-center gap-3 p-4">
-                <span class="kpi-icon size-10 bg-gold-soft text-[#a47b32]"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/></svg></span>
+                <span class="kpi-icon size-10 bg-gold-soft text-gold-ink"><svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/></svg></span>
                 <div>
                     <p class="text-[11px] font-bold text-muted">التصنيفات</p>
                     <p class="font-display text-xl font-bold text-ink">{{ $stats['categories'] }}</p>
@@ -118,7 +118,7 @@
 
             <div class="mt-4 flex flex-wrap gap-2">
                 @forelse ($categories as $category)
-                    <div class="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pe-1.5 ps-3.5">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-line bg-elevated py-1.5 pe-1.5 ps-3.5">
                         <span class="text-[11px] font-bold text-ink-soft">{{ $category->name }}</span>
                         <span class="rounded-full bg-canvas px-2 py-0.5 text-[9px] font-bold text-muted">{{ $category->products_count }}</span>
                         <form method="POST" action="{{ route('products.categories.destroy', $category) }}"
@@ -227,13 +227,13 @@
                                         </span>
                                     @endif
                                     @if ($product->is_featured)
-                                        <span class="inline-flex items-center gap-1 rounded-full bg-gold-soft/95 px-2.5 py-1 text-[9px] font-bold text-[#8a672c] shadow-sm backdrop-blur">
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-gold-soft/95 px-2.5 py-1 text-[9px] font-bold text-gold-ink shadow-sm backdrop-blur">
                                             <span class="size-1.5 rounded-full bg-gold"></span>
                                             مميّز
                                         </span>
                                     @endif
                                     @if (! $product->is_active)
-                                        <span class="inline-flex items-center gap-1 rounded-full bg-ink/80 px-2.5 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-night/80 px-2.5 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
                                             مخفي
                                         </span>
                                     @endif
@@ -242,7 +242,7 @@
                                 <form method="POST" action="{{ route('products.availability', $product) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button class="flex size-8 items-center justify-center rounded-full bg-white/90 text-ink-soft shadow-sm backdrop-blur transition hover:bg-white" title="{{ $product->is_active ? 'إخفاء من المتجر' : 'إظهار في المتجر' }}" aria-label="تبديل الظهور">
+                                    <button class="flex size-8 items-center justify-center rounded-full bg-white/90 text-night shadow-sm backdrop-blur transition hover:bg-white" title="{{ $product->is_active ? 'إخفاء من المتجر' : 'إظهار في المتجر' }}" aria-label="تبديل الظهور">
                                         @if ($product->is_active)
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                                         @else
@@ -253,7 +253,7 @@
                             </div>
 
                             @unless ($product->is_active)
-                                <div class="absolute inset-0 bg-ink/20"></div>
+                                <div class="absolute inset-0 bg-night/20"></div>
                             @endunless
                         </div>
 

@@ -17,7 +17,7 @@
         $eventTones = [
             'brand' => 'bg-brand-soft text-brand',
             'emerald' => 'bg-sage-soft text-sage',
-            'gold' => 'bg-gold-soft text-[#a47b32]',
+            'gold' => 'bg-gold-soft text-gold-ink',
             'sage' => 'bg-sage-soft text-sage',
             'stone' => 'bg-canvas text-muted',
         ];
@@ -178,7 +178,7 @@
                                             <p class="mt-1 text-[9px] leading-5 text-muted/70">{{ $item->optionsLabel() }}</p>
                                         @endif
                                         @if ($item->notes)
-                                            <p class="mt-1 rounded-lg bg-gold-soft/40 px-2 py-1 text-[9px] leading-5 text-[#8a672c]">{{ $item->notes }}</p>
+                                            <p class="mt-1 rounded-lg bg-gold-soft/40 px-2 py-1 text-[9px] leading-5 text-gold-ink">{{ $item->notes }}</p>
                                         @endif
                                     </div>
                                     <span class="shrink-0 text-xs font-bold text-ink">{{ $item->lineTotalFormatted() }}</span>
@@ -306,7 +306,7 @@
                 </div>
 
                 <div class="mt-4 flex items-start gap-2.5 rounded-2xl bg-canvas/60 px-3.5 py-3">
-                    <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white text-muted">
+                    <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-elevated text-muted">
                         @if ($isDelivery)
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
                         @else
@@ -323,8 +323,8 @@
 
                 @if ($order->customer_notes)
                     <div class="mt-3 rounded-2xl border border-gold/30 bg-gold-soft/40 px-3.5 py-3">
-                        <p class="text-[9px] font-bold text-[#8a672c]">ملاحظات العميل</p>
-                        <p class="mt-1 text-[10px] leading-5 text-[#8a672c]">{{ $order->customer_notes }}</p>
+                        <p class="text-[9px] font-bold text-gold-ink">ملاحظات العميل</p>
+                        <p class="mt-1 text-[10px] leading-5 text-gold-ink">{{ $order->customer_notes }}</p>
                     </div>
                 @endif
             </div>

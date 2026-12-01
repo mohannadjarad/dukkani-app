@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f3ea">
+    @include('partials.theme-script')
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="{{ $store->tagline ?? $store->name }}">
     @php
@@ -40,7 +41,7 @@
     x-on:pageshow.window="mobile = false"
     @keydown.escape.window="mobile = false"
 >
-    <div class="bg-ink text-white/70">
+    <div class="bg-night text-white/70">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 text-[10px] sm:px-8">
             <p class="flex min-w-0 items-center gap-2">
                 <span class="size-1.5 shrink-0 rounded-full bg-gold"></span>
@@ -70,14 +71,16 @@
             </a>
 
             <nav class="hidden items-center gap-0.5 lg:flex">
-                <a href="{{ route('storefront.home', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.home') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-white hover:text-ink' }}">الرئيسية</a>
-                <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.menu', 'storefront.product') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-white hover:text-ink' }}">المنيو</a>
-                <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.track.lookup', 'track.show') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-white hover:text-ink' }}">متابعة طلبي</a>
-                <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-white hover:text-ink">عن المتجر</a>
-                <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-white hover:text-ink">التواصل معنا</a>
+                <a href="{{ route('storefront.home', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.home') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">الرئيسية</a>
+                <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.menu', 'storefront.product') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">المنيو</a>
+                <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.track.lookup', 'track.show') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">متابعة طلبي</a>
+                <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-elevated hover:text-ink">عن المتجر</a>
+                <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-elevated hover:text-ink">التواصل معنا</a>
             </nav>
 
             <div class="ms-auto flex items-center gap-1.5 sm:gap-2">
+                <x-theme-toggle />
+
                 <a href="{{ route('storefront.cart', $store) }}" class="icon-btn relative" aria-label="سلة الطلب">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
                     @if ($cartCount > 0)
@@ -191,7 +194,7 @@
                         </a>
                         @if ($store->instagram)
                             <a href="https://instagram.com/{{ ltrim($store->instagram, '@') }}" target="_blank" rel="noopener" class="flex items-center gap-2.5 transition hover:text-brand">
-                                <span class="flex size-8 items-center justify-center rounded-xl bg-gold-soft text-[#a47b32]"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+                                <span class="flex size-8 items-center justify-center rounded-xl bg-gold-soft text-gold-ink"><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
                                 <span dir="ltr">{{ '@'.ltrim($store->instagram, '@') }}</span>
                             </a>
                         @endif
@@ -216,7 +219,7 @@
 
     @if (session('status'))
         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5500)" x-transition
-             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-white px-4 py-3.5 shadow-[var(--shadow-lift)]">
+             class="fixed bottom-6 start-6 z-[60] flex max-w-sm items-start gap-3 rounded-2xl border border-sage/20 bg-elevated px-4 py-3.5 shadow-[var(--shadow-lift)]">
             <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-sage">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
             </span>

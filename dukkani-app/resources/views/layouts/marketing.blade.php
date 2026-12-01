@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f3ea">
+    @include('partials.theme-script')
     <title>@yield('title', 'دكّاني — متجرك الإلكتروني جاهز في دقيقة')</title>
     <meta name="description" content="@yield('meta_description', 'دكّاني منصة عربية تمنح أصحاب المشاريع المنزلية متجراً إلكترونياً برابط خاص، ولوحة طلبات بسيطة تعمل من الهاتف. بدء مجاني.')">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -20,7 +21,7 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen bg-canvas text-ink">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-elevated focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink">
         تخطّي إلى المحتوى
     </a>
 
@@ -42,11 +43,12 @@
             </nav>
 
             <div class="flex items-center gap-2">
+                <x-theme-toggle />
                 <a href="{{ route('login') }}" class="rounded-full px-3 py-2 text-[11px] font-bold text-ink-soft transition hover:text-brand sm:text-xs">دخول</a>
                 @if ($signupOpen)
                     <a href="{{ route('register') }}" class="btn-primary !px-3.5 !py-2 text-[11px] sm:!px-5 sm:text-xs">إنشاء متجر</a>
                 @else
-                    <span class="rounded-full bg-gold-soft px-3 py-2 text-[10px] font-bold text-[#8a672c]">التسجيل قريباً</span>
+                    <span class="rounded-full bg-gold-soft px-3 py-2 text-[10px] font-bold text-gold-ink">التسجيل قريباً</span>
                 @endif
             </div>
         </div>

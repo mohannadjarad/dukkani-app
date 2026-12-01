@@ -8,7 +8,7 @@
         $planTone = [
             'free' => 'bg-canvas text-muted',
             'starter' => 'bg-brand-soft text-brand-dark',
-            'pro' => 'bg-violet-50 text-violet-600',
+            'pro' => 'bg-violet-50 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300',
         ];
     @endphp
 
@@ -70,7 +70,7 @@
                                 @endif
                                 <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold {{ $planTone[$row['plan']] ?? 'bg-canvas text-muted' }}">{{ $row['label'] }}</span>
                                 @if ($row['trial'])
-                                    <span class="rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold text-[#8a672c]">تجربة</span>
+                                    <span class="rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold text-gold-ink">تجربة</span>
                                 @endif
                                 @if ($row['expired'])
                                     <span class="rounded-full bg-danger-soft px-2.5 py-0.5 text-[10px] font-bold text-danger">منتهية</span>

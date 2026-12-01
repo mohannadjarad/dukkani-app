@@ -1,6 +1,8 @@
 @import './fonts.css';
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -12,10 +14,12 @@
 
     --color-canvas: #f8f3ea;
     --color-surface: #fffdf9;
+    --color-elevated: #ffffff;
     --color-ink: #2a1c15;
     --color-ink-soft: #4a382d;
     --color-muted: #837164;
     --color-line: #e9dece;
+    --color-night: #2a1c15;
     --color-brand: #b25c38;
     --color-brand-dark: #8e4425;
     --color-brand-soft: #f6e7dd;
@@ -23,6 +27,7 @@
     --color-sage-soft: #eaf0e6;
     --color-gold: #c9a15a;
     --color-gold-soft: #f7eedc;
+    --color-gold-ink: #8a672c;
     --color-danger: #b3443a;
     --color-danger-soft: #fbeae7;
 
@@ -30,8 +35,50 @@
     --shadow-lift: 0 2px 4px rgba(42, 28, 21, 0.05), 0 22px 48px -24px rgba(42, 28, 21, 0.32);
 }
 
+/*
+ * The whole UI is built on semantic colour utilities (bg-surface, text-ink,
+ * border-line...), so redefining the tokens on <html class="dark"> flips every
+ * page at once. Hardcoded photo overlays and brand-on-brand elements keep
+ * their own explicit colours.
+ */
+html.dark {
+    color-scheme: dark;
+
+    --color-canvas: #14110e;
+    --color-surface: #1d1814;
+    --color-elevated: #28211c;
+    --color-ink: #f4ede5;
+    --color-ink-soft: #d9cbbf;
+    --color-muted: #a08d7e;
+    --color-line: #372d25;
+    --color-night: #0d0a08;
+    --color-brand: #b25c38;
+    --color-brand-dark: #e8a080;
+    --color-brand-soft: #3a241b;
+    --color-sage: #9fb598;
+    --color-sage-soft: #232d21;
+    --color-gold: #d8b071;
+    --color-gold-soft: #332817;
+    --color-gold-ink: #e3c58c;
+    --color-danger: #e07b70;
+    --color-danger-soft: #3a211f;
+
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -18px rgba(0, 0, 0, 0.65);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
+}
+
+html.dark .select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23a08d7e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+}
+
+/* brand-dark doubles as link text in dark mode, so the button hover goes darker instead. */
+html.dark .btn-primary:hover {
+    background-color: #9d4f2f;
+}
+
 @layer base {
     html {
+        color-scheme: light;
         scroll-behavior: smooth;
         /* Stop section links (#about, #contact) landing under the sticky header. */
         scroll-padding-top: 5rem;
@@ -76,11 +123,11 @@
     }
 
     .btn-secondary {
-        @apply inline-flex select-none items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-bold text-ink-soft transition duration-200 hover:border-brand/30 hover:bg-white hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex select-none items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-bold text-ink-soft transition duration-200 hover:border-brand/30 hover:bg-elevated hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-ghost {
-        @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-ink-soft transition duration-200 hover:bg-white hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-ink-soft transition duration-200 hover:bg-elevated hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-danger {
@@ -92,7 +139,7 @@
     }
 
     .icon-btn {
-        @apply inline-flex size-10 items-center justify-center rounded-full border border-transparent text-ink-soft transition hover:border-line hover:bg-white hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/15;
+        @apply inline-flex size-10 items-center justify-center rounded-full border border-transparent text-ink-soft transition hover:border-line hover:bg-elevated hover:text-ink focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/15;
     }
 
     .card {
@@ -108,16 +155,16 @@
     }
 
     .input {
-        @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
+        @apply w-full rounded-2xl border border-line bg-elevated px-4 py-3 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
     }
 
     .select {
-        @apply w-full appearance-none rounded-2xl border border-line bg-white bg-[length:16px] bg-[position:left_1rem_center] bg-no-repeat px-4 py-3 pl-10 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
+        @apply w-full appearance-none rounded-2xl border border-line bg-elevated bg-[length:16px] bg-[position:left_1rem_center] bg-no-repeat px-4 py-3 pl-10 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23837164' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
     }
 
     .textarea {
-        @apply w-full min-h-28 resize-y rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
+        @apply w-full min-h-28 resize-y rounded-2xl border border-line bg-elevated px-4 py-3 text-sm text-ink shadow-[0_1px_1px_rgba(42,28,21,0.03)] placeholder:text-muted/55 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
     }
 
     .field-error {
@@ -129,11 +176,11 @@
     }
 
     .demo-pill {
-        @apply inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold-soft px-3 py-1 text-[11px] font-bold text-[#8a672c];
+        @apply inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold-soft px-3 py-1 text-[11px] font-bold text-gold-ink;
     }
 
     .sidebar-link {
-        @apply flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium text-ink-soft transition duration-200 hover:bg-white hover:text-ink;
+        @apply flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium text-ink-soft transition duration-200 hover:bg-elevated hover:text-ink;
     }
 
     .sidebar-link-active {
@@ -171,7 +218,7 @@
     }
 
     .table-base tbody tr {
-        @apply transition hover:bg-canvas/60;
+        @apply transition hover:bg-elevated/50;
     }
 
     .divider {
