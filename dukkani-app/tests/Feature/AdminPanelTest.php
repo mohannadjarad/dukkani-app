@@ -192,6 +192,26 @@ class AdminPanelTest extends TestCase
         $this->assertNull(app(PlanService::class)->orderLimit($this->store));
     }
 
+    public function test_the_admin_can_activate_starter_for_six_months(): void
+    {
+        $this->actingAs($this->admin)
+            ->post(route('admin.stores.plan', $this->store), [
+                'plan' => 'starter',
+                'months' => 6,
+            ])
+            ->assertRedirect();
+
+        $this->store->refresh();
+
+        $this->assertSame('starter', $this->store->plan);
+        $this->assertFalse($this->store->is_trial);
+        $this->assertNotNull($this->store->plan_expires_at);
+        $this->assertTrue($this->store->plan_expires_at->between(
+            now()->addMonths(6)->addDays(6),
+            now()->addMonths(6)->addDays(8),
+        ));
+    }
+
     public function test_the_admin_cannot_assign_pro_because_it_is_not_for_sale(): void
     {
         $this->actingAs($this->admin)

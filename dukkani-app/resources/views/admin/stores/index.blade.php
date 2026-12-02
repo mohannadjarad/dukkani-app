@@ -137,7 +137,7 @@
                 </dl>
 
                 <div class="mt-4 space-y-4 border-t border-line/60 pt-4">
-                    <form method="POST" action="{{ route('admin.stores.plan', $store) }}" x-data="{ plan: '{{ $row['stored_plan'] }}' }" class="flex flex-wrap items-end gap-2">
+                    <form method="POST" action="{{ route('admin.stores.plan', $store) }}" x-data="{ plan: '{{ $row['stored_plan'] }}', months: '' }" class="flex flex-wrap items-end gap-2">
                         @csrf
                         <div>
                             <label class="label !mb-1.5 !text-[10px] !text-muted">الخطة</label>
@@ -151,9 +151,19 @@
                             </select>
                         </div>
                         <div>
+                            <label class="label !mb-1.5 !text-[10px] !text-muted">المدة</label>
+                            <select name="months" x-model="months" x-bind:disabled="plan === 'free'" class="input !py-2 !text-xs">
+                                <option value="">تاريخ محدد</option>
+                                <option value="1">شهر</option>
+                                <option value="3">3 أشهر</option>
+                                <option value="6">6 أشهر</option>
+                                <option value="12">سنة</option>
+                            </select>
+                        </div>
+                        <div>
                             <label class="label !mb-1.5 !text-[10px] !text-muted">تنتهي في</label>
                             <input type="date" name="ends_at" value="{{ $row['expires_at']?->format('Y-m-d') }}" min="{{ now()->toDateString() }}"
-                                   x-bind:disabled="plan === 'free'" class="input !py-2 !text-xs" dir="ltr">
+                                   x-bind:disabled="plan === 'free' || months !== ''" class="input !py-2 !text-xs" dir="ltr">
                         </div>
                         <label x-show="plan !== 'free'" class="flex h-[34px] items-center gap-1.5 rounded-xl border border-line bg-surface px-2.5 text-[10px] font-bold text-muted">
                             <input type="checkbox" name="is_trial" value="1" @checked($row['trial_flag']) class="size-3.5 rounded border-line text-brand">
@@ -161,7 +171,7 @@
                         </label>
                         <button class="btn-primary btn-sm">حفظ الخطة</button>
                         <p class="basis-full text-[10px] leading-4 text-muted/70">
-                            ترك التاريخ فارغاً يعني خطة بلا انتهاء. التجربة تُحسب حتى نهاية اليوم المحدد.
+                            اختر مدة جاهزة أو تاريخاً محدداً. عند اختيار المدة تُحسب من اليوم وتُلغى قيمة التاريخ.
                         </p>
                     </form>
 

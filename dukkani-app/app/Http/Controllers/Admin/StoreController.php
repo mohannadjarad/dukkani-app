@@ -117,7 +117,7 @@ class StoreController extends Controller
     {
         $data = $request->validate([
             'plan' => ['required', Rule::in($this->plans->purchasableKeys())],
-            'months' => ['nullable', 'integer', Rule::in([1, 3, 12])],
+            'months' => ['nullable', 'integer', Rule::in([1, 3, 6, 12])],
             'ends_at' => ['nullable', 'date'],
             'is_trial' => ['nullable', 'boolean'],
         ], [
@@ -146,15 +146,15 @@ class StoreController extends Controller
             ]);
         }
 
-        if ($endsAt !== null) {
-            // The admin picked the exact day the plan should end.
-            $this->plans->setPlan($store, $plan, $endsAt, $trial);
-        } elseif ($months !== null) {
+        if ($months !== null) {
             if ($trial) {
                 $this->plans->setPlan($store, $plan, now()->addMonths($months)->endOfDay(), true);
             } else {
                 $this->plans->activate($store, $plan, $months);
             }
+        } elseif ($endsAt !== null) {
+            // The admin picked the exact day the plan should end.
+            $this->plans->setPlan($store, $plan, $endsAt, $trial);
         } else {
             if ($trial) {
                 throw ValidationException::withMessages([

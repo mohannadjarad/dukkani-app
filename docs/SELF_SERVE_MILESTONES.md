@@ -325,7 +325,7 @@ Flag off hides registration, but the welcome route can stay for existing users. 
 - [x] Arabic `/terms` and `/privacy` pages (draft, flagged for legal review).
 - [x] Consent line at checkout: "بإرسال الطلب تكون الموافقة على سياسة الخصوصية."
 - [x] `terms_accepted_at` recorded at signup (already captured in M2; surface it in admin).
-- [x] Upgrade page: Starter price in store currency, CliQ/bank details, prefilled WhatsApp button.
+- [x] Upgrade page: Starter price in store currency, prefilled WhatsApp upgrade button.
 - [x] Explain the ladder: 3-day trial → Free limits → Starter.
 - [ ] Optional: delete store from settings with password confirmation. *(deferred — not needed for the pilot)*
 - [x] UTM capture on `/register` → `signup_source`.

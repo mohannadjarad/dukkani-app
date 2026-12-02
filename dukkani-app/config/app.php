@@ -91,8 +91,12 @@ return [
 
     'legal_draft' => (bool) env('LEGAL_DRAFT', true),
 
+    // Monitored inbox for legal/privacy requests. Keep this separate from the
+    // no-reply mail "from" address so users always reach a human.
+    'legal_contact_email' => env('LEGAL_CONTACT_EMAIL') ?: 'mohannadcom123@gmail.com',
+
     // Fixed revision date shown at the top of the terms and privacy pages.
-    'legal_updated_at' => env('LEGAL_UPDATED_AT', '2026-11-30'),
+    'legal_updated_at' => env('LEGAL_UPDATED_AT', '2026-12-02'),
 
     /*
     |--------------------------------------------------------------------------
