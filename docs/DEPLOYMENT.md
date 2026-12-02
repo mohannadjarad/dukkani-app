@@ -208,8 +208,9 @@ Render Free suspends after about 15 minutes of inactivity. Use
 [cron-job.org](https://cron-job.org):
 
 1. Create a job for `https://dukkani-prod.onrender.com/up`.
-2. Schedule every **10 minutes**, active **24/7**, in the **UTC** timezone
-   (`*/10 * * * *`).
+2. Delete the old `dukkani-demo` service first, then schedule every **10
+   minutes**, active **24/7**, in the **UTC** timezone (`*/10 * * * *`). Both
+   services share the 750-hour workspace budget until the demo is deleted.
 3. Set the request timeout to **30 seconds** (cron-job.org's maximum). The first
    ping after a Render restart can time out while the service boots, but the
    request still wakes it; the next ping succeeds. Set failure notifications to
