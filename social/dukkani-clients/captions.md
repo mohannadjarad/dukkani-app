@@ -28,7 +28,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 >
 > بالعربي، على الجوال، وبدون عمولة على طلباتك.
 >
-> 👀 شوفي المنصة شغّالة: https://dukkani-demo.onrender.com
+> 👀 شوفي المنصة شغّالة: https://dukkani-prod.onrender.com
 > 📲 وابدأي متجرك بواتساب: https://wa.me/972569991081
 >
 > #دكاني #متجر_إلكتروني #مشاريع_منزلية #حلويات #فلسطين #غزة #مصر #الأردن #متاجر_أونلاين #ريادة_الأعمال
@@ -37,7 +37,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 
 > صار عنّا متجرين حقيقيين على دكاني 🌸 واحد بمصر وواحد بفلسطين — بيستقبلوا طلبات فعلية.
 > متجرك الأونلاين + كل طلباتك بلوحة وحدة، بالعربي وبدون عمولة.
-> 👀 ديمو: https://dukkani-demo.onrender.com
+> 👀 ديمو: https://dukkani-prod.onrender.com
 > 📲 ابعث «متجر»: https://wa.me/972569991081
 > #دكاني #متجر_إلكتروني #مشاريع_منزلية #فلسطين #مصر
 
@@ -57,7 +57,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 >
 > بالعربي، على الموبايل، وبدون عمولة على أوردراتك.
 >
-> 👀 شوفي المنصة شغالة: https://dukkani-demo.onrender.com
+> 👀 شوفي المنصة شغالة: https://dukkani-prod.onrender.com
 > 📲 ابدأي متجرك واتساب: https://wa.me/972569991081
 >
 > #دكاني #متجر_اونلاين #مشاريع_منزلية #حلويات #مصر #القاهرة #ريادة_الأعمال
@@ -77,7 +77,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 >
 > بالعربي، على الجوال، وبدون عمولة على طلباتك.
 >
-> 👀 جرّبي الديمو: https://dukkani-demo.onrender.com
+> 👀 جرّبي الديمو: https://dukkani-prod.onrender.com
 > 📲 ابعث «متجر» على الواتساب: https://wa.me/972569991081
 >
 > #دكاني #متجر_إلكتروني #مشاريع_منزلية #غزة #فلسطين #جنين #حلويات #ريادة_الأعمال
@@ -100,7 +100,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 > The interesting part isn't the feature list — it's that the same product works
 > in two countries with different currencies, delivery rules and payment habits.
 >
-> Live demo: https://dukkani-demo.onrender.com
+> Live demo: https://dukkani-prod.onrender.com
 > Start a store: https://wa.me/972569991081
 >
 > #Dukkani #Ecommerce #MENA #SaaS #SmallBusiness #Palestine #Egypt #Jordan
@@ -116,7 +116,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 > دكاني: متجر أونلاين عربي + لوحة طلبات + سجل زبائن + تقارير — لمشاريع المنزل.
 > بدون عمولة على الطلبات.
 >
-> الديمو المباشر: https://dukkani-demo.onrender.com
+> الديمو المباشر: https://dukkani-prod.onrender.com
 > لبدء متجر: https://wa.me/972569991081
 >
 > #دكاني #تجارة_إلكترونية #ريادة_الأعمال #مشاريع_منزلية #فلسطين #مصر #الأردن
@@ -134,7 +134,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 > ✅ سجل زبائن + تقارير بسيطة
 >
 > بجهّزلك متجرك جاهز بمنتجاتك وأسعارك.
-> 👀 الديمو: https://dukkani-demo.onrender.com
+> 👀 الديمو: https://dukkani-prod.onrender.com
 > 📲 واتساب: https://wa.me/972569991081
 
 ---
@@ -142,7 +142,7 @@ one in Jenin. No store names, no prices, CTA is WhatsApp **and** the live demo.
 ## Links
 
 - WhatsApp: <https://wa.me/972569991081>
-- Live demo: <https://dukkani-demo.onrender.com>
+- Live demo: <https://dukkani-prod.onrender.com>
 
 ## Music credit (required)
 

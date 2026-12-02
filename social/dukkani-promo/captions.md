@@ -23,7 +23,7 @@ Always add the music credit (licence requirement):
 
 قمّة الراحة: إنت بمطبخك، ودكاني بيستقبل الطلبات عنك 🍰
 
-جرّب الديمو مباشر: https://dukkani-demo.onrender.com
+جرّب الديمو مباشر: https://dukkani-prod.onrender.com
 للاشتراك والحجز: واتساب ‎+972 56 999 1081
 
 #متجر_اونلاين #مشروع_منزلي #دكاني #حلويات_بيتية #الاردن #فلسطين #مصر
@@ -41,7 +41,7 @@ Always add the music credit (licence requirement):
 
 إنت بمطبخك، ودكاني بيستقبل الطلبات عنك.
 
-🌐 جرّب الديمو: https://dukkani-demo.onrender.com
+🌐 جرّب الديمو: https://dukkani-prod.onrender.com
 📲 للاشتراك: ‎+972 56 999 1081
 
 بدون عمولة على طلباتك.
@@ -59,7 +59,7 @@ ready WhatsApp message for each customer.
 
 You cook. Dukkani takes the orders. No commission on your orders.
 
-Try the live demo: https://dukkani-demo.onrender.com
+Try the live demo: https://dukkani-prod.onrender.com
 Subscribe on WhatsApp: +972 56 999 1081
 
 ---

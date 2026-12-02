@@ -1,14 +1,14 @@
 # Deploying Dukkani
 
-Dukkani runs as two Render web services built from `render.yaml`:
+Dukkani runs as a single Render web service built from `render.yaml`:
 
 | Service | Purpose | Database | Files |
 |---|---|---|---|
-| `dukkani-demo` | Public demo with seeded data | SQLite on the container (ephemeral) | Local demo assets |
-| `dukkani-prod` | Production pilot | Neon Postgres | Cloudinary |
+| `dukkani-prod` | Production, self-serve signup | Neon Postgres | Cloudinary |
 
-Both run on Render's **free** plan. No paid add-on, no credit card, no Render
-disk, and no S3 bucket are required.
+It runs on Render's **free** plan for now. No paid add-on, no credit card, no
+Render disk, and no S3 bucket are required. Upgrade to the $7 paid instance
+before onboarding paying sellers.
 
 ## Free-tier components
 
@@ -18,11 +18,13 @@ disk, and no S3 bucket are required.
 | Database | Neon Free, AWS `eu-central-1` (Frankfurt) | 1 GB, direct connection |
 | Images | Cloudinary Free | 25 credits, `f_auto,q_auto` delivery |
 | Backups | GitHub Actions artifacts | Daily `pg_dump`, 90-day retention |
-| Keep-alive | cron-job.org | `/up` every 10 minutes, 06:00–20:00 UTC |
+| Keep-alive | cron-job.org | `/up` every 10 minutes, 24/7 |
 | Domain | `*.onrender.com` | Free Render subdomain |
 
-> The 750 hours are shared by the whole workspace. Never add a keep-alive
-> pinger to `dukkani-demo`; only ping `dukkani-prod`.
+> The 750 hours now belong to `dukkani-prod` alone. A 31-day month is 744
+> hours, so 24/7 fits with about 6 hours to spare. Watch the Billing page near
+> the end of long months; if Render warns, sleep the service for one hour a day
+> or upgrade to the paid instance.
 
 ## 1. Neon Postgres
 
@@ -68,9 +70,6 @@ Delivery URLs are generated with `f_auto,q_auto,w_800`; product thumbnails use
 `f_auto,q_auto,w_400`. Replacing or deleting an image removes the old Cloudinary
 asset.
 
-`dukkani-demo` has no Cloudinary account. Because `DEMO_MODE=true`, its uploads
-keep using the container disk through the local fallback, exactly as before.
-
 ## 3. GitHub secret for backups
 
 In the GitHub repository: **Settings → Secrets and variables → Actions → New
@@ -87,9 +86,14 @@ prints it.
 1. Open the [Render Dashboard](https://dashboard.render.com) → **New +** →
    **Blueprint**.
 2. Connect the repository that contains `render.yaml` at its root.
-3. Apply the Blueprint. Render creates or updates both services:
-   - `dukkani-demo` (unchanged, SQLite)
-   - `dukkani-prod` (Docker, Frankfurt, free, `/up` health check)
+3. Apply the Blueprint. Render creates or updates `dukkani-prod` (Docker,
+   Frankfurt, free, `/up` health check).
+
+   > Removing a service from `render.yaml` does **not** delete it. After the
+   > sync, open the Render Dashboard and delete the old `dukkani-demo` service
+   > manually. Do this only after `dukkani-prod` is healthy; deleting the demo
+   > frees the rest of the workspace's 750 instance-hours for production.
+
 4. Render prompts for every `sync: false` value on `dukkani-prod`:
 
    | Variable | Value |
@@ -204,17 +208,18 @@ Render Free suspends after about 15 minutes of inactivity. Use
 [cron-job.org](https://cron-job.org):
 
 1. Create a job for `https://dukkani-prod.onrender.com/up`.
-2. Schedule every **10 minutes** (`*/10 6-19 * * *`) in the **UTC** timezone,
-   active **06:00–19:50 UTC**.
+2. Schedule every **10 minutes**, active **24/7**, in the **UTC** timezone
+   (`*/10 * * * *`).
 3. Set the request timeout to **30 seconds** (cron-job.org's maximum). The first
-   ping after an overnight sleep can time out while Render cold-starts, but the
-   request still wakes the service; the next ping succeeds. Set failure
-   notifications to fire only after 2–3 consecutive failures.
+   ping after a Render restart can time out while the service boots, but the
+   request still wakes it; the next ping succeeds. Set failure notifications to
+   fire only after 2–3 consecutive failures.
 4. Accept any 2xx response; the health route does not touch Postgres.
-5. Do not create a second job for `dukkani-demo`.
 
-A 14-hour daily window costs roughly 420 instance-hours per month, leaving room
-for the demo inside the shared 750-hour workspace budget.
+A 24/7 pinger uses about 744 instance-hours in a 31-day month. That fits the
+750-hour allowance with roughly 6 hours to spare. If Render warns that you are
+close, pause the pinger for one hour a day or move the service to the paid
+instance.
 
 ## 7. Backups and restore
 
@@ -277,22 +282,7 @@ the database stores their URLs and public IDs.
       `GET /up` 200 from the `cron-job.org` user agent every 10 minutes.)
 - [x] No reliance on local SQLite or container-local uploads in production.
 
-## 9. Demo service
-
-`dukkani-demo` is intentionally separate:
-
-- SQLite file at `/var/data/database.sqlite` inside the ephemeral container.
-- `DEMO_MODE=true` enables one-click login, sample labels, and the local image
-  fallback (no Cloudinary account needed).
-- `DEMO_SEED=true` seeds an empty database on first boot.
-- No keep-alive pinger.
-- Login: `demo@dukkani.jo` / `demo1234`, or **دخول سريع إلى لوحة التحكم**.
-- Live at `https://dukkani-demo.onrender.com`.
-
-If you ever add a paid disk, the Blueprint comments show the disk block; do not
-add `maxShutdownDelaySeconds` to a service that mounts a disk.
-
-## 10. Plans and admin panel
+## 9. Plans and admin panel
 
 Plan limits live in `config/plans.php` and can be edited without code changes.
 The three plans are Free (15 orders, 12 products, 1 user), Starter (unlimited),
@@ -324,7 +314,7 @@ owner, plan, monthly usage, and last login. It can:
 - grant extra orders (`order_limit_override`, added on top of the free base),
   suspend a store (its storefront returns 404), or reopen it.
 
-## 11. Local development
+## 10. Local development
 
 Local development stays on SQLite. The Docker image adds `pdo_pgsql`, but local
 PHP does not need it.
@@ -346,7 +336,7 @@ Image uploads use Cloudinary when `CLOUDINARY_URL` is set. With an empty
 `testing`. Any other environment, including production, returns a clear Arabic
 validation error instead of storing the file on an ephemeral disk.
 
-## 12. Monitoring
+## 11. Monitoring
 
 Everything runs on free tiers, so each one has a ceiling. Watch these, in order
 of how badly a breach hurts:
@@ -354,7 +344,7 @@ of how badly a breach hurts:
 | What | Where | Watch for | If it is hit |
 |---|---|---|---|
 | App health | `https://dukkani-prod.onrender.com/up` + the cron-job.org job | Non-2xx, or 2–3 consecutive pinger failures | Open the Render logs; usually a bad `APP_KEY` or a Neon connection error |
-| Render instance hours | Render dashboard → Billing | 750 hours/workspace/month across **both** services | The pinger window (`*/10 6-19`) keeps prod near 420 h; never pinger the demo |
+| Render instance hours | Render dashboard → Billing | 750 hours/month; 24/7 prod uses ~744h in a 31-day month | Pause the pinger for one hour a day, or upgrade to the paid instance |
 | Neon storage & egress | Neon dashboard → project → Usage | 1 GB storage, 5 GB egress / month | Images live on Cloudinary, not Neon. If egress spikes, look for a polling client |
 | Cloudinary credits | Cloudinary console → Usage | 25 credits/month, bandwidth | Delivery uses `f_auto,q_auto`; re-check before adding larger images |
 | Backups | GitHub → Actions → daily backup job | A failed or missing run | Re-run manually; download the artifact before it expires (90 days) |
@@ -363,7 +353,7 @@ There is no uptime product in the stack; the cron-job.org failure notifications
 and the Render deploy log are the whole monitoring story. Keep
 `dukkani:admin:grant` handy so a second admin can always reach `/admin/stores`.
 
-## 13. Troubleshooting
+## 12. Troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|
@@ -374,4 +364,3 @@ and the Render deploy log are the whole monitoring story. Keep
 | Image upload shows `خدمة الصور غير مهيأة` | `CLOUDINARY_URL` is missing or empty in that environment. |
 | `pg_dump: server version ... pg_dump version` | The backup workflow pins the newest PostgreSQL client; re-run the job. |
 | Health check fails | Inspect the boot log before Apache starts; usually a bad `APP_KEY` or database connection. |
-| Demo data resets | Expected: `dukkani-demo` has no persistent disk. |

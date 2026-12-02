@@ -1,20 +1,20 @@
 # Dukkani — an Arabic-first storefront and order desk for home businesses
 
-**A working Laravel demo for أمل بيكنز (Amal Bakes), a home bakery in Amman.**
+**A working Laravel storefront and order desk for أمل بيكنز (Amal Bakes), a home bakery in Amman.**
 
-[العربية](CASE_STUDY.ar.md) · [Live demo](https://dukkani-demo.onrender.com) · Demo login: `demo@dukkani.jo` / `demo1234`
+[العربية](CASE_STUDY.ar.md) · [Live app](https://dukkani-prod.onrender.com)
 
 ## Snapshot
 
 | | |
 |---|---|
 | **Role** | Product design, UX writing, front-end and back-end development |
-| **Type** | Portfolio demo of a small-business SaaS vertical slice |
+| **Type** | Portfolio case study of a small-business SaaS vertical slice |
 | **Year** | 2026 |
-| **Stack** | Laravel 12, PHP 8.4, Blade, Tailwind CSS 4, Alpine.js, Chart.js, Vite 7, SQLite |
+| **Stack** | Laravel 12, PHP 8.4, Blade, Tailwind CSS 4, Alpine.js, Chart.js, Vite 7, SQLite (local), Postgres (production) |
 | **Language** | Arabic only, RTL throughout |
-| **Scale** | 1 store, 4 categories, 10 products, 14 customers, 32 orders, 143 tests |
-| **Hosting** | Render (Docker, free tier) — [live demo](https://dukkani-demo.onrender.com) |
+| **Scale** | 1 store, 4 categories, 10 products, 14 customers, 32 orders, 305 tests |
+| **Hosting** | Render (Docker, free tier) — [live app](https://dukkani-prod.onrender.com) |
 
 ## The problem
 
@@ -45,12 +45,12 @@ subscriptions) a home baker will never use.
 
 **Out of scope**
 
-- Self-serve registration and online payment (a platform admin activates plans manually).
-- Real WhatsApp Cloud API messages, email, or an online payment gateway.
+- Online card payment (a platform admin activates paid plans after bank transfer).
+- Real WhatsApp Cloud API messages.
 - Staff accounts, custom domains, a marketplace, and a mobile app.
 
-Everything ships with one seeded demo store and a one-click demo login so the
-work can be judged in seconds.
+The repository ships with one seeded demo store and a one-click demo login for
+local review, so the work can be judged in seconds.
 
 ## Who it is for
 
@@ -163,7 +163,7 @@ consistent:
 - **RTL discipline:** logical properties (`start`/`end`, `ms-`/`me-`) rather than
   left/right, and charts configured to read right-to-left.
 - **Arabic copy pass:** every screen is written in the seller's own vocabulary,
-  with a clear "demo store / sample data" label so nothing is mistaken for real.
+  with clear sample-data labels in demo mode so nothing is mistaken for real.
 
 ## Architecture
 
@@ -177,7 +177,7 @@ Storefront (public)                     Dashboard (auth)
                        CartService        AnalyticsController
                        OrderService
                        ScheduleService      ┌───────────────┐
-                       WhatsAppService      │ SQLite, 13    │
+                       WhatsAppService      │ Postgres, 26  │
                        AnalyticsService     │ migrations,   │
                                             │ store_id on   │
                                             │ tenant tables │
@@ -199,7 +199,7 @@ Storefront (public)                     Dashboard (auth)
 
 ## Quality
 
-- **143 feature tests, 600 assertions**, all green, covering the storefront,
+- **305 feature tests, 1,211 assertions**, all green, covering the storefront,
   cart, checkout and scheduling rules, public tracking, auth and dashboard,
   the orders board and workflow, catalog, customers, settings, analytics, and
   cross-store isolation.
@@ -210,20 +210,20 @@ Storefront (public)                     Dashboard (auth)
 
 ## Deployment
 
-The demo ships as a Docker image with a multi-stage build (Vite assets,
+The app ships as a Docker image with a multi-stage build (Vite assets,
 Composer vendor, Apache + PHP 8.4). A `render.yaml` Blueprint creates the web
-service on Render's free plan; the entrypoint prepares storage, runs migrations,
-seeds the demo once, generates and stores `APP_KEY`, caches config, routes and
-views, and starts Apache on Render's port. The Blueprint validates against the
-Render API and the reference deployment is live at
-**https://dukkani-demo.onrender.com**. See [`DEPLOYMENT.md`](DEPLOYMENT.md).
+service on Render's free plan with Neon Postgres and Cloudinary; the entrypoint
+prepares storage, runs migrations, generates and stores `APP_KEY`, caches config,
+routes and views, and starts Apache on Render's port. The Blueprint validates
+against the Render API and the production app is live at
+**https://dukkani-prod.onrender.com**. See [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## Trade-offs and what I would build next
 
-- **SQLite in the container on Render's free plan** keeps the demo a single free
-  service; it is ephemeral, so the demo reseeds on restart. Persistence is a
-  one-line Blueprint change plus a paid instance. A multi-tenant production build
-  would move to Postgres and object storage.
+- **Local SQLite, production Postgres.** The original portfolio deployment kept
+  everything on one free SQLite service, which was ideal for a demo but not for
+  real sellers. Production now uses Neon Postgres and Cloudinary, and the demo
+  service has been retired.
 - **WhatsApp is a template launcher and logger**, not the Cloud API. The
   messages are real and copy-paste ready, but nothing is sent automatically.
 - **One owner account per store.** Staff accounts, roles and invitations are the
@@ -233,7 +233,7 @@ Render API and the reference deployment is live at
 
 ## Links
 
-- **Live demo:** https://dukkani-demo.onrender.com
+- **Live app:** https://dukkani-prod.onrender.com
 - **Source:** repository root (`dukkani-app/`)
 - **Deployment guide:** [`DEPLOYMENT.md`](DEPLOYMENT.md)
 - **Project brief and milestones:** [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md)

@@ -1,10 +1,10 @@
-# Dukkani — Amal Bakes demo
+# Dukkani — Arabic-first storefront and order desk
 
-An Arabic-first storefront and seller dashboard for **أمل بيكنز / Amal Bakes**, a home bakery in Amman. This is the working demo of Dukkani: a real Laravel application with a seeded store, real order data, and a multi-tenant-ready schema — not a mockup.
+An Arabic-first storefront and seller dashboard for home businesses, built around **أمل بيكنز / Amal Bakes**, a home bakery in Amman. This is the production Laravel application, with a seeded demo store for local review and a multi-tenant-ready schema.
 
-The public storefront and seller dashboard were built in milestones. Current status: **Milestone 6 complete** (storefront, cart, checkout, tracking, orders workflow, product catalog, customer book, store settings, analytics, subscription plans with a platform admin panel, and a Render deployment setup with a portfolio case study).
+The public storefront and seller dashboard were built in milestones. Current status: **self-serve launch** (storefront, cart, checkout, tracking, orders workflow, product catalog, customer book, store settings, analytics, subscription plans with a platform admin panel, and a Render deployment setup).
 
-Live demo: **https://dukkani-demo.onrender.com** (see [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) to deploy your own copy).
+Live app: **https://dukkani-prod.onrender.com** — sellers can create a free store at `/register`. See [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) to deploy your own copy.
 
 ## Stack
 
@@ -17,9 +17,9 @@ Live demo: **https://dukkani-demo.onrender.com** (see [`docs/DEPLOYMENT.md`](../
 | Language | Arabic only, RTL |
 | Hosting target | Render |
 
-No self-serve registration, payment gateway, or WhatsApp API: plans are activated manually by a platform admin and paid for by bank transfer, and WhatsApp actions use `wa.me` links with the store's number.
+Self-serve registration is enabled in production. There is no payment gateway or WhatsApp API: paid plans are activated manually by a platform admin after bank transfer, and WhatsApp actions use `wa.me` links with the store's number.
 
-## Demo access
+## Local demo access
 
 The root URL `/` redirects to the live storefront. The seller dashboard is at `/login`.
 
@@ -221,16 +221,16 @@ Unsplash or Google Fonts:
 
 ## Deployment
 
-The demo ships as a production Docker image and deploys to
+The app ships as a production Docker image and deploys to
 [Render](https://render.com) from the repository's `render.yaml` Blueprint
-(free plan by default; add a disk and a paid instance to persist data). It is
-live at **https://dukkani-demo.onrender.com**.
+(free plan by default; Neon Postgres and Cloudinary hold production data). It is
+live at **https://dukkani-prod.onrender.com**.
 
 - `dukkani-app/Dockerfile` — multi-stage build (Vite assets → Composer vendor →
   `php:8.4-apache`).
 - `dukkani-app/docker/entrypoint.sh` — prepares storage, generates and
-  stores `APP_KEY`, runs migrations, seeds the demo once, caches config/routes/views,
-  and starts Apache on Render's `$PORT`.
+  stores `APP_KEY`, runs migrations, optionally seeds demo data, caches
+  config/routes/views, and starts Apache on Render's `$PORT`.
 - `dukkani-app/docker/apache.conf`, `dukkani-app/docker/php.ini` — vhost and
   production PHP settings.
 - `.env.production.example` — the production environment reference.
@@ -253,7 +253,7 @@ The step-by-step guide is in [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md).
 php artisan test
 ```
 
-The feature tests cover the storefront (home, menu filtering, product options, cross-store isolation), the session cart (add/update/remove, required options), checkout (schedule validation, blocked dates, lead time, delivery vs. pickup, payment methods, cart clearing, and the per-IP throttle), public tracking, the milestone 1 auth/dashboard flow, the orders board and workflow (listing, status/search/filters, board view, cross-store isolation, status transitions, notes, WhatsApp logging, notifications), the product catalog (create/update with options, availability, categories, hidden products), the customer book (search, tags, profile, notes, scoped phone uniqueness), store settings (profile, delivery rules, hours, blocked dates, cross-store isolation), analytics (period filtering, comparisons, top-product ranking, breakdowns, cross-store isolation), currency/country behaviour (+970 spots, CliQ hidden outside Jordan), plan limits and trials, the platform admin panel, and a full launch end-to-end journey. The suite currently has **143 tests and 600 assertions**.
+The feature tests cover the storefront (home, menu filtering, product options, cross-store isolation), the session cart (add/update/remove, required options), checkout (schedule validation, blocked dates, lead time, delivery vs. pickup, payment methods, cart clearing, and the per-IP throttle), public tracking, the milestone 1 auth/dashboard flow, the orders board and workflow (listing, status/search/filters, board view, cross-store isolation, status transitions, notes, WhatsApp logging, notifications), the product catalog (create/update with options, availability, categories, hidden products), the customer book (search, tags, profile, notes, scoped phone uniqueness), store settings (profile, delivery rules, hours, blocked dates, cross-store isolation), analytics (period filtering, comparisons, top-product ranking, breakdowns, cross-store isolation), currency/country behaviour (+970 spots, CliQ hidden outside Jordan), plan limits and trials, the platform admin panel, and a full launch end-to-end journey. The suite currently has **305 tests and 1,211 assertions**.
 
 ## Docs
 

@@ -105,4 +105,4 @@ still the safest option on business accounts.
 ## CTA
 
 - WhatsApp: <https://wa.me/972569991081>
-- Live demo: <https://dukkani-demo.onrender.com>
+- Live demo: <https://dukkani-prod.onrender.com>

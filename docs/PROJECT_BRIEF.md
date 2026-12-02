@@ -97,7 +97,7 @@ seeded store and a demo login.
     check, and the full production environment
   - Entrypoint handles storage setup, uploads symlink, stable `APP_KEY`, migrations,
     one-time demo seed, and config/route/view caching
-  - Deployed and verified live at `https://dukkani-demo.onrender.com`
+  - Deployed and verified live at `https://dukkani-prod.onrender.com`
   - `APP_URL` follows `RENDER_EXTERNAL_URL`; trusted proxy headers and HTTPS URLs
   - Self-hosted Amiri + Tajawal fonts and local bakery photos; no external assets
   - Screenshot suite (storefront, dashboard, mobile) captured by a Playwright
@@ -106,11 +106,13 @@ seeded store and a demo login.
     deployment guide, and credits
   - 75 feature tests still passing on the final configuration
 
-## Demo login
+## Local demo login
 
 - Email: `demo@dukkani.jo`
 - Password: `demo1234`
-- Or use the one-click demo button on `/login`.
+- Or use the one-click demo button on `/login` when `DEMO_MODE=true`.
+
+Production uses self-serve signup; the demo account is seed data for local review.
 
 ## Local commands
 

@@ -408,7 +408,7 @@ MAIL_FROM_NAME=Dukkani
 DUKKANI_ADMIN_EMAIL=...
 ```
 
-Keep `DEMO_MODE=false` and `DEMO_SEED=false` on prod. Leave `SELF_SERVE` unset on the demo service.
+Keep `DEMO_MODE=false` and `DEMO_SEED=false` on prod. The demo service is retired; `render.yaml` defines only `dukkani-prod`.
 
 Smoke test on production:
 

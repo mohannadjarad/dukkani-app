@@ -419,7 +419,7 @@ Copy and pricing are data/config changes. Revert the commit; no schema or infras
 - [ ] `RegistrationTest`, `PasswordResetTest`, `EmailVerificationTest`, `OnboardingTest` complete.
 - [ ] Update `AdminPanelTest`, `CreateStoreCommandTest`, `DemoSeparationTest`, `LaunchE2ETest`.
 - [ ] Add `SELF_SERVE=true`, `APP_URL`, mail, and admin email to `render.yaml`.
-- [ ] Confirm demo service has no `SELF_SERVE`.
+- [ ] Confirm `render.yaml` defines only `dukkani-prod`, then delete the old `dukkani-demo` service in Render.
 - [ ] Switch the landing CTA from waitlist to "إنشاء متجر مجاناً".
 - [ ] Production smoke test (below).
 - [ ] Monitoring: failed-mail log line, admin new-store email, error tracking.

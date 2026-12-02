@@ -25,7 +25,7 @@ LinkedIn / international reach. No pricing or delivery timelines are claimed.
 > بس لفكرتك أنت.
 >
 > ابعث كلمة «متجر» أو «SaaS» على واتساب: https://wa.me/970569991081
-> شوف الديمو مباشرة: https://dukkani-demo.onrender.com
+> شوف الديمو مباشرة: https://dukkani-prod.onrender.com
 > وبجاوبك بخطة واضحة خلال 24 ساعة — بدون التزام.
 >
 > #دكاني #متجر_إلكتروني #الأردن #عمّان #برمجة #SaaS #متاجر_أونلاين #ريادة_الأعمال #مشاريع_منزلية #تطوير_ويب
@@ -49,7 +49,7 @@ LinkedIn / international reach. No pricing or delivery timelines are claimed.
 > dashboard, and reporting — tailored to your product.
 >
 > Message “متجر” or “SaaS” on WhatsApp: https://wa.me/970569991081
-> Live demo: https://dukkani-demo.onrender.com
+> Live demo: https://dukkani-prod.onrender.com
 > You’ll get a clear plan within 24 hours — no commitment.
 >
 > #Dukkani #OnlineStore #Jordan #Amman #SaaS #WebDevelopment #Ecommerce #SmallBusiness #StartupJordan
@@ -69,7 +69,7 @@ LinkedIn / international reach. No pricing or delivery timelines are claimed.
 > لفكرتك.
 >
 > ابعث «متجر» أو «SaaS» على واتساب: https://wa.me/970569991081
-> شوف الديمو مباشرة: https://dukkani-demo.onrender.com
+> شوف الديمو مباشرة: https://dukkani-prod.onrender.com
 >
 > #دكاني #متجر_إلكتروني #الأردن #عمّان #SaaS #برمجة #متاجر_اونلاين #ريادة_الأعمال
 
@@ -84,7 +84,7 @@ LinkedIn / international reach. No pricing or delivery timelines are claimed.
 > the same foundation is ready for your product.
 >
 > Message “متجر” or “SaaS” on WhatsApp: https://wa.me/970569991081
-> Live demo: https://dukkani-demo.onrender.com
+> Live demo: https://dukkani-prod.onrender.com
 >
 > #Dukkani #OnlineStore #Jordan #Amman #SaaS #WebDevelopment #Ecommerce #StartupJordan
 
@@ -96,7 +96,7 @@ Use these in the bio, story link sticker, or a comment:
 
 - Store (WhatsApp): <https://wa.me/970569991081?text=%D9%85%D8%AA%D8%AC%D8%B1>
 - SaaS (WhatsApp): <https://wa.me/970569991081?text=SaaS>
-- Live demo: <https://dukkani-demo.onrender.com>
+- Live demo: <https://dukkani-prod.onrender.com>
 
 Both WhatsApp links open a chat with the message pre-filled.
 

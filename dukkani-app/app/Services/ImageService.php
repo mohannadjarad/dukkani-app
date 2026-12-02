@@ -144,8 +144,8 @@ class ImageService
 
     protected function allowsLocalFallback(): bool
     {
-        // The demo service runs with APP_ENV=production but has no Cloudinary
-        // account; it keeps uploads on the container disk like before.
+        // Local development, tests, and demo mode keep uploads on the container
+        // disk when Cloudinary is not configured.
         return in_array(app()->environment(), ['local', 'testing'], true)
             || (bool) config('app.demo_mode');
     }

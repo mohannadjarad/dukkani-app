@@ -4,7 +4,7 @@
 (تشخيص) بدل قصة «٢٠ رسالة»، والكلمة المفتاحية الجديدة هي **«تشخيص»**.
 
 - الهاتف / واتساب: **+972 56 999 1081**
-- الديمو: **https://dukkani-demo.onrender.com**
+- الديمو: **https://dukkani-prod.onrender.com**
 - رابط واتساب جاهز: **https://wa.me/972569991081?text=%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5**
 
 ---
@@ -29,7 +29,7 @@
 > ابعث «تشخيص» على واتساب: +972 56 999 1081
 > وخلال ٢٤ ساعة بكون عندك خطة واضحة — بدون التزام.
 >
-> جرّب الديمو: https://dukkani-demo.onrender.com
+> جرّب الديمو: https://dukkani-prod.onrender.com
 >
 > #دكاني #أصحاب_المشاريع #متاجر_إلكترونية #الأردن #عمّان #واتساب #تجارة_إلكترونية #ريادة_الأعمال
 
@@ -47,7 +47,7 @@
 >
 > Send “diagnosis” (تشخيص) on WhatsApp: +972 56 999 1081. You'll get a clear plan within 24 hours — no commitment.
 >
-> Live demo: https://dukkani-demo.onrender.com
+> Live demo: https://dukkani-prod.onrender.com
 >
 > #Dukkani #SmallBusiness #Ecommerce #Jordan #Amman #WhatsApp #BuildInPublic
 
@@ -71,7 +71,7 @@
 > ٣. التقارير — المالك يشوف الإيرادات، أفضل المنتجات، وأفضل الزباين.
 >
 > الصور مش موك أب. هاد «دكاني» شغّال على نموذج مخبز أمل بيكنز — عمّان.
-> جرّبه بنفسك: https://dukkani-demo.onrender.com
+> جرّبه بنفسك: https://dukkani-prod.onrender.com
 >
 > بدك نفس النظام لمشروعك؟ ابعث «تشخيص» على واتساب: +972 56 999 1081
 >
@@ -86,7 +86,7 @@
 > 3. Analytics — the owner sees revenue, top products and top customers.
 >
 > These aren't mockups. This is Dukkani, running live as the Amal Bakes demo — Amman.
-> Try it: https://dukkani-demo.onrender.com
+> Try it: https://dukkani-prod.onrender.com
 >
 > Want the same for your business? Send “diagnosis” (تشخيص) on WhatsApp: +972 56 999 1081
 >
@@ -109,7 +109,7 @@
 > شوف الفيديو، وإذا فيك وحدة — ابعث «تشخيص» على واتساب: +972 56 999 1081
 > وخلال ٢٤ ساعة عندك خطة واضحة، بدون التزام.
 >
-> الديمو: https://dukkani-demo.onrender.com
+> الديمو: https://dukkani-prod.onrender.com
 >
 > #دكاني #ريلز #أصحاب_المشاريع #الأردن #عمّان #متجر_إلكتروني
 
@@ -119,7 +119,7 @@
 >
 > Watch, and if any of them sounds familiar, send “diagnosis” (تشخيص) on WhatsApp: +972 56 999 1081. You'll get a clear plan within 24 hours — no commitment.
 >
-> Demo: https://dukkani-demo.onrender.com
+> Demo: https://dukkani-prod.onrender.com
 >
 > #Dukkani #Reels #SmallBusiness #Jordan #Amman #Ecommerce
 

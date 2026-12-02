@@ -1,7 +1,7 @@
 # Portfolio entry — ready to paste
 
-A short card for a portfolio site, résumé, or Upwork profile. Replace the live
-URL once the Render service is up (see [`DEPLOYMENT.md`](DEPLOYMENT.md)).
+A short card for a portfolio site, résumé, or Upwork profile. The live URL
+points at the production app (see [`DEPLOYMENT.md`](DEPLOYMENT.md)).
 
 ## English
 
@@ -9,13 +9,13 @@ URL once the Render service is up (see [`DEPLOYMENT.md`](DEPLOYMENT.md)).
 Dukkani — Arabic-first storefront & order desk for home businesses
 
 **Subtitle**
-A working Laravel demo for Amal Bakes, a home bakery in Amman.
+A working Laravel storefront and order desk for Amal Bakes, a home bakery in Amman.
 
 **Summary**
 A vertical slice of a small-business SaaS: a public Arabic RTL storefront with
 cart, scheduling and order tracking, plus a seller dashboard for orders,
 products, customers, settings and analytics. Built end to end with Laravel 12,
-Tailwind CSS 4, Alpine.js and Chart.js, and covered by 143 feature tests.
+Tailwind CSS 4, Alpine.js and Chart.js, and covered by 305 feature tests.
 
 **Highlights**
 
@@ -36,15 +36,15 @@ Tailwind CSS 4, Alpine.js and Chart.js, and covered by 143 feature tests.
 | Year | 2026 |
 | Role | Product design + full-stack development |
 | Stack | Laravel 12, PHP 8.4, Blade, Tailwind CSS 4, Alpine.js, Chart.js, Vite 7, SQLite |
-| Type | SaaS vertical-slice demo |
-| Live | https://dukkani-demo.onrender.com |
+| Type | SaaS vertical slice |
+| Live | https://dukkani-prod.onrender.com |
 | Code | repository root (`dukkani-app/`) |
 | Case study | [`CASE_STUDY.md`](CASE_STUDY.md) |
 | Cover image | `screenshots/01-storefront-home.jpg` |
 
 **Tags**
 Laravel · PHP · Tailwind CSS · Alpine.js · Chart.js · RTL · Arabic UX · SaaS ·
-e-commerce · SQLite · Docker · Render
+e-commerce · SQLite · Postgres · Docker · Render
 
 ## العربية
 
@@ -52,13 +52,13 @@ e-commerce · SQLite · Docker · Render
 دكّاني — متجر ودفتر طلبات عربي لمشاريع المنزل
 
 **العنوان الفرعي**
-عرض حيّ بلارافيل لمخبز أمل بيكنز في عمّان.
+متجر ودفتر طلبات مبني بلارافيل لمخبز أمل بيكنز في عمّان.
 
 **الملخص**
 شريحة عمودية كاملة من تطبيق SaaS صغير: متجر عام بالعربية من اليمين إلى اليسار،
 سلة ومواعيد وتتبّع طلبات، ولوحة تحكم للبائعة فيها الطلبات والمنتجات والعملاء
 والإعدادات والتحليلات. مبني من الصفر بـ Laravel 12 وTailwind CSS 4 وAlpine.js
-وChart.js، ومغطّى بـ 143 اختباراً.
+وChart.js، ومغطّى بـ 305 اختباراً.
 
 **أبرز النقاط**
 
@@ -78,23 +78,23 @@ e-commerce · SQLite · Docker · Render
 | السنة | 2026 |
 | الدور | تصميم المنتج + تطوير كامل |
 | التقنيات | Laravel 12، PHP 8.4، Blade، Tailwind CSS 4، Alpine.js، Chart.js، Vite 7، SQLite |
-| النوع | عرض حيّ لشريحة SaaS |
-| العرض | https://dukkani-demo.onrender.com |
+| النوع | شريحة SaaS كاملة |
+| العرض | https://dukkani-prod.onrender.com |
 | الكود | جذر المستودع (`dukkani-app/`) |
 | دراسة الحالة | [`CASE_STUDY.ar.md`](CASE_STUDY.ar.md) |
 | صورة الغلاف | `screenshots/01-storefront-home.jpg` |
 
 **الوسوم**
 Laravel · PHP · Tailwind CSS · Alpine.js · Chart.js · RTL · تجربة عربية · SaaS ·
-تجارة إلكترونية · SQLite · Docker · Render
+تجارة إلكترونية · SQLite · Postgres · Docker · Render
 
 ## Social post draft
 
 > I built دكّاني — an Arabic-first storefront and order desk for home
-> businesses, demoed with a real home bakery in Amman. 🧁
+> businesses, designed with a real home bakery in Amman. 🧁
 >
 > Storefront with options, scheduling and tracking. Seller dashboard with an
 > order workflow, payment details, products, customers and 7/30/90-day analytics.
 >
-> Laravel 12 · Tailwind 4 · Alpine · Chart.js · 143 tests · RTL throughout.
-> Live demo: https://dukkani-demo.onrender.com
+> Laravel 12 · Tailwind 4 · Alpine · Chart.js · 305 tests · RTL throughout.
+> Live app: https://dukkani-prod.onrender.com
