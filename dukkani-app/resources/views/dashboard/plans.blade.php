@@ -141,48 +141,5 @@
                 التفعيل يدوي بعد الدفع. إرسال إثبات التحويل على واتساب يفتح Starter خلال يوم عمل.
             </p>
         </div>
-
-        {{-- Payment details --}}
-        <div class="card p-5 sm:p-6">
-            <h2 class="text-sm font-bold text-ink">طرق الدفع</h2>
-            <p class="mt-1 text-[10px] text-muted">اختيار الطريقة الأنسب، ثم إرسال الإشعار على واتساب.</p>
-
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                <div class="rounded-2xl border border-line/70 bg-canvas/40 p-4">
-                    <p class="text-[11px] font-bold text-ink">CliQ — الأردن</p>
-                    @if (filled($billing['cliq_alias'] ?? null))
-                        <p class="mt-2 text-[11px] text-muted">الاسم المستعار:</p>
-                        <p class="mt-0.5 font-bold text-ink" dir="ltr">{{ $billing['cliq_alias'] }}</p>
-                    @else
-                        <p class="mt-2 text-[11px] leading-6 text-muted">التواصل معنا على واتساب للحصول على اسم CliQ الحالي.</p>
-                    @endif
-                </div>
-
-                <div class="rounded-2xl border border-line/70 bg-canvas/40 p-4">
-                    <p class="text-[11px] font-bold text-ink">تحويل بنكي</p>
-                    @if (filled($billing['bank_iban'] ?? null) || filled($billing['bank_name'] ?? null))
-                        @if (filled($billing['bank_name'] ?? null))
-                            <p class="mt-2 text-[11px] text-muted">البنك: <span class="font-bold text-ink">{{ $billing['bank_name'] }}</span></p>
-                        @endif
-                        @if (filled($billing['bank_account_name'] ?? null))
-                            <p class="mt-1 text-[11px] text-muted">اسم الحساب: <span class="font-bold text-ink">{{ $billing['bank_account_name'] }}</span></p>
-                        @endif
-                        @if (filled($billing['bank_iban'] ?? null))
-                            <p class="mt-1 text-[11px] text-muted">IBAN:</p>
-                            <p class="mt-0.5 font-bold text-ink" dir="ltr">{{ $billing['bank_iban'] }}</p>
-                        @endif
-                    @else
-                        <p class="mt-2 text-[11px] leading-6 text-muted">التواصل معنا على واتساب للحصول على تفاصيل التحويل.</p>
-                    @endif
-                </div>
-            </div>
-
-            <p class="mt-4 text-[10px] leading-5 text-muted/80">
-                بإتمام الدفع تكون الموافقة على
-                <a href="{{ route('terms') }}" class="font-bold text-brand underline underline-offset-2">شروط الاستخدام</a>
-                و
-                <a href="{{ route('privacy') }}" class="font-bold text-brand underline underline-offset-2">سياسة الخصوصية</a>.
-            </p>
-        </div>
     </div>
 @endsection

@@ -25,6 +25,18 @@ class UpgradePageTest extends TestCase
             ->assertSee(rawurlencode($store->name), false);
     }
 
+    public function test_the_upgrade_page_no_longer_offers_cliq(): void
+    {
+        [$user] = $this->seller();
+
+        $this->actingAs($user)
+            ->get(route('upgrade'))
+            ->assertOk()
+            ->assertDontSee('CliQ')
+            ->assertDontSee('طريقة الدفع')
+            ->assertSee('الترقية عبر واتساب');
+    }
+
     public function test_the_price_follows_the_store_currency(): void
     {
         [$user] = $this->seller(['currency' => 'ILS']);
@@ -48,12 +60,32 @@ class UpgradePageTest extends TestCase
 
     public function test_the_settings_page_links_to_the_full_upgrade_screen(): void
     {
-        [$user] = $this->seller();
+        [$user, $store] = $this->seller();
 
         $this->actingAs($user)
             ->get(route('settings.index'))
             ->assertOk()
-            ->assertSee(route('upgrade'), false);
+            ->assertSee(route('upgrade'), false)
+            ->assertSee('الترقية عبر واتساب')
+            ->assertSee('wa.me', false)
+            ->assertSee(rawurlencode($store->name), false);
+    }
+
+    public function test_the_settings_plan_section_hides_whatsapp_during_the_trial(): void
+    {
+        [$user] = $this->seller([
+            'plan' => 'starter',
+            'is_trial' => true,
+            'plan_expires_at' => now()->addDays(2),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('settings.index'))
+            ->assertOk()
+            ->assertSee('قيمة خطتك الحالية')
+            ->assertDontSee('الترقية عبر واتساب')
+            ->assertDontSee('تجديد عبر واتساب')
+            ->assertDontSee('تواصل عبر واتساب');
     }
 
     public function test_guests_are_redirected_to_login(): void

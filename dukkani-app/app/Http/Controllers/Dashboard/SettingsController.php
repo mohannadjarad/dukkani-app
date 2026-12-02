@@ -10,6 +10,7 @@ use App\Models\StoreHour;
 use App\Services\ImageService;
 use App\Services\PlanService;
 use App\Support\Money;
+use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -28,6 +29,10 @@ class SettingsController extends Controller
     public function index(): View
     {
         $store = $this->store();
+        $planUsage = $this->plans->ordersUsage($store);
+
+        $supportNumber = (string) config('plans.support.whatsapp');
+        $supportText = 'مرحباً، أرغب في ترقية متجر "'.$store->name.'" إلى خطة Starter.';
 
         $hours = collect(StoreHour::DAYS)->map(fn ($label, $day) => $store->hours->firstWhere('day_of_week', $day)
             ?? new StoreHour([
@@ -42,11 +47,14 @@ class SettingsController extends Controller
             'store' => $store,
             'hours' => $hours,
             'blockedDates' => $store->blockedDates()->get(),
-            'planUsage' => $this->plans->ordersUsage($store),
+            'planUsage' => $planUsage,
             'planConfig' => $this->plans->plan($store),
             'productLimit' => $this->plans->productLimit($store),
             'productsUsed' => $this->plans->monthlyProducts($store),
             'comingSoon' => $this->plans->comingSoon(),
+            'supportLink' => $supportNumber !== ''
+                ? Phone::whatsappLink($supportNumber, $supportText, $store->dialCode())
+                : null,
         ]);
     }
 

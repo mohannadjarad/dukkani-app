@@ -52,24 +52,6 @@ return [
         'whatsapp' => env('DUKKANI_SUPPORT_WHATSAPP', '972569991081'),
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Manual billing details
-    |--------------------------------------------------------------------------
-    |
-    | Starter is activated by hand after the seller pays through CliQ or a bank
-    | transfer. Set these in the environment; empty values are hidden from the
-    | upgrade page so an unfinished setup never shows blank fields.
-    |
-    */
-
-    'billing' => [
-        'cliq_alias' => env('DUKKANI_CLIQ_ALIAS', ''),
-        'bank_name' => env('DUKKANI_BANK_NAME', ''),
-        'bank_account_name' => env('DUKKANI_BANK_ACCOUNT_NAME', ''),
-        'bank_iban' => env('DUKKANI_BANK_IBAN', ''),
-    ],
-
     'plans' => [
 
         'free' => [

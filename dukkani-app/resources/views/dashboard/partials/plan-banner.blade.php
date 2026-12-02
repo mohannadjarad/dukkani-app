@@ -5,6 +5,8 @@
     $limit = $usage['limit'];
     $used = $usage['used'];
     $remaining = $usage['remaining'];
+    // On the upgrade screen itself the CTA would just link to the current page.
+    $onUpgradePage = request()->routeIs('upgrade');
 @endphp
 
 @if ($isTrial)
@@ -18,7 +20,9 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-gold-ink">طلبات بلا حدود، وحتى 12 منتجاً. الاشتراك في Starter بيفتح المنتجات بلا حد، وبعد التجربة بيرجع تلقائياً للخطة المجانية (15 طلب و12 منتج).</p>
             </div>
         </div>
-        <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">عرض الخطط</a>
+        @unless ($onUpgradePage)
+            <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">عرض الخطط</a>
+        @endunless
     </div>
 @elseif ($atLimit)
     <div class="mb-4 flex flex-col gap-3 rounded-2xl border border-danger/25 bg-danger-soft px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -31,7 +35,9 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-danger/80">الطلبات الجديدة محجوبة حالياً وتظهر للعميل رسالة بالتواصل عبر واتساب. الطلبات الحالية ما بتتأثر.</p>
             </div>
         </div>
-        <a href="{{ route('upgrade') }}" class="btn-primary btn-sm shrink-0">ترقية الخطة</a>
+        @unless ($onUpgradePage)
+            <a href="{{ route('upgrade') }}" class="btn-primary btn-sm shrink-0">ترقية الخطة</a>
+        @endunless
     </div>
 @elseif ($nearLimit)
     <div class="mb-4 flex flex-col gap-3 rounded-2xl border border-gold/30 bg-gold-soft/60 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -44,6 +50,8 @@
                 <p class="mt-0.5 text-[10px] leading-5 text-gold-ink">باقي {{ $remaining }} {{ $remaining === 1 ? 'طلب' : 'طلبات' }} على الحد. قم بترقية الخطة قبل ما يوقف استقبال الطلبات.</p>
             </div>
         </div>
-        <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">ترقية الخطة</a>
+        @unless ($onUpgradePage)
+            <a href="{{ route('upgrade') }}" class="btn-secondary btn-sm shrink-0">ترقية الخطة</a>
+        @endunless
     </div>
 @endif

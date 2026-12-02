@@ -10,7 +10,7 @@ use Illuminate\View\View;
 
 /**
  * The full upgrade screen: the trial → Free → Starter ladder, the local price,
- * and the manual payment details (CliQ / bank) with a prefilled WhatsApp link.
+ * and a prefilled WhatsApp link for arranging the upgrade.
  */
 class UpgradeController extends Controller
 {
@@ -42,7 +42,6 @@ class UpgradeController extends Controller
                 ? Phone::whatsappLink($supportNumber, $supportText, $store->dialCode())
                 : null,
             'supportName' => (string) config('plans.support.name'),
-            'billing' => (array) config('plans.billing', []),
             'trialDays' => (int) config('plans.trial_days', 3),
             'freeOrderLimit' => (int) config('plans.plans.free.order_limit', 15),
             'freeProductLimit' => (int) config('plans.plans.free.product_limit', 12),

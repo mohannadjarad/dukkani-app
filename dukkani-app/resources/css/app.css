@@ -1,5 +1,6 @@
 @import './fonts.css';
 @import 'tailwindcss';
+@import './legacy-dark.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -48,9 +49,9 @@ html.dark {
     --color-surface: #1d1814;
     --color-elevated: #28211c;
     --color-ink: #f4ede5;
-    --color-ink-soft: #d9cbbf;
-    --color-muted: #a08d7e;
-    --color-line: #372d25;
+    --color-ink-soft: #ddd0c4;
+    --color-muted: #b9a897;
+    --color-line: #463931;
     --color-night: #0d0a08;
     --color-brand: #b25c38;
     --color-brand-dark: #e8a080;
@@ -68,7 +69,7 @@ html.dark {
 }
 
 html.dark .select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23a08d7e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23b9a897' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* brand-dark doubles as link text in dark mode, so the button hover goes darker instead. */
