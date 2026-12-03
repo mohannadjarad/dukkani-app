@@ -1,1 +1,4 @@
 tools/node_modules/
+tools/ffmpeg.exe
+video/frames/
+video/preview/

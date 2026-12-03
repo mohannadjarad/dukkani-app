@@ -6,11 +6,33 @@
 |---|---|
 | `post-4x5.png` | منشور Instagram / Facebook — 1080×1350 |
 | `end-card-9x16.png` | غلاف Story / Reel، أو شاشة أخيرة للفيديو — 1080×1920 |
+| `video/dukkani-launch.mp4` | فيديو الإطلاق — 1080×1920، 33 ثانية، مع الموسيقى |
+| `video/dukkani-launch-silent.mp4` | النسخة الصامتة — الأفضل لـ Reels / TikTok مع صوت من التطبيق |
 | `post-4x5.html` | مصدر التصميم |
 | `end-card-9x16.html` | مصدر بطاقة النهاية |
+| `video-src/promo.html` | مصدر تايملاين الفيديو (33 ثانية) |
+| `video-src/capture-video.mjs` | التقاط الإطارات عبر Edge |
+| `video-src/encode-video.cjs` | ترميز الإطارات إلى MP4 بصوت أو بدونه |
 
 > الرابط في كل النصوص والتصاميم هو `https://dukkani-prod.onrender.com`.
 > لا تستخدم رابط `dukkani-demo` القديم؛ تم إيقاف خدمة الديمو.
+
+---
+
+## الفيديو
+
+الفيديو بنسبة 9:16 وجاهز لـ Reels وStories وTikTok. النسخة الصامتة هي الافتراضية
+للحسابات التجارية لأن المنصات قد تكتم الصوت المرخّص؛ أضف الصوت من مكتبة المنصة.
+النسخة `dukkani-launch.mp4` تحتوي موسيقى «Inspired» وتحتاج ذكر الترخيص أدناه.
+
+## الموسيقى
+
+النسخة `dukkani-launch.mp4` تستخدم «Inspired» — Kevin MacLeod (incompetech.com)،
+بترخيص [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+الترخيص يتطلب ذكراً ظاهراً. أضف في الوصف أو أول تعليق:
+
+> Music: "Inspired" — Kevin MacLeod (incompetech.com)
+> Licensed under Creative Commons: By Attribution 4.0
 
 ---
 
@@ -91,9 +113,10 @@ Start free — try the Starter plan for three days, no card and no contracts.
 ## خطوات النشر
 
 1. انشر `post-4x5.png` على Instagram وFacebook.
-2. استخدم النص العربي أعلاه، وضع الرابط في البايو على Instagram، وفي أول تعليق مثبّت.
-3. انشر `end-card-9x16.png` كـ Story مع ملصق رابط إلى `/register`.
-4. استخدم النص المختصر نفسه كغلاف للريل أو الفيديو.
+2. انشر `video/dukkani-launch-silent.mp4` كـ Reel على Instagram وFacebook، أو
+   `video/dukkani-launch.mp4` مع ذكر الموسيقى أعلاه. استخدم النص المختصر كغلاف.
+3. استخدم النص العربي أعلاه، وضع الرابط في البايو على Instagram، وفي أول تعليق مثبّت.
+4. انشر `end-card-9x16.png` كـ Story مع ملصق رابط إلى `/register`.
 5. ثبّت تعليقاً فيه الرابط، وردّ على الأسئلة من حساب الدعم.
 6. راقب التسجيلات الجديدة وأول طلبات تجريبية خلال أول 48 ساعة.
 
@@ -103,3 +126,5 @@ Start free — try the Starter plan for three days, no card and no contracts.
 - استخدم صيغة محايدة: «ابدأ» و«أنشئ متجرك»، لا «جرّبي» أو «أنشئي».
 - الادعاءات المسموحة فقط: متجر عربي، بدون عمولة، تجربة 3 أيام، بدون بطاقة، بدون عقود.
 - لا تقل «مجاني للأبد»؛ الخطة المجانية موجودة لكن لها حدود، والترقية اختيارية.
+- ارفع الفيديو من التطبيق الأصلي لا عبر واتساب؛ واتساب يعيد ضغطه ويضعف وضوح النص.
+- راجع أول 3 ثوانٍ وآخر 3 ثوانٍ قبل النشر: الشعار والرابط يجب أن يظهرا بلا قص.
