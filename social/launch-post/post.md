@@ -25,6 +25,15 @@
 للحسابات التجارية لأن المنصات قد تكتم الصوت المرخّص؛ أضف الصوت من مكتبة المنصة.
 النسخة `dukkani-launch.mp4` تحتوي موسيقى «Inspired» وتحتاج ذكر الترخيص أدناه.
 
+> ملفات `video/*.mp4` مخرجات بناء محلية ومستثناة من git. لإعادة توليدها من الجذر:
+
+```bash
+node social/launch-post/video-src/capture-video.mjs
+node social/launch-post/video-src/encode-video.cjs
+```
+
+> يتطلب `social/launch-post/tools/ffmpeg.exe` محلياً، وهو أيضاً غير متعقّب.
+
 ## الموسيقى
 
 النسخة `dukkani-launch.mp4` تستخدم «Inspired» — Kevin MacLeod (incompetech.com)،
