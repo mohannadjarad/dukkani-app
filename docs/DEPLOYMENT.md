@@ -17,7 +17,7 @@ before onboarding paying sellers.
 | App | Render Free, Frankfurt | 512 MB, 750 instance-hours per workspace per month |
 | Database | Neon Free, AWS `eu-central-1` (Frankfurt) | 1 GB, direct connection |
 | Images | Cloudinary Free | 25 credits, `f_auto,q_auto` delivery |
-| Backups | GitHub Actions artifacts | Daily `pg_dump`, 90-day retention |
+| Backups | GitHub Actions artifacts | Daily `pg_dump`, 30-day retention |
 | Keep-alive | cron-job.org | `/up` every 10 minutes, 24/7 |
 | Domain | `*.onrender.com` | Free Render subdomain |
 
@@ -228,7 +228,7 @@ instance.
 
 `.github/workflows/backup.yml` runs every day at 02:00 UTC and can also be
 started manually from the **Actions** tab. It writes a custom-format dump,
-gzip-compresses it, and uploads it as a GitHub artifact for 90 days. The
+gzip-compresses it, and uploads it as a GitHub artifact for 30 days. The
 workflow installs the newest PostgreSQL client so `pg_dump` is never older than
 the Neon server major version.
 
@@ -348,7 +348,7 @@ of how badly a breach hurts:
 | Render instance hours | Render dashboard → Billing | 750 hours/month; 24/7 prod uses ~744h in a 31-day month | Pause the pinger for one hour a day, or upgrade to the paid instance |
 | Neon storage & egress | Neon dashboard → project → Usage | 1 GB storage, 5 GB egress / month | Images live on Cloudinary, not Neon. If egress spikes, look for a polling client |
 | Cloudinary credits | Cloudinary console → Usage | 25 credits/month, bandwidth | Delivery uses `f_auto,q_auto`; re-check before adding larger images |
-| Backups | GitHub → Actions → daily backup job | A failed or missing run | Re-run manually; download the artifact before it expires (90 days) |
+| Backups | GitHub → Actions → daily backup job | A failed or missing run | Re-run manually; download the artifact before it expires (30 days) |
 
 There is no uptime product in the stack; the cron-job.org failure notifications
 and the Render deploy log are the whole monitoring story. Keep
