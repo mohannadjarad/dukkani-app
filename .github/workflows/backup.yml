@@ -50,5 +50,5 @@ jobs:
         with:
           name: dukkani-db-${{ github.run_id }}
           path: dukkani-*.dump.gz
-          retention-days: 90
+          retention-days: 30
           if-no-files-found: error

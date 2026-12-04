@@ -96,7 +96,7 @@ return [
     'legal_contact_email' => env('LEGAL_CONTACT_EMAIL') ?: 'mohannadcom123@gmail.com',
 
     // Fixed revision date shown at the top of the terms and privacy pages.
-    'legal_updated_at' => env('LEGAL_UPDATED_AT', '2026-12-02'),
+    'legal_updated_at' => env('LEGAL_UPDATED_AT', '2026-12-04'),
 
     /*
     |--------------------------------------------------------------------------

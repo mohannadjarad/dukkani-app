@@ -11,6 +11,14 @@
   @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('../../../dukkani-app/resources/fonts/tajawal-700-arabic.woff2') format('woff2'); }
   @font-face { font-family: 'Tajawal'; font-weight: 800; src: url('../../../dukkani-app/resources/fonts/tajawal-800-arabic.woff2') format('woff2'); }
 
+    @font-face { font-family: 'Tajawal'; font-weight: 300; src: url('../../../dukkani-app/resources/fonts/tajawal-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Tajawal'; font-weight: 400; src: url('../../../dukkani-app/resources/fonts/tajawal-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Tajawal'; font-weight: 500; src: url('../../../dukkani-app/resources/fonts/tajawal-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('../../../dukkani-app/resources/fonts/tajawal-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; src: url('../../../dukkani-app/resources/fonts/tajawal-800-latin.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+
+
+
   :root {
     --bg-1: #f9f4ec; --bg-2: #efe6d8; --bg-3: #ded2c1;
     --ink: #221a13; --ink-2: #3a2d22; --muted: #78695a;
@@ -129,8 +137,8 @@
 
   .scroll { position: absolute; left: 0; right: 0; top: 0; }
   .app-head { display: flex; align-items: center; gap: 14px; padding: 40px 34px 0; }
-  .app-logo { width: 56px; height: 56px; border-radius: 17px; background: var(--accent); color: #fff6ec;
-    display: grid; place-items: center; font-size: 33px; font-weight: 800; box-shadow: 0 10px 20px rgba(194,65,12,.24); }
+  .app-logo { width: 56px; height: 56px; border-radius: 17px; display: block;
+    filter: drop-shadow(0 10px 20px rgba(194,65,12,.24)); }
   .app-name { font-size: 29px; font-weight: 800; line-height: 1.15; }
   .app-name small { display: block; font-size: 17px; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .cart-btn { margin-right: auto; position: relative; width: 60px; height: 60px; border-radius: 18px;
@@ -383,11 +391,9 @@
   .ring.r2 { inset: 90px; border-color: rgba(194,65,12,.13); }
   .ring.r3 { inset: 180px; border-color: rgba(79,107,75,.14); }
   .logo-stack { position: absolute; left: 0; right: 0; top: 690px; text-align: center; }
-  .lm { width: 176px; height: 176px; border-radius: 50px; background: var(--accent); color: #fff6ec;
-    display: grid; place-items: center; font-size: 105px; font-weight: 800; margin: 0 auto;
-    box-shadow: 0 40px 80px rgba(194,65,12,.34), inset 0 -6px 0 rgba(0,0,0,.08); opacity: 0; }
-  .lname { margin-top: 34px; font-size: 104px; font-weight: 800; letter-spacing: -.02em; opacity: 0; }
-  .ltag { margin-top: 12px; font-size: 34px; font-weight: 500; color: var(--muted); opacity: 0; }
+  .lm { width: 640px; height: auto; display: block; margin: 0 auto; opacity: 0;
+    filter: drop-shadow(0 30px 48px rgba(142,68,37,.14)); }
+  .ltag { margin-top: 30px; font-size: 34px; font-weight: 500; color: var(--muted); opacity: 0; }
   .lcta { margin: 54px auto 0; width: fit-content; display: flex; align-items: center; gap: 14px;
     background: var(--ink); color: #fff8ee; font-size: 29px; font-weight: 700;
     padding: 24px 52px; border-radius: 999px; box-shadow: 0 26px 50px rgba(34,26,19,.28); opacity: 0; }
@@ -481,7 +487,13 @@
         <div class="scroll" id="storeScroll">
           <div class="sbar"><span>9:41</span><span class="sbar-r"><i></i><i></i><i></i><span class="sbar-bat"></span></span></div>
           <div class="app-head">
-            <div class="app-logo">د</div>
+            <svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="دكّاني">
+    <rect width="64" height="64" rx="16" fill="#b25c38"/>
+    <path d="M11 15h42v6.5a5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0Z" fill="#fffdf9"/>
+    <path d="M17 25.5h30v21.5a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4Z" fill="#fffdf9"/>
+    <path d="M27 51V39a5 5 0 0 1 10 0v12Z" fill="#b25c38"/>
+    <circle cx="34" cy="43.5" r="1.3" fill="#e3c58c"/>
+</svg>
             <div class="app-name">متجرك<small>حلويات بيتية · القاهرة</small></div>
             <div class="cart-btn"><i class="ic ic-bag"></i><b>2</b></div>
           </div>
@@ -658,8 +670,17 @@
     <div class="ring r3" id="ring3"></div>
   </div>
   <div class="logo-stack">
-    <div class="lm" id="lm">د</div>
-    <div class="lname" id="lname">دكاني</div>
+    <svg class="lm" id="lm" viewBox="0 0 280 64" direction="ltr" role="img" aria-label="دكّاني">
+    <g transform="translate(216 0)">
+        <rect width="64" height="64" rx="16" fill="#b25c38"/>
+        <path d="M11 15h42v6.5a5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0 5.25 4 0 0 1-10.5 0Z" fill="#fffdf9"/>
+        <path d="M17 25.5h30v21.5a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4Z" fill="#fffdf9"/>
+        <path d="M27 51V39a5 5 0 0 1 10 0v12Z" fill="#b25c38"/>
+        <circle cx="34" cy="43.5" r="1.3" fill="#e3c58c"/>
+    </g>
+    <text x="200" y="36" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, 'Noto Naskh Arabic', serif" font-size="30" font-weight="700" fill="#2a1c15">دكّاني</text>
+    <text x="200" y="52" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif" font-size="8" font-weight="700" letter-spacing="5" fill="#837164">DUKKANI</text>
+</svg>
     <div class="ltag" id="ltag">متجرك الإلكتروني، بالعربي</div>
     <div class="lcta" id="lcta"><svg class="lci" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#4fe08a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> ابدأ مجاناً الآن</div>
     <div class="lurl" id="lurl">dukkani-prod.onrender.com</div>
@@ -1194,7 +1215,7 @@ function drawS7(t) {
 /* ============================================================
    scene 8 — logo
    ============================================================ */
-const lm = $('lm'), lname = $('lname'), ltag = $('ltag'), lcta = $('lcta'),
+const lm = $('lm'), ltag = $('ltag'), lcta = $('lcta'),
       lurl = $('lurl'), lfoot = $('lfoot'), rings = [$('ring1'), $('ring2'), $('ring3')];
 
 function drawS8(t) {
@@ -1203,8 +1224,6 @@ function drawS8(t) {
   lm.style.opacity = seg(lt, 0.08, 0.3);
   lm.style.transform = `scale(${lerp(.7, 1, p1)})`;
 
-  const n = seg(lt, 0.25, 0.8);
-  lname.style.opacity = n; lname.style.transform = `translateY(${lerp(22, 0, eo(n))}px)`;
   const g = seg(lt, 0.45, 1.0);
   ltag.style.opacity = g; ltag.style.transform = `translateY(${lerp(20, 0, eo(g))}px)`;
   const c = eob(seg(lt, 0.7, 1.25));

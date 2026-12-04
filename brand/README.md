@@ -1,6 +1,20 @@
-# Dukkani — profile image
+# Dukkani — brand assets
 
-A warm, Arabic-first avatar for **Dukkani (دكاني)**, built from the landing page palette. The wordmark is the brand name itself, so it reads clearly even at WhatsApp/Instagram avatar size.
+## Logo lockup
+
+`dukkani-logo.svg` is the primary lockup: a 280 × 64 SVG with the terracotta shop icon on the right, the Arabic wordmark, and the `DUKKANI` descriptor. Use it on cream or light backgrounds. `dukkani-logo-dark.svg` is the same lockup with cream text for dark backgrounds. `dukkani-mark.svg` is the 64 × 64 icon alone, for avatars, favicons, and compact app headers.
+
+The wordmark is live **Tajawal 700** text, not outlined. Load Tajawal before rendering the SVG, or use the app’s `x-brand-mark` component (mark + Tajawal wordmark). Do not stretch, recolor, or rearrange the lockup.
+
+It is used in:
+
+- App headers via `x-brand-mark` (mark + Tajawal wordmark).
+- The launch video: `social/launch-post/video-src/promo.html` inlines the lockup.
+- The launch post and end card: `social/launch-post/post-4x5.html` and `end-card-9x16.html` inline the lockup or mark.
+
+## Profile image
+
+A warm, Arabic-first avatar for **Dukkani (دكّاني)**, built from the landing page palette. The wordmark is the brand name itself, so it reads clearly even at WhatsApp/Instagram avatar size.
 
 ![Dukkani profile image options](preview.png)
 
@@ -19,12 +33,15 @@ The light version is wired into `dukkani-landing/index.html`:
 - Social share card: `dukkani-landing/assets/dukkani-og.png` (1200 × 630)
 - Source image: `dukkani-landing/assets/dukkani-profile-light.png`
 
-The header keeps the existing **د** mark + wordmark; using the square avatar there would duplicate the name. Deploy the `dukkani-landing` folder to publish the new icons and share card.
+The app header uses the **mark + wordmark** lockup, so the square avatar is reserved for social profiles. Deploy the `dukkani-landing` folder to publish the older landing-page icons and share card.
 
 ## Files
 
 | File | What it is |
 |---|---|
+| `dukkani-logo.svg` | Primary horizontal lockup for light backgrounds, 280 × 64. |
+| `dukkani-logo-dark.svg` | Horizontal lockup with cream text for dark backgrounds. |
+| `dukkani-mark.svg` | Icon-only mark, 64 × 64. |
 | `dukkani-profile-1024.png` | Primary avatar, 1024 × 1024, sRGB. |
 | `dukkani-profile-512.png` | Smaller primary avatar. |
 | `dukkani-profile-256.png` | Small primary avatar. |
