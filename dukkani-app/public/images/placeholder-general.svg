@@ -14,11 +14,12 @@
   <rect width="1200" height="900" fill="url(#bg)"/>
   <rect width="1200" height="900" fill="url(#glow)"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M420 420h360a20 20 0 0 1 20 20v230a20 20 0 0 1-20 20H420a20 20 0 0 1-20-20V440a20 20 0 0 1 20-20Z" fill="#e6eaf4" stroke="#4b5f8a" stroke-width="7" opacity=".9"/>
-    <path d="M400 360h400v60H400z" fill="#f6e7dd" stroke="#4b5f8a" stroke-width="7" opacity=".9"/>
-    <path d="M560 420v270" stroke="#c9a15a" stroke-width="7" opacity=".8"/>
-    <path d="M600 360v-40c0-30 24-54 54-54s54 24 54 54-24 40-108 40Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="6" opacity=".85"/>
-    <path d="M600 360v-40c0-30-24-54-54-54s-54 24-54 54 24 40 108 40Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="6" opacity=".85"/>
+    <path d="M400 430h400v240a20 20 0 0 1-20 20H420a20 20 0 0 1-20-20Z" fill="#e6eaf4" stroke="#4b5f8a" stroke-width="7" opacity=".92"/>
+    <path d="M370 366h460v64H370z" fill="#f6efe3" stroke="#4b5f8a" stroke-width="7" opacity=".92"/>
+    <path d="M600 366v324" stroke="#c9a15a" stroke-width="8" opacity=".85"/>
+    <rect x="445" y="476" width="118" height="78" rx="10" fill="#fffdf9" stroke="#4b5f8a" stroke-width="5" opacity=".9"/>
+    <path d="M465 502h78M465 524h54" stroke="#4b5f8a" stroke-width="5" opacity=".55"/>
+    <path d="M700 500h44M700 526h30" stroke="#4b5f8a" stroke-width="5" opacity=".35"/>
   </g>
-  <path d="M510 720h180" stroke="#e9dece" stroke-width="8"/>
+  <path d="M510 726h180" stroke="#e9dece" stroke-width="8"/>
 </svg>
