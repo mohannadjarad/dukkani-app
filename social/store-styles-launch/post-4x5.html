@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Dukkani — store styles post</title>
+<style>
+  @font-face { font-family: 'Tajawal'; font-weight: 300; src: url('../../dukkani-app/resources/fonts/tajawal-300-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 400; src: url('../../dukkani-app/resources/fonts/tajawal-400-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 500; src: url('../../dukkani-app/resources/fonts/tajawal-500-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('../../dukkani-app/resources/fonts/tajawal-700-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; src: url('../../dukkani-app/resources/fonts/tajawal-800-arabic.woff2') format('woff2'); }
+
+  :root {
+    --clay: #b25c38; --clay-dark: #8e4425;
+    --ink: #241a13; --ink-2: #3d2e23; --muted: #7d6b5a;
+    --card: #fffdf9; --line: #eadccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: 'Tajawal', sans-serif; color: var(--ink); direction: rtl;
+    background: #f5ede2; overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  .bg { position: absolute; inset: 0; background:
+    radial-gradient(900px 620px at 50% -12%, #fffdf8 0%, rgba(255,253,248,0) 66%),
+    radial-gradient(760px 560px at 104% 108%, rgba(178,92,56,.11), transparent 62%),
+    radial-gradient(640px 520px at -8% 96%, rgba(201,161,90,.11), transparent 60%),
+    linear-gradient(180deg, #f9f4ec 0%, #f2e8db 62%, #e9dccb 100%); }
+  .grain { position: absolute; inset: 0; opacity: .045; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 200px rgba(80,55,35,.13); pointer-events: none; }
+  .wrap { position: relative; padding: 52px 56px 0; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { display: flex; align-items: center; gap: 15px; }
+  .wordmark img { width: 54px; height: 54px; border-radius: 15px; }
+  .wordmark b { display: block; font-size: 31px; font-weight: 800; line-height: 1; }
+  .wordmark small { display: block; margin-top: 5px; font-size: 10px; font-weight: 700; letter-spacing: .34em; color: var(--muted); }
+  .kicker { font-size: 20px; font-weight: 700; color: var(--clay); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+  .kicker::after { content: ''; width: 30px; height: 1.5px; background: var(--clay); opacity: .5; }
+
+  .head { margin-top: 36px; }
+  .title { font-size: 80px; line-height: 1.18; font-weight: 800; letter-spacing: -.025em; }
+  .title span { color: var(--clay); }
+  .sub { margin-top: 16px; font-size: 30px; line-height: 1.6; color: var(--muted); }
+  .sub b { color: var(--ink-2); font-weight: 700; }
+
+  .grid { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tcard { height: 300px; border-radius: 30px; border: 1px solid var(--line); background: var(--card);
+    box-shadow: 0 18px 38px rgba(78,51,30,.08); overflow: hidden; }
+  .shot { position: relative; height: 204px; margin: 12px; border-radius: 22px; overflow: hidden; background: var(--tint); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag { position: absolute; top: 12px; inset-inline-start: 12px; padding: 6px 12px; border-radius: 999px;
+    background: var(--c); color: #fff; font-size: 15px; font-weight: 700; }
+  .tbody { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .tbody b { font-size: 27px; font-weight: 800; }
+  .tbody span { font-size: 17px; color: var(--muted); }
+  .tbody span em { font-style: normal; color: var(--c); font-weight: 800; }
+
+  .colors { margin-top: 24px; display: flex; align-items: center; gap: 14px; }
+  .chip { flex: 1; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 20px;
+    background: rgba(255,253,249,.82); border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(90,60,35,.05); }
+  .chip i { width: 26px; height: 26px; border-radius: 50%; display: block; flex-shrink: 0; }
+  .chip b { display: block; font-size: 22px; font-weight: 800; }
+  .chip span { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); }
+  .neq { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    background: var(--ink); color: #fff7ee; font-size: 20px; font-weight: 700; }
+  .foot { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; }
+  .url { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--ink-2); direction: ltr; }
+  .url i { width: 8px; height: 8px; border-radius: 50%; background: #3f9b6a; box-shadow: 0 0 0 4px rgba(63,155,106,.14); }
+  .cta { font-size: 22px; font-weight: 800; color: var(--clay); }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><div class="vignette"></div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="wordmark">
+      <img src="../../dukkani-app/public/brand/dukkani-mark.svg" alt="">
+      <div><b>دكّاني</b><small>DUKKANI</small></div>
+    </div>
+    <div class="kicker">تحديث جديد</div>
+  </div>
+
+  <div class="head">
+    <h1 class="title">لكل نوع متجر…<br><span>تصميم يشبهه.</span></h1>
+    <p class="sub">أربعة أنواع، أربعة واجهات مختلفة — ولونان مستقلان: <b>للمتجر</b> و<b>لوحة التحكم</b>.</p>
+  </div>
+
+  <div class="grid">
+    <article class="tcard" style="--c:#b25c38;--tint:#f8efe4">
+      <div class="shot"><span class="tag">مخبز</span><img src="../../dukkani-app/public/images/placeholder-product.svg" alt=""></div>
+      <div class="tbody"><b>بيت الكيك</b><span>طلب مجدول</span></div>
+    </article>
+    <article class="tcard" style="--c:#9c5a70;--tint:#f7f1f3">
+      <div class="shot"><span class="tag">أزياء</span><img src="../../dukkani-app/public/images/placeholder-fashion.svg" alt=""></div>
+      <div class="tbody"><b>ستايل بوتيك</b><span>شحن فوري</span></div>
+    </article>
+    <article class="tcard" style="--c:#2f6b57;--tint:#f1f4ed">
+      <div class="shot"><span class="tag">هدايا</span><img src="../../dukkani-app/public/images/placeholder-gifts.svg" alt=""></div>
+      <div class="tbody"><b>لمسة هدية</b><span>بوكس جاهز</span></div>
+    </article>
+    <article class="tcard" style="--c:#4b5f8a;--tint:#f1f3f7">
+      <div class="shot"><span class="tag">متجر عام</span><img src="../../dukkani-app/public/images/placeholder-general.svg" alt=""></div>
+      <div class="tbody"><b>رفّي ماركت</b><span>منتج عملي</span></div>
+    </article>
+  </div>
+
+  <div class="colors">
+    <div class="chip"><i style="background:#1f6f78"></i><div><b>لون المتجر</b><span>اللون الذي يراه عملاؤك</span></div></div>
+    <div class="neq">≠</div>
+    <div class="chip"><i style="background:#4b5f8a"></i><div><b>لون لوحة التحكم</b><span>اللون الذي تراه أنت</span></div></div>
+  </div>
+
+  <div class="foot">
+    <span class="url"><i></i>dukkani-prod.onrender.com</span>
+    <span class="cta">ابدأ مجاناً ←</span>
+  </div>
+</div>
+</body>
+</html>

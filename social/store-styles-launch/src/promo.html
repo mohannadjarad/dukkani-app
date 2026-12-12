@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Dukkani — store styles</title>
+<style>
+  @font-face { font-family: 'Tajawal'; font-weight: 300; src: url('../../../dukkani-app/resources/fonts/tajawal-300-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 400; src: url('../../../dukkani-app/resources/fonts/tajawal-400-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 500; src: url('../../../dukkani-app/resources/fonts/tajawal-500-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('../../../dukkani-app/resources/fonts/tajawal-700-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; src: url('../../../dukkani-app/resources/fonts/tajawal-800-arabic.woff2') format('woff2'); }
+
+  :root {
+    --bg-1: #f9f4ec; --bg-2: #f0e7da; --bg-3: #e2d5c4;
+    --ink: #241a13; --ink-2: #3d2e23; --muted: #7d6b5a;
+    --clay: #b25c38; --clay-dark: #8e4425; --clay-soft: #f6e7dd;
+    --gold: #c9a15a; --gold-ink: #7f5e27;
+    --card: #fffdf9; --line: #eadccb;
+    --shadow: 0 50px 100px rgba(78, 51, 30, .18), 0 10px 28px rgba(78, 51, 30, .09);
+    --store-c: #b25c38; --store-soft: #f6e7dd;
+    --dash-c: #b25c38; --dash-soft: #f6e7dd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; }
+  body {
+    font-family: 'Tajawal', sans-serif; background: var(--bg-1); color: var(--ink);
+    direction: rtl; overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  .bg { position: absolute; inset: 0; background:
+    radial-gradient(1100px 760px at 50% -8%, #fffdf8 0%, rgba(255,253,248,0) 64%),
+    radial-gradient(900px 700px at 104% 104%, rgba(178,92,56,.10), transparent 62%),
+    radial-gradient(760px 620px at -6% 92%, rgba(201,161,90,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 58%, var(--bg-3) 100%); }
+  .grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 260px rgba(80,55,35,.16); pointer-events: none; }
+  .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 700; color: var(--clay); letter-spacing: .04em; }
+  .eyebrow::before, .eyebrow::after { content: ''; width: 34px; height: 1.5px; background: var(--clay); opacity: .5; }
+  .rise { opacity: 0; transform: translateY(34px); }
+  .wordmark { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 800; }
+  .wordmark img { width: 58px; height: 58px; border-radius: 16px; }
+  .wordmark small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .32em; color: var(--muted); margin-top: 4px; }
+
+  /* scene 1 */
+  .s1-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 64px 60px 0; }
+  .s1-title { margin-top: 30px; font-size: 78px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+  .s1-title span { color: var(--clay); }
+  .s1-sub { margin-top: 16px; font-size: 31px; line-height: 1.5; color: var(--muted); font-weight: 400; }
+  .s1-stack { margin-top: 30px; width: 100%; display: flex; flex-direction: column; gap: 14px; align-self: stretch; }
+  .intro-row { display: flex; align-items: center; height: 240px; border-radius: 30px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: 0 16px 34px rgba(78,51,30,.08); overflow: hidden; }
+  .intro-shot { position: relative; width: 292px; height: 216px; margin: 12px; flex-shrink: 0; border-radius: 22px; overflow: hidden; background: var(--tint); }
+  .intro-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-tag { position: absolute; top: 10px; inset-inline-start: 10px; padding: 5px 12px; border-radius: 999px;
+    background: var(--c); color: #fff; font-size: 17px; font-weight: 700; }
+  .intro-body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 26px; text-align: start; }
+  .intro-copy h3 { font-size: 34px; font-weight: 800; }
+  .intro-copy p { margin-top: 7px; font-size: 23px; color: var(--muted); }
+  .intro-no { font-size: 20px; font-weight: 800; color: var(--c); opacity: .5; letter-spacing: .08em; direction: ltr; }
+  .s1-foot { margin-top: 26px; text-align: center; font-size: 25px; color: var(--muted); letter-spacing: .02em; }
+  .s1-foot b { color: var(--ink); }
+
+  /* scene 2 */
+  .s2-head { position: absolute; top: 112px; left: 62px; right: 62px; text-align: center; }
+  .s2-title { margin-top: 16px; font-size: 66px; line-height: 1.3; font-weight: 800; letter-spacing: -.015em; }
+  .s2-title span { color: var(--clay); }
+  .s2-sub { margin-top: 14px; font-size: 30px; color: var(--muted); }
+  .type-grid { position: absolute; top: 382px; left: 52px; right: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .type-card { position: relative; height: 604px; border-radius: 40px; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 26px 58px rgba(78,51,30,.10); overflow: hidden; opacity: 0; transform: translateY(34px); }
+  .type-card .mini-bar { height: 46px; display: flex; align-items: center; gap: 7px; padding: 0 20px; background: rgba(255,255,255,.55); border-bottom: 1px solid rgba(0,0,0,.04); }
+  .type-card .mini-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d9c8b5; }
+  .type-card .shot { position: relative; margin: 14px; height: 330px; border-radius: 28px; overflow: hidden; background: var(--tint, #f7f2ec); }
+  .type-card .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .type-card .tag { position: absolute; top: 14px; inset-inline-start: 14px; padding: 7px 13px; border-radius: 999px;
+    font-size: 17px; font-weight: 700; color: #fff; background: var(--c, #b25c38); }
+  .type-card .info { padding: 2px 26px 0; }
+  .type-card .info h3 { font-size: 36px; font-weight: 800; }
+  .type-card .info p { margin-top: 6px; font-size: 25px; color: var(--muted); }
+  .type-card .foot { position: absolute; left: 26px; right: 26px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; }
+  .type-card .foot span { font-size: 23px; color: var(--muted); }
+  .type-card .foot b { font-size: 29px; color: var(--c, #b25c38); }
+  .type-card .badge { position: absolute; top: 66px; inset-inline-end: 16px; padding: 6px 11px; border-radius: 999px; background: rgba(36,26,19,.8); color: #fff; font-size: 15px; font-weight: 700; backdrop-filter: blur(6px); }
+
+  /* scene 3 */
+  .s3-head { position: absolute; top: 118px; left: 62px; right: 62px; text-align: center; }
+  .s3-title { margin-top: 16px; font-size: 66px; font-weight: 800; letter-spacing: -.015em; }
+  .s3-sub { margin-top: 14px; font-size: 30px; color: var(--muted); line-height: 1.65; }
+  .panel-row { position: absolute; top: 424px; left: 48px; right: 48px; display: flex; gap: 24px; }
+  .panel { width: 492px; border-radius: 38px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 30px 70px rgba(78,51,30,.12); overflow: hidden; opacity: 0; transform: translateY(30px); }
+  .panel-head { padding: 22px 26px 16px; border-bottom: 1px solid rgba(0,0,0,.05); }
+  .panel-head h3 { font-size: 27px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .panel-head h3 i { width: 12px; height: 12px; border-radius: 50%; background: var(--panel-c); display: block; box-shadow: 0 0 0 5px color-mix(in srgb, var(--panel-c) 16%, transparent); }
+  .panel-head p { margin-top: 5px; font-size: 18px; color: var(--muted); }
+  .swatches { display: flex; gap: 9px; margin-top: 14px; }
+  .sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; opacity: .55; }
+  .sw.active { opacity: 1; border-color: var(--ink); transform: scale(1.08); }
+  .store-mock { padding: 18px; background: var(--store-bg); }
+  .store-top { display: flex; align-items: center; justify-content: space-between; font-size: 16px; color: var(--store-ink); }
+  .store-top b { font-size: 19px; }
+  .store-nav { display: flex; gap: 10px; margin-top: 14px; font-size: 14px; color: var(--store-ink); opacity: .8; }
+  .store-nav span:first-child { background: var(--store-soft); color: var(--store-ink); padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+  .store-card { margin-top: 16px; border-radius: 24px; background: #fff; padding: 12px; box-shadow: 0 12px 26px rgba(0,0,0,.07); }
+  .store-card .img { height: 235px; border-radius: 18px; overflow: hidden; background: var(--store-soft); }
+  .store-card .img img { width: 100%; height: 100%; object-fit: cover; }
+  .store-card .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .store-card .row b { font-size: 22px; }
+  .store-card .row span { font-size: 18px; color: var(--store-c); font-weight: 800; }
+  .store-card .btn { margin-top: 12px; width: 100%; border: 0; border-radius: 16px; padding: 14px; background: var(--store-c); color: #fff; font-family: inherit; font-size: 19px; font-weight: 800; }
+  .dash-mock { display: flex; height: 566px; background: var(--dash-bg); }
+  .dash-side { width: 118px; padding: 18px 12px; border-inline-end: 1px solid rgba(0,0,0,.05); background: rgba(255,255,255,.38); }
+  .dash-side .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--dash-c); margin-bottom: 20px; }
+  .dash-side span { display: block; height: 10px; border-radius: 999px; background: rgba(0,0,0,.10); margin-bottom: 13px; }
+  .dash-side span.on { background: var(--dash-c); height: 28px; border-radius: 10px; }
+  .dash-main { flex: 1; padding: 18px; }
+  .dash-main h4 { font-size: 19px; color: var(--dash-ink); }
+  .dash-main p { font-size: 14px; color: var(--dash-ink); opacity: .55; margin-top: 4px; }
+  .stat-row { display: flex; gap: 10px; margin-top: 15px; }
+  .stat { flex: 1; border-radius: 14px; background: #fff; padding: 12px; }
+  .stat b { display: block; font-size: 22px; color: var(--dash-ink); }
+  .stat span { display: block; margin-top: 4px; font-size: 12px; color: var(--dash-ink); opacity: .55; }
+  .bars { display: flex; align-items: flex-end; gap: 9px; height: 150px; margin-top: 20px; padding: 12px; border-radius: 18px; background: #fff; }
+  .bars i { flex: 1; border-radius: 8px 8px 4px 4px; background: var(--dash-soft); }
+  .bars i.on { background: var(--dash-c); }
+  .panel-note { position: absolute; left: 0; right: 0; top: 1244px; text-align: center; font-size: 28px; color: var(--muted); }
+  .panel-note b { color: var(--ink); }
+
+  /* scene 4 */
+  .s4-head { position: absolute; top: 118px; left: 62px; right: 62px; text-align: center; }
+  .s4-title { margin-top: 16px; font-size: 64px; font-weight: 800; line-height: 1.3; }
+  .s4-title span { color: var(--clay); }
+  .s4-sub { margin-top: 14px; font-size: 30px; color: var(--muted); }
+  .ph-grid { position: absolute; top: 390px; left: 60px; right: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .ph-card { position: relative; height: 500px; border-radius: 36px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 54px rgba(78,51,30,.10); opacity: 0; transform: translateY(30px); }
+  .ph-card img { width: 100%; height: 390px; object-fit: cover; display: block; }
+  .ph-card .label { position: absolute; inset-inline: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,253,249,.9); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; backdrop-filter: blur(6px); }
+  .ph-card .label b { font-size: 27px; }
+  .ph-card .label span { font-size: 18px; font-weight: 700; color: var(--c); }
+  .s4-foot { position: absolute; left: 60px; right: 60px; top: 1500px; text-align: center; font-size: 28px; color: var(--muted); }
+
+  /* scene 5 */
+  .s5 { background: #1c1510; }
+  .s5 .bg2 { position: absolute; inset: 0; background:
+    radial-gradient(900px 700px at 50% 22%, rgba(201,161,90,.16), transparent 62%),
+    radial-gradient(700px 600px at 50% 100%, rgba(178,92,56,.16), transparent 60%); }
+  .s5-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 80px; }
+  .s5-logo { width: 430px; opacity: 0; transform: translateY(24px); }
+  .s5-title { margin-top: 54px; font-size: 82px; font-weight: 800; color: #fff7ee; letter-spacing: -.02em; opacity: 0; transform: translateY(24px); }
+  .s5-sub { margin-top: 18px; font-size: 33px; color: rgba(255,247,238,.66); line-height: 1.65; opacity: 0; transform: translateY(20px); }
+  .s5-url { margin-top: 40px; display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 999px; border: 1px solid rgba(255,247,238,.16); background: rgba(255,255,255,.06); color: #f8e7d3; font-size: 25px; font-weight: 700; letter-spacing: .02em; opacity: 0; transform: translateY(20px); }
+  .s5-url i { width: 9px; height: 9px; border-radius: 50%; background: #4fe08a; box-shadow: 0 0 0 5px rgba(79,224,138,.14); }
+  .s5-foot { position: absolute; left: 0; right: 0; bottom: 86px; text-align: center; font-size: 25px; color: rgba(255,247,238,.46); }
+  .s5-dots { display: flex; justify-content: center; gap: 12px; margin-top: 34px; }
+  .s5-dots span { width: 11px; height: 11px; border-radius: 50%; opacity: .85; }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><div class="vignette"></div>
+
+<section class="scene" data-scene="1">
+  <div class="s1-inner">
+    <div class="wordmark rise" data-delay="0.1"><img src="../../../dukkani-app/public/brand/dukkani-mark.svg" alt=""><span>دكّاني<small>DUKKANI</small></span></div>
+    <h1 class="s1-title rise" data-delay="0.3">متجرك يستحق<br><span>تصميم يشبهه.</span></h1>
+    <p class="s1-sub rise" data-delay="0.55">أربعة أنواع — أربعة تصاميم مختلفة.</p>
+    <div class="s1-stack">
+      <article class="intro-row rise" data-delay="0.85" style="--c:#b25c38;--tint:#f8efe4">
+        <div class="intro-shot"><span class="intro-tag">مخبز</span><img src="../../../dukkani-app/public/images/placeholder-product.svg" alt=""></div>
+        <div class="intro-body">
+          <div class="intro-copy"><h3>مخبز</h3><p>طلبات مجدولة — كيك وحلويات</p></div>
+          <span class="intro-no">01</span>
+        </div>
+      </article>
+      <article class="intro-row rise" data-delay="0.98" style="--c:#9c5a70;--tint:#f7f1f3">
+        <div class="intro-shot"><span class="intro-tag">أزياء</span><img src="../../../dukkani-app/public/images/placeholder-fashion.svg" alt=""></div>
+        <div class="intro-body">
+          <div class="intro-copy"><h3>أزياء</h3><p>شحن فوري — قطع مختارة</p></div>
+          <span class="intro-no">02</span>
+        </div>
+      </article>
+      <article class="intro-row rise" data-delay="1.11" style="--c:#2f6b57;--tint:#f1f4ed">
+        <div class="intro-shot"><span class="intro-tag">هدايا</span><img src="../../../dukkani-app/public/images/placeholder-gifts.svg" alt=""></div>
+        <div class="intro-body">
+          <div class="intro-copy"><h3>هدايا</h3><p>بوكسات جاهزة — مع بطاقة إهداء</p></div>
+          <span class="intro-no">03</span>
+        </div>
+      </article>
+      <article class="intro-row rise" data-delay="1.24" style="--c:#4b5f8a;--tint:#f1f3f7">
+        <div class="intro-shot"><span class="intro-tag">متجر عام</span><img src="../../../dukkani-app/public/images/placeholder-general.svg" alt=""></div>
+        <div class="intro-body">
+          <div class="intro-copy"><h3>متجر عام</h3><p>منتجات يومية — جاهزة للشحن</p></div>
+          <span class="intro-no">04</span>
+        </div>
+      </article>
+    </div>
+    <div class="s1-foot rise" data-delay="1.6">جاهز للشحن <b>أو</b> للمواعيد — دكّاني يجهّز الواجهة معك.</div>
+  </div>
+</section>
+
+<section class="scene" data-scene="2">
+  <div class="s2-head">
+    <div class="eyebrow rise" data-delay="0.15">واجهات مختلفة</div>
+    <h2 class="s2-title rise" data-delay="0.35">لكل نوع متجر، <span>واجهة تخصه.</span></h2>
+    <p class="s2-sub rise" data-delay="0.65">نفس لوحة التحكم — تجربة مختلفة لكل عميل.</p>
+  </div>
+  <div class="type-grid">
+    <article class="type-card" style="--c:#b25c38;--tint:#f8f3ea" data-card="0">
+      <div class="mini-bar"><i></i><i></i><i></i></div>
+      <div class="shot"><span class="tag">مخبز</span><img src="../../../dukkani-app/public/images/placeholder-product.svg" alt=""></div>
+      <div class="info"><h3>بيت الكيك</h3><p>كيكة عسل — تُخبز بعد التأكيد</p></div>
+      <div class="foot"><span>طلب مجدول</span><b>18.500 د.أ</b></div>
+    </article>
+    <article class="type-card" style="--c:#9c5a70;--tint:#f7f2f2" data-card="1">
+      <div class="mini-bar"><i></i><i></i><i></i></div>
+      <div class="shot"><span class="tag">أزياء</span><img src="../../../dukkani-app/public/images/placeholder-fashion.svg" alt=""></div>
+      <div class="info"><h3>ليلى ستايل</h3><p>قطعة مختارة — جاهزة للشحن</p></div>
+      <div class="foot"><span>شحن فوري</span><b>42.000 د.أ</b></div>
+    </article>
+    <article class="type-card" style="--c:#2f6b57;--tint:#f4f4ed" data-card="2">
+      <div class="mini-bar"><i></i><i></i><i></i></div>
+      <div class="shot"><span class="tag">هدايا</span><img src="../../../dukkani-app/public/images/placeholder-gifts.svg" alt=""></div>
+      <div class="info"><h3>لمسة هدية</h3><p>بوكس جاهز — مع بطاقة إهداء</p></div>
+      <div class="foot"><span>شحن فوري</span><b>32.000 د.أ</b></div>
+    </article>
+    <article class="type-card" style="--c:#4b5f8a;--tint:#f3f4f7" data-card="3">
+      <div class="mini-bar"><i></i><i></i><i></i></div>
+      <div class="shot"><span class="tag">متجر عام</span><img src="../../../dukkani-app/public/images/placeholder-general.svg" alt=""></div>
+      <div class="info"><h3>رفّي ماركت</h3><p>منتج عملي — جاهز للشحن</p></div>
+      <div class="foot"><span>شحن فوري</span><b>12.000 د.أ</b></div>
+    </article>
+  </div>
+</section>
+
+<section class="scene" data-scene="3">
+  <div class="s3-head">
+    <div class="eyebrow rise" data-delay="0.15">لونان مستقلان</div>
+    <h2 class="s3-title rise" data-delay="0.35">غيّر لون المتجر… <span style="color:var(--clay)">أو</span> لوحة التحكم.</h2>
+    <p class="s3-sub rise" data-delay="0.65">بدون ما يتأثر الثاني. كل واحد له لونه، وإعادة تعيينه لحاله.</p>
+  </div>
+  <div class="panel-row">
+    <div class="panel store-panel" data-panel="store">
+      <div class="panel-head">
+        <h3><i></i>واجهة المتجر</h3>
+        <p>اللون الذي يراه عملاؤك.</p>
+        <div class="swatches">
+          <span class="sw" data-store-swatch="0" style="background:#b25c38"></span>
+          <span class="sw" data-store-swatch="1" style="background:#1f6f78"></span>
+          <span class="sw" data-store-swatch="2" style="background:#7a4e8a"></span>
+          <span class="sw" data-store-swatch="3" style="background:#4b5f8a"></span>
+        </div>
+      </div>
+      <div class="store-mock" data-store-mock>
+        <div class="store-top"><b>متجرك</b><span>الرئيسية · المنتجات</span></div>
+        <div class="store-nav"><span>الكل</span><span>مختارة</span><span>هدايا</span></div>
+        <div class="store-card">
+          <div class="img"><img src="../../../dukkani-app/public/images/placeholder-gifts.svg" alt=""></div>
+          <div class="row"><b>بوكس الصباح</b><span>32.000 د.أ</span></div>
+          <div class="btn">أضف إلى السلة</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel dash-panel" data-panel="dash">
+      <div class="panel-head">
+        <h3><i></i>لوحة التحكم</h3>
+        <p>اللون الذي تراه أنت.</p>
+        <div class="swatches">
+          <span class="sw" data-dash-swatch="0" style="background:#b25c38"></span>
+          <span class="sw" data-dash-swatch="1" style="background:#1f6f78"></span>
+          <span class="sw" data-dash-swatch="2" style="background:#7a4e8a"></span>
+          <span class="sw" data-dash-swatch="3" style="background:#4b5f8a"></span>
+        </div>
+      </div>
+      <div class="dash-mock" data-dash-mock>
+        <div class="dash-side"><div class="logo"></div><span class="on"></span><span></span><span></span><span></span></div>
+        <div class="dash-main">
+          <h4>مساء الخير، نورة</h4>
+          <p>هذا ملخص متجرك اليوم.</p>
+          <div class="stat-row">
+            <div class="stat"><b>12</b><span>طلب الشهر</span></div>
+            <div class="stat"><b>3</b><span>قيد التجهيز</span></div>
+          </div>
+          <div class="bars"><i style="height:34%"></i><i style="height:58%"></i><i class="on" style="height:86%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:40%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-note rise" data-delay="1.0">تغيير واحد <b>لا يلمس</b> الآخر — وإعادة التعيين لكل واحد على حدة.</div>
+</section>
+
+<section class="scene" data-scene="4">
+  <div class="s4-head">
+    <div class="eyebrow rise" data-delay="0.15">صور افتراضية</div>
+    <h2 class="s4-title rise" data-delay="0.35">حتى الصورة الافتراضية <span>تفهم نوع متجرك.</span></h2>
+    <p class="s4-sub rise" data-delay="0.65">بدون صورة؟ يظهر رسم مناسب — كيك، فستان، هدية، أو صندوق.</p>
+  </div>
+  <div class="ph-grid">
+    <article class="ph-card" style="--c:#b25c38" data-ph="0"><img src="../../../dukkani-app/public/images/placeholder-product.svg" alt=""><div class="label"><b>مخبز</b><span>كيك</span></div></article>
+    <article class="ph-card" style="--c:#9c5a70" data-ph="1"><img src="../../../dukkani-app/public/images/placeholder-fashion.svg" alt=""><div class="label"><b>أزياء</b><span>فستان</span></div></article>
+    <article class="ph-card" style="--c:#2f6b57" data-ph="2"><img src="../../../dukkani-app/public/images/placeholder-gifts.svg" alt=""><div class="label"><b>هدايا</b><span>هدية</span></div></article>
+    <article class="ph-card" style="--c:#4b5f8a" data-ph="3"><img src="../../../dukkani-app/public/images/placeholder-general.svg" alt=""><div class="label"><b>متجر عام</b><span>صندوق</span></div></article>
+  </div>
+  <p class="s4-foot rise" data-delay="1.15">اختيار تلقائي — بدون إعداد إضافي.</p>
+</section>
+
+<section class="scene s5" data-scene="5">
+  <div class="bg2"></div><div class="grain"></div>
+  <div class="s5-inner">
+    <img class="s5-logo" src="../../../dukkani-app/public/brand/dukkani-logo-dark.svg" alt="Dukkani">
+    <h2 class="s5-title">جرّب دكّاني الآن</h2>
+    <p class="s5-sub">أنشئ متجرك، اختر نوعه ولونه،<br>وخلّي الطلبات توصلك.</p>
+    <div class="s5-url"><i></i>dukkani-prod.onrender.com</div>
+    <div class="s5-dots">
+      <span style="background:#b25c38"></span><span style="background:#9c5a70"></span><span style="background:#2f6b57"></span><span style="background:#4b5f8a"></span>
+    </div>
+  </div>
+  <div class="s5-foot">متجرك جاهز في دقيقة — بدون بطاقة.</div>
+</section>
+
+<script>
+  const sceneWindows = {
+    1: [0.0, 4.8],
+    2: [4.35, 10.35],
+    3: [9.95, 16.55],
+    4: [16.15, 21.75],
+    5: [21.35, 25.0],
+  };
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const smooth = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const fade = (t, a, b, c, d) => Math.min(smooth(t, a, b), 1 - smooth(t, c, d));
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function mixHex(a, b, p) {
+    p = clamp(p, 0, 1);
+    const A = hexToRgb(a), B = hexToRgb(b);
+    const c = A.map((v, i) => Math.round(v + (B[i] - v) * p));
+    return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  function soft(hex, p = .88) { return mixHex(hex, '#ffffff', p); }
+  function dark(hex, p = .82) { return mixHex(hex, '#14110e', p); }
+  function ink(hex) { return mixHex(hex, '#000000', .68); }
+
+  const sceneEls = [...document.querySelectorAll('[data-scene]')];
+  const storePanel = document.querySelector('.store-panel');
+  const dashPanel = document.querySelector('.dash-panel');
+
+  function applySwatches(selector, active) {
+    document.querySelectorAll(selector).forEach((el, i) => el.classList.toggle('active', i === active));
+  }
+
+  window.__render = (ms) => {
+    const t = ms / 1000;
+
+    sceneEls.forEach((el) => {
+      const id = Number(el.dataset.scene);
+      const [a, b] = sceneWindows[id];
+      const o = id === 5 ? smooth(t, a, a + .55) : fade(t, a, a + .45, b - .5, b);
+      el.style.opacity = o.toFixed(3);
+      el.style.visibility = o > .01 ? 'visible' : 'hidden';
+    });
+
+    document.querySelectorAll('.rise').forEach((el) => {
+      const scene = el.closest('[data-scene]');
+      const [a] = sceneWindows[Number(scene.dataset.scene)];
+      const delay = Number(el.dataset.delay || 0);
+      const p = smooth(t, a + delay, a + delay + .7);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${(34 * (1 - p)).toFixed(1)}px)`;
+    });
+
+    // Scene 2 cards
+    document.querySelectorAll('[data-card]').forEach((el) => {
+      const i = Number(el.dataset.card);
+      const p = smooth(t, 4.75 + i * .16, 5.35 + i * .16);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${(34 * (1 - p)).toFixed(1)}px)`;
+    });
+
+    // Scene 3 independent colours
+    const storeP = smooth(t, 11.25, 12.05);
+    const dashP = smooth(t, 13.65, 14.45);
+    const storeColor = mixHex('#b25c38', '#1f6f78', storeP);
+    const dashColor = mixHex('#b25c38', '#4b5f8a', dashP);
+    const storeBg = mixHex('#f8f3ea', '#f1f6f6', storeP);
+    const dashBg = mixHex('#f8f3ea', '#f3f4f7', dashP);
+
+    if (storePanel) {
+      storePanel.style.setProperty('--panel-c', storeColor);
+      storePanel.style.setProperty('--store-c', storeColor);
+      storePanel.style.setProperty('--store-soft', soft(storeColor));
+      storePanel.style.setProperty('--store-ink', ink(storeColor));
+      storePanel.style.setProperty('--store-bg', storeBg);
+    }
+    if (dashPanel) {
+      dashPanel.style.setProperty('--panel-c', dashColor);
+      dashPanel.style.setProperty('--dash-c', dashColor);
+      dashPanel.style.setProperty('--dash-soft', soft(dashColor));
+      dashPanel.style.setProperty('--dash-ink', ink(dashColor));
+      dashPanel.style.setProperty('--dash-bg', dashBg);
+    }
+    applySwatches('[data-store-swatch]', storeP > .5 ? 1 : 0);
+    applySwatches('[data-dash-swatch]', dashP > .5 ? 3 : 0);
+
+    // Scene 3 panels rise
+    const p3 = smooth(t, 10.35, 10.95);
+    document.querySelectorAll('.panel').forEach((el, i) => {
+      const p = smooth(t, 10.35 + i * .14, 10.95 + i * .14);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${(30 * (1 - p)).toFixed(1)}px)`;
+    });
+
+    // Scene 4 cards
+    document.querySelectorAll('[data-ph]').forEach((el) => {
+      const i = Number(el.dataset.ph);
+      const p = smooth(t, 16.55 + i * .14, 17.15 + i * .14);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${(30 * (1 - p)).toFixed(1)}px)`;
+    });
+
+    // Scene 5
+    const p5 = smooth(t, 21.55, 22.25);
+    const p5b = smooth(t, 21.95, 22.65);
+    document.querySelector('.s5-logo').style.opacity = p5.toFixed(3);
+    document.querySelector('.s5-logo').style.transform = `translateY(${(24 * (1 - p5)).toFixed(1)}px)`;
+    document.querySelector('.s5-title').style.opacity = smooth(t, 22.0, 22.7).toFixed(3);
+    document.querySelector('.s5-title').style.transform = `translateY(${(24 * (1 - smooth(t, 22.0, 22.7))).toFixed(1)}px)`;
+    document.querySelector('.s5-sub').style.opacity = smooth(t, 22.25, 22.95).toFixed(3);
+    document.querySelector('.s5-sub').style.transform = `translateY(${(20 * (1 - smooth(t, 22.25, 22.95))).toFixed(1)}px)`;
+    document.querySelector('.s5-url').style.opacity = smooth(t, 22.55, 23.2).toFixed(3);
+    document.querySelector('.s5-url').style.transform = `translateY(${(20 * (1 - smooth(t, 22.55, 23.2))).toFixed(1)}px)`;
+  };
+
+  window.__total = 25;
+  window.__ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })),
+  ]).then(() => true);
+
+  window.__render(0);
+</script>
+</body>
+</html>
