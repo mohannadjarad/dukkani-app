@@ -119,9 +119,20 @@ class SettingsTest extends TestCase
         $this->assertTrue(Hash::check('demo1234', $this->owner->refresh()->password));
     }
 
-    public function test_the_store_profile_can_be_updated(): void
+    public function test_the_profile_tab_offers_colour_presets_and_a_custom_picker(): void
     {
         $this->actingAs($this->owner)
+            ->get(route('settings.index', ['tab' => 'profile']))
+            ->assertOk()
+            ->assertSee('لون واجهة المتجر')
+            ->assertSee('لون لوحة التحكم')
+            ->assertSee('لون مخصص')
+            ->assertSee('استخدام اللون الافتراضي')
+            ->assertSee('إعادة الافتراضي للاثنين');
+    }
+
+    public function test_the_store_profile_can_be_updated(): void
+    {        $this->actingAs($this->owner)
             ->patch(route('settings.profile'), [
                 'name' => 'أمل بيكنز الجديد',
                 'slug' => 'amal-bakes-new',

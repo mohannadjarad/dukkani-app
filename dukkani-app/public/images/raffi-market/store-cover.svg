@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#121827"/>
+            <stop offset="0.55" stop-color="#283452"/>
+            <stop offset="1" stop-color="#4b5f8a"/>
+        </linearGradient>
+        <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6f7fb"/>
+            <stop offset="1" stop-color="#d8ddea"/>
+        </linearGradient>
+        <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8ea3cf"/>
+            <stop offset="1" stop-color="#4b5f8a"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8cd91"/>
+            <stop offset="1" stop-color="#bd9a55"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#bg)"/>
+    <circle cx="1330" cy="140" r="330" fill="#ffffff" opacity="0.04"/>
+    <circle cx="220" cy="770" r="300" fill="#000000" opacity="0.12"/>
+
+    <g transform="translate(470 250)">
+        <rect x="0" y="0" width="320" height="250" rx="24" fill="url(#surface)"/>
+        <rect x="34" y="40" width="120" height="14" rx="7" fill="#b8c2d8"/>
+        <rect x="34" y="76" width="200" height="10" rx="5" fill="#d8ddea"/>
+        <rect x="34" y="104" width="170" height="10" rx="5" fill="#d8ddea"/>
+        <rect x="34" y="150" width="90" height="60" rx="12" fill="url(#blue)"/>
+        <rect x="140" y="150" width="146" height="60" rx="12" fill="#e6eaf4"/>
+    </g>
+
+    <g transform="translate(850 320) rotate(-6)">
+        <rect x="0" y="0" width="230" height="330" rx="30" fill="url(#surface)"/>
+        <rect x="20" y="24" width="190" height="282" rx="20" fill="#1c2230"/>
+        <rect x="42" y="54" width="146" height="8" rx="4" fill="#4b5f8a"/>
+        <rect x="42" y="78" width="100" height="6" rx="3" fill="#343d4d"/>
+        <circle cx="115" cy="190" r="34" fill="none" stroke="url(#gold)" stroke-width="6"/>
+        <path d="M115 172v36m-18-18h36" stroke="#e8cd91" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(1160 430)">
+        <rect x="0" y="100" width="210" height="180" rx="24" fill="url(#surface)"/>
+        <rect x="-14" y="80" width="238" height="44" rx="18" fill="#e6eaf4"/>
+        <rect x="90" y="124" width="30" height="156" fill="#4b5f8a" opacity="0.35"/>
+        <circle cx="105" cy="200" r="16" fill="none" stroke="#bd9a55" stroke-width="4"/>
+    </g>
+
+    <g transform="translate(280 470)">
+        <rect x="0" y="80" width="190" height="210" rx="22" fill="#6f82a8"/>
+        <rect x="-12" y="58" width="214" height="44" rx="16" fill="#8ea3cf"/>
+        <path d="M0 150h190M95 58v232" stroke="#4b5f8a" stroke-width="4" opacity="0.5"/>
+    </g>
+
+    <g fill="url(#gold)">
+        <circle cx="780" cy="180" r="6"/>
+        <circle cx="820" cy="220" r="4"/>
+        <circle cx="1420" cy="760" r="6"/>
+        <circle cx="300" cy="230" r="5"/>
+    </g>
+</svg>

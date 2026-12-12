@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\OrderMode;
+use App\Enums\StoreType;
 use App\Exceptions\ImageServiceNotConfiguredException;
 use App\Http\Controllers\Controller;
 use App\Models\BlockedDate;
@@ -15,6 +17,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
@@ -65,6 +68,9 @@ class SettingsController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'slug' => ['required', 'string', 'max:100'],
+            'store_type' => ['nullable', Rule::enum(StoreType::class)],
+            'theme_color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'dashboard_theme_color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'tagline' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:2000'],
             'phone' => ['required', 'string', 'min:7', 'max:30', 'regex:/^[0-9+\s\-()]+$/'],
@@ -83,6 +89,9 @@ class SettingsController extends Controller
             'phone.regex' => 'رقم الهاتف يحتوي رموزاً غير مسموحة.',
             'whatsapp.regex' => 'رقم الواتساب يحتوي رموزاً غير مسموحة.',
             'city.required' => 'المدينة مطلوبة.',
+            'store_type.enum' => 'نوع المتجر المختار غير مدعوم.',
+            'theme_color.regex' => 'لون المتجر يجب أن يكون بصيغة HEX مثل #B25C38.',
+            'dashboard_theme_color.regex' => 'لون لوحة التحكم يجب أن يكون بصيغة HEX مثل #B25C38.',
             'logo_file.image' => 'الشعار يجب أن يكون صورة.',
             'logo_file.max' => 'حجم الشعار يجب ألا يتجاوز 2 ميغابايت.',
             'cover_file.image' => 'صورة الغلاف يجب أن تكون صورة.',
@@ -121,6 +130,13 @@ class SettingsController extends Controller
             $store->update([
                 'name' => $data['name'],
                 'slug' => $slug,
+                'store_type' => $data['store_type'] ?? $store->type()->value,
+                'theme_color' => array_key_exists('theme_color', $data)
+                    ? (filled($data['theme_color']) ? strtoupper($data['theme_color']) : null)
+                    : $store->theme_color,
+                'dashboard_theme_color' => array_key_exists('dashboard_theme_color', $data)
+                    ? (filled($data['dashboard_theme_color']) ? strtoupper($data['dashboard_theme_color']) : null)
+                    : $store->dashboard_theme_color,
                 'tagline' => $data['tagline'] ?? null,
                 'description' => $data['description'] ?? null,
                 'phone' => trim($data['phone']),
@@ -166,19 +182,28 @@ class SettingsController extends Controller
 
         $data = $request->validate([
             'delivery_fee' => ['required', 'numeric', 'min:0', 'max:100'],
-            'lead_time_hours' => ['required', 'integer', 'min:1', 'max:720'],
+            'order_mode' => ['nullable', Rule::enum(OrderMode::class)],
+            'lead_time_hours' => ['nullable', 'integer', 'min:1', 'max:720'],
             'bank_name' => ['nullable', 'string', 'max:100'],
             'bank_account_name' => ['nullable', 'string', 'max:120'],
             'bank_iban' => ['nullable', 'string', 'max:60'],
         ], [
             'delivery_fee.required' => 'رسوم التوصيل مطلوبة (0 إن كانت مجانية).',
             'delivery_fee.numeric' => 'رسوم التوصيل يجب أن تكون رقماً.',
-            'lead_time_hours.required' => 'أقل مدة تحضير مطلوبة.',
+            'order_mode.enum' => 'طريقة الطلب المختارة غير مدعومة.',
             'lead_time_hours.min' => 'أقل مدة تحضير هي ساعة واحدة.',
             'bank_name.max' => 'اسم البنك طويل جداً.',
             'bank_account_name.max' => 'اسم صاحب الحساب طويل جداً.',
             'bank_iban.max' => 'رقم الآيبان طويل جداً.',
         ]);
+
+        $mode = OrderMode::tryFrom((string) ($data['order_mode'] ?? '')) ?? $store->orderMode();
+
+        if ($mode === OrderMode::Scheduled && empty($data['lead_time_hours'])) {
+            throw ValidationException::withMessages([
+                'lead_time_hours' => 'أقل مدة تحضير مطلوبة عند الطلب حسب الموعد.',
+            ]);
+        }
 
         $pickup = $request->boolean('pickup_enabled');
         $delivery = $request->boolean('delivery_enabled');
@@ -193,7 +218,8 @@ class SettingsController extends Controller
             'pickup_enabled' => $pickup,
             'delivery_enabled' => $delivery,
             'delivery_fee_fils' => Money::jod($data['delivery_fee']),
-            'lead_time_hours' => (int) $data['lead_time_hours'],
+            'order_mode' => $mode->value,
+            'lead_time_hours' => (int) ($data['lead_time_hours'] ?? $store->lead_time_hours ?: 24),
             'bank_name' => filled($data['bank_name'] ?? null) ? trim($data['bank_name']) : null,
             'bank_account_name' => filled($data['bank_account_name'] ?? null) ? trim($data['bank_account_name']) : null,
             'bank_iban' => filled($data['bank_iban'] ?? null) ? strtoupper(str_replace(' ', '', trim($data['bank_iban']))) : null,

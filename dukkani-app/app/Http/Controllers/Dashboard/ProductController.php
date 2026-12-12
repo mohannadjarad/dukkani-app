@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\StoreType;
 use App\Exceptions\ImageServiceNotConfiguredException;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -135,6 +136,8 @@ class ProductController extends Controller
                     'image_path' => $image['path'],
                     'image_public_id' => $image['public_id'],
                     'lead_time_hours' => $data['lead_time_hours'] ?? null,
+                    'track_stock' => $request->boolean('track_stock'),
+                    'stock_quantity' => max(0, (int) ($data['stock_quantity'] ?? 0)),
                     'is_active' => $request->boolean('is_active'),
                     'is_featured' => $request->boolean('is_featured'),
                     'sort_order' => (int) (Product::where('store_id', $store->id)->max('sort_order') + 1),
@@ -152,7 +155,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('products.index')
-            ->with('status', 'تمت إضافة «'.$product->name.'» إلى المنيو.');
+            ->with('status', 'تمت إضافة «'.$product->name.'» إلى '.($store->type() === StoreType::Food ? 'المنيو.' : 'المتجر.'));
     }
 
     public function edit(Product $product): View
@@ -202,6 +205,8 @@ class ProductController extends Controller
                         ? $product->image_broken_at
                         : null,
                     'lead_time_hours' => $data['lead_time_hours'] ?? null,
+                    'track_stock' => $request->boolean('track_stock'),
+                    'stock_quantity' => max(0, (int) ($data['stock_quantity'] ?? 0)),
                     'is_active' => $request->boolean('is_active'),
                     'is_featured' => $request->boolean('is_featured'),
                 ]);
@@ -241,7 +246,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
-        $this->authorizeProduct($product);
+        $store = $this->authorizeProduct($product);
 
         $name = $product->name;
         $publicId = $product->image_public_id;
@@ -250,7 +255,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('products.index')
-            ->with('status', 'تم حذف «'.$name.'» من المنيو.');
+            ->with('status', 'تم حذف «'.$name.'» من '.($store->type() === StoreType::Food ? 'المنيو.' : 'المتجر.'));
     }
 
     public function storeCategory(Request $request): RedirectResponse
@@ -302,6 +307,8 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0.1', 'max:5000'],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('store_id', $store->id)],
             'lead_time_hours' => ['nullable', 'integer', 'min:1', 'max:720'],
+            'track_stock' => ['nullable', 'boolean'],
+            'stock_quantity' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'image_url' => ['nullable', 'string', 'max:600'],
             'image_file' => ['nullable', 'image', 'max:2048'],
             'options' => ['nullable', 'array', 'max:10'],
@@ -316,6 +323,8 @@ class ProductController extends Controller
             'price.required' => 'سعر المنتج مطلوب.',
             'price.numeric' => 'السعر يجب أن يكون رقماً.',
             'price.min' => 'السعر يجب أن يكون أكبر من صفر.',
+            'stock_quantity.integer' => 'الكمية يجب أن تكون رقماً صحيحاً.',
+            'stock_quantity.min' => 'الكمية لا يمكن أن تكون سالبة.',
             'image_file.image' => 'الملف المرفوع يجب أن يكون صورة.',
             'image_file.max' => 'حجم الصورة يجب ألا يتجاوز 2 ميغابايت.',
             'options.*.name.required' => 'كل خيار يحتاج اسماً.',

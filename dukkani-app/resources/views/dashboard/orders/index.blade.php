@@ -50,12 +50,12 @@
         <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex rounded-full border border-line bg-surface p-1">
                 <a href="{{ route('orders.index', $queryFor(['view' => 'list', 'page' => null])) }}"
-                   class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition {{ $view === 'list' ? 'bg-brand text-white shadow-[0_8px_18px_-12px_rgba(142,68,37,0.9)]' : 'text-muted hover:text-ink' }}">
+                   class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition {{ $view === 'list' ? 'bg-brand text-white brand-glow' : 'text-muted hover:text-ink' }}">
                     <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                     قائمة
                 </a>
                 <a href="{{ route('orders.index', $queryFor(['view' => 'board', 'page' => null])) }}"
-                   class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition {{ $view === 'board' ? 'bg-brand text-white shadow-[0_8px_18px_-12px_rgba(142,68,37,0.9)]' : 'text-muted hover:text-ink' }}">
+                   class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition {{ $view === 'board' ? 'bg-brand text-white brand-glow' : 'text-muted hover:text-ink' }}">
                     <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"/></svg>
                     لوحة
                 </a>

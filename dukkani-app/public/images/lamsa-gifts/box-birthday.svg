@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbf1ed"/>
+            <stop offset="1" stop-color="#f0d9d4"/>
+        </linearGradient>
+        <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9969c"/>
+            <stop offset="1" stop-color="#a95e6c"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8cd91"/>
+            <stop offset="1" stop-color="#b58a42"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="640" cy="120" r="120" fill="#ffffff" opacity="0.55"/>
+
+    <ellipse cx="400" cy="470" rx="190" ry="34" fill="#a95e6c" opacity="0.14"/>
+    <path d="M250 260h300v220c0 20-16 36-36 36H286c-20 0-36-16-36-36Z" fill="url(#rose)"/>
+    <ellipse cx="400" cy="260" rx="150" ry="42" fill="#e7b3b8"/>
+    <rect x="372" y="210" width="56" height="260" fill="url(#gold)"/>
+    <path d="M400 210c-62-11-99-45-88-82 37-12 81 21 88 82Z" fill="url(#gold)"/>
+    <path d="M400 210c62-11 99-45 88-82-37-12-81 21-88 82Z" fill="url(#gold)"/>
+    <circle cx="400" cy="210" r="18" fill="#b58a42"/>
+
+    <g fill="#f7eedc" opacity="0.7">
+        <circle cx="300" cy="360" r="5"/>
+        <circle cx="500" cy="360" r="5"/>
+        <circle cx="330" cy="410" r="4"/>
+        <circle cx="470" cy="410" r="4"/>
+    </g>
+
+    <g fill="url(#gold)">
+        <circle cx="170" cy="220" r="5"/>
+        <circle cx="200" cy="180" r="3"/>
+        <circle cx="620" cy="420" r="6"/>
+    </g>
+</svg>

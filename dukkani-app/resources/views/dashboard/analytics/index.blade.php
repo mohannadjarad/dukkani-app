@@ -28,7 +28,7 @@
                 <a
                     href="{{ route('analytics.index', ['period' => $days, 'sort' => $productSort]) }}"
                     @if ($period === $days) aria-current="page" @endif
-                    class="rounded-full px-3.5 py-2 text-[11px] font-bold transition {{ $period === $days ? 'bg-brand text-white shadow-[0_8px_18px_-12px_rgba(142,68,37,0.9)]' : 'text-muted hover:bg-canvas hover:text-ink' }}"
+                    class="rounded-full px-3.5 py-2 text-[11px] font-bold transition {{ $period === $days ? 'bg-brand text-white brand-glow' : 'text-muted hover:bg-canvas hover:text-ink' }}"
                 >
                     {{ $label }}
                 </a>

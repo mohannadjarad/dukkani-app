@@ -283,6 +283,14 @@ class DemoSeeder extends Seeder
         ));
 
         if (Order::where('store_id', $store->id)->exists()) {
+            // The bakery demo is already populated, but the ready-to-ship
+            // showcase is independent and should still exist.
+            $this->call([
+                ReadyToShipDemoSeeder::class,
+                GiftShopDemoSeeder::class,
+                GeneralShopDemoSeeder::class,
+            ]);
+
             return;
         }
 
@@ -406,6 +414,14 @@ class DemoSeeder extends Seeder
 
         $this->seedNotifications($store, $owner);
         $this->seedMessages($store);
+
+        // Seeded last so the bakery keeps the first store id: the landing page
+        // and demo-mode root redirect still resolve to Amal Bakes.
+        $this->call([
+            ReadyToShipDemoSeeder::class,
+            GiftShopDemoSeeder::class,
+            GeneralShopDemoSeeder::class,
+        ]);
     }
 
     protected function seedEvents(Order $order, Carbon $created, Carbon $scheduled, OrderStatus $status): void

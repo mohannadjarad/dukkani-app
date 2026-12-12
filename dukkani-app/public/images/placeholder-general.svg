@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">صورة المنتج</title>
+  <desc id="desc">صورة مؤقتة لمنتج بدون صورة</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f3ea"/>
+      <stop offset="1" stop-color="#f0dfcd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#fffdf9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fffdf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 420h360a20 20 0 0 1 20 20v230a20 20 0 0 1-20 20H420a20 20 0 0 1-20-20V440a20 20 0 0 1 20-20Z" fill="#e6eaf4" stroke="#4b5f8a" stroke-width="7" opacity=".9"/>
+    <path d="M400 360h400v60H400z" fill="#f6e7dd" stroke="#4b5f8a" stroke-width="7" opacity=".9"/>
+    <path d="M560 420v270" stroke="#c9a15a" stroke-width="7" opacity=".8"/>
+    <path d="M600 360v-40c0-30 24-54 54-54s54 24 54 54-24 40-108 40Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="6" opacity=".85"/>
+    <path d="M600 360v-40c0-30-24-54-54-54s-54 24-54 54 24 40 108 40Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="6" opacity=".85"/>
+  </g>
+  <path d="M510 720h180" stroke="#e9dece" stroke-width="8"/>
+</svg>

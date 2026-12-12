@@ -24,7 +24,11 @@
             <div>
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">آخر خطوة</p>
                 <h1 class="mt-2 font-display text-[2.1rem] font-bold leading-tight text-ink sm:text-[2.6rem]">إتمام الطلب</h1>
-                <p class="mt-2 max-w-xl text-sm leading-7 text-muted">إدخال بيانات التواصل، وتحديد موعد التوصيل أو الاستلام. نؤكد الطلب معك على واتساب قبل بدء التحضير.</p>
+                <p class="mt-2 max-w-xl text-sm leading-7 text-muted">
+                    {{ $store->isInstant()
+                        ? 'إدخال بيانات التواصل وإتمام الطلب مباشرة — بدون اختيار موعد. نؤكد الطلب معك على واتساب قبل التجهيز والشحن.'
+                        : 'إدخال بيانات التواصل، وتحديد موعد التوصيل أو الاستلام. نؤكد الطلب معك على واتساب قبل بدء التحضير.' }}
+                </p>
             </div>
 
             <div class="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-1.5 sm:flex">
@@ -167,43 +171,63 @@
                     @endif
                 </div>
 
-                <div class="card p-5 sm:p-6">
-                    <div class="flex items-center gap-3">
-                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">٣</span>
-                        <div>
-                            <h2 class="text-sm font-bold text-ink">الموعد</h2>
-                            <p class="mt-0.5 text-[10px] text-muted">أقل مدة تحضير {{ $schedule['leadHours'] }} ساعة من وقت الطلب.</p>
+                @if ($store->isInstant())
+                    <div class="card p-5 sm:p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">٣</span>
+                            <div>
+                                <h2 class="text-sm font-bold text-ink">الطلب فوري</h2>
+                                <p class="mt-0.5 text-[10px] text-muted">جاهز من المخزون — بدون اختيار تاريخ أو وقت.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-start gap-2.5 rounded-2xl bg-sage-soft/70 px-4 py-3 text-[10px] leading-5 text-sage">
+                            <svg class="mt-0.5 size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                            <span>
+                                طلبك يُجهّز من القطع الجاهزة بعد التأكيد مباشرة، ويُشحن أو يُستلم حسب اختيارك.
+                                نتواصل معك على واتساب لتأكيد التفاصيل قبل التجهيز.
+                            </span>
                         </div>
                     </div>
-
-                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label for="scheduled_date" class="label">التاريخ</label>
-                            <input id="scheduled_date" name="scheduled_date" type="date" x-model="date" value="{{ $checkoutConfig['date'] }}" :min="earliestDate" required
-                                   class="input text-xs" dir="ltr">
-                            @error('scheduled_date') <p class="field-error">{{ $message }}</p> @enderror
+                @else
+                    <div class="card p-5 sm:p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">٣</span>
+                            <div>
+                                <h2 class="text-sm font-bold text-ink">الموعد</h2>
+                                <p class="mt-0.5 text-[10px] text-muted">أقل مدة تحضير {{ $schedule['leadHours'] }} ساعة من وقت الطلب.</p>
+                            </div>
                         </div>
-                        <div>
-                            <label for="scheduled_time" class="label">الوقت</label>
-                            <select id="scheduled_time" name="scheduled_time" x-model="time" :disabled="closed" required class="select text-xs" dir="ltr">
-                                @foreach ($schedule['slots'] as $slot)
-                                    <option value="{{ $slot }}" @selected($checkoutConfig['time'] === $slot) :disabled="!availableSlots.includes('{{ $slot }}')">{{ $slot }}</option>
-                                @endforeach
-                            </select>
-                            @error('scheduled_time') <p class="field-error">{{ $message }}</p> @enderror
+
+                        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="scheduled_date" class="label">التاريخ</label>
+                                <input id="scheduled_date" name="scheduled_date" type="date" x-model="date" value="{{ $checkoutConfig['date'] }}" :min="earliestDate" required
+                                       class="input text-xs" dir="ltr">
+                                @error('scheduled_date') <p class="field-error">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="scheduled_time" class="label">الوقت</label>
+                                <select id="scheduled_time" name="scheduled_time" x-model="time" :disabled="closed" required class="select text-xs" dir="ltr">
+                                    @foreach ($schedule['slots'] as $slot)
+                                        <option value="{{ $slot }}" @selected($checkoutConfig['time'] === $slot) :disabled="!availableSlots.includes('{{ $slot }}')">{{ $slot }}</option>
+                                    @endforeach
+                                </select>
+                                @error('scheduled_time') <p class="field-error">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+
+                        <div x-show="closed" x-cloak class="mt-3 flex items-start gap-2 rounded-2xl bg-danger-soft px-3.5 py-2.5 text-[10px] leading-5 text-danger">
+                            <svg class="mt-0.5 size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.86 2.35 17.6A1.5 1.5 0 0 0 3.65 20h16.7a1.5 1.5 0 0 0 1.3-2.4L13.7 3.86a1.5 1.5 0 0 0-2.6 0Z"/></svg>
+                            <span x-text="closedReason"></span>
+                        </div>
+
+                        <div class="mt-3 flex items-start gap-2 rounded-2xl bg-canvas/70 px-3.5 py-2.5 text-[10px] leading-5 text-muted">
+                            <svg class="mt-0.5 size-3.5 shrink-0 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                            <span>ساعات العمل: <span class="font-bold text-ink-soft" x-text="hoursLabel">{{ $defaultHoursLabel }}</span>. المواعيد المتاحة تُحدّث تلقائياً حسب اليوم.</span>
                         </div>
                     </div>
-
-                    <div x-show="closed" x-cloak class="mt-3 flex items-start gap-2 rounded-2xl bg-danger-soft px-3.5 py-2.5 text-[10px] leading-5 text-danger">
-                        <svg class="mt-0.5 size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.86 2.35 17.6A1.5 1.5 0 0 0 3.65 20h16.7a1.5 1.5 0 0 0 1.3-2.4L13.7 3.86a1.5 1.5 0 0 0-2.6 0Z"/></svg>
-                        <span x-text="closedReason"></span>
-                    </div>
-
-                    <div class="mt-3 flex items-start gap-2 rounded-2xl bg-canvas/70 px-3.5 py-2.5 text-[10px] leading-5 text-muted">
-                        <svg class="mt-0.5 size-3.5 shrink-0 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
-                        <span>ساعات العمل: <span class="font-bold text-ink-soft" x-text="hoursLabel">{{ $defaultHoursLabel }}</span>. المواعيد المتاحة تُحدّث تلقائياً حسب اليوم.</span>
-                    </div>
-                </div>
+                @endif
 
                 <div class="card p-5 sm:p-6">
                     <div class="flex items-center gap-3">
@@ -276,7 +300,7 @@
                     @error('consent') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
 
-                <button type="submit" class="btn-primary w-full py-4" :disabled="closed || !time">
+                <button type="submit" class="btn-primary w-full py-4" :disabled="!scheduleReady">
                     تأكيد الطلب — <span x-text="money(total)">{{ \App\Support\Money::format($subtotal + ($store->delivery_enabled ? $store->delivery_fee_fils : 0)) }}</span>
                 </button>
                 <p class="pb-2 text-center text-[9px] leading-5 text-muted/60">
@@ -334,7 +358,7 @@
                     </div>
 
                     <div class="px-5 pb-5">
-                        <button type="submit" form="checkout-form" class="btn-primary w-full py-3.5" :disabled="closed || !time">
+                        <button type="submit" form="checkout-form" class="btn-primary w-full py-3.5" :disabled="!scheduleReady">
                             تأكيد الطلب
                         </button>
                         <p class="mt-2.5 text-center text-[9px] leading-5 text-muted/60">

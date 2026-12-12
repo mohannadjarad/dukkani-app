@@ -73,6 +73,42 @@
                         </div>
 
                         <div class="sm:col-span-2">
+                            <label class="label" for="store_type">نوع المتجر</label>
+                            <select id="store_type" name="store_type" class="select">
+                                @foreach (\App\Enums\StoreType::cases() as $type)
+                                    <option value="{{ $type->value }}" @selected(old('store_type', $store->type()->value) === $type->value)>
+                                        {{ $type->label() }} — {{ $type->description() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <p class="mt-1.5 text-[9px] leading-5 text-muted/70">يغيّر ألوان واجهة المتجر وبعض النصوص. تغيير طريقة الطلب نفسها من تبويب «التوصيل والدفع».</p>
+                            @error('store_type') <p class="field-error">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="sm:col-span-2 space-y-6" x-data>
+                            <div class="flex flex-wrap items-end justify-between gap-2">
+                                <p class="text-[9px] leading-5 text-muted/70">لكلٍّ لونه المستقل: تغيير لون واجهة المتجر لا يغيّر لوحة التحكم، والعكس صحيح.</p>
+                                <button type="button" @click="window.dispatchEvent(new CustomEvent('reset-theme-colors'))" class="text-[10px] font-bold text-muted transition hover:text-danger">إعادة الافتراضي للاثنين</button>
+                            </div>
+
+                            <x-theme-color-picker
+                                name="theme_color"
+                                label="لون واجهة المتجر"
+                                hint="يظهر للعملاء في صفحة متجرك."
+                                :value="$store->theme_color"
+                                :default="$store->type()->defaultColor()"
+                                :type-label="$store->type()->label()" />
+
+                            <x-theme-color-picker
+                                name="dashboard_theme_color"
+                                label="لون لوحة التحكم"
+                                hint="يظهر لك داخل لوحة التحكم فقط."
+                                :value="$store->dashboard_theme_color"
+                                :default="$store->type()->defaultColor()"
+                                :type-label="$store->type()->label()" />
+                        </div>
+
+                        <div class="sm:col-span-2">
                             <label class="label" for="tagline">العبارة التعريفية</label>
                             <input id="tagline" type="text" name="tagline" value="{{ old('tagline', $store->tagline) }}" class="input" maxlength="160" placeholder="حلويات منزلية تُخبز على مهل...">
                             @error('tagline') <p class="field-error">{{ $message }}</p> @enderror
@@ -187,12 +223,24 @@
 
             {{-- Delivery --}}
             <div x-show="tab === 'delivery'" x-cloak>
-                <form method="POST" action="{{ route('settings.store') }}" class="card p-5 sm:p-6">
+                <form method="POST" action="{{ route('settings.store') }}" class="card p-5 sm:p-6"
+                      x-data="{ mode: @js(old('order_mode', $store->orderMode()->value)) }">
                     @csrf
                     @method('PATCH')
 
                     <h2 class="text-sm font-bold text-ink">التوصيل والدفع</h2>
                     <p class="mt-1 text-[10px] text-muted">تتحكم هذه الإعدادات بخيارات العميل عند إتمام الطلب.</p>
+
+                    <div class="mt-4 rounded-2xl border border-line/70 bg-canvas/40 p-3.5">
+                        <label class="label !mb-1.5" for="order_mode">طريقة الطلب</label>
+                        <select id="order_mode" name="order_mode" x-model="mode" class="select !py-2.5 text-xs">
+                            @foreach (\App\Enums\OrderMode::cases() as $mode)
+                                <option value="{{ $mode->value }}">{{ $mode->label() }}</option>
+                            @endforeach
+                        </select>
+                        <p class="mt-1.5 text-[9px] leading-5 text-muted" x-text="mode === 'scheduled' ? @js(\App\Enums\OrderMode::Scheduled->description()) : @js(\App\Enums\OrderMode::Instant->description())"></p>
+                        @error('order_mode') <p class="field-error">{{ $message }}</p> @enderror
+                    </div>
 
                     <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <label class="flex items-start gap-3 rounded-2xl border border-line/70 bg-canvas/40 p-3.5">
@@ -222,9 +270,9 @@
                             @error('delivery_fee') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
 
-                        <div>
+                        <div x-show="mode === 'scheduled'">
                             <label class="label" for="lead_time_hours">أقل مدة تحضير (ساعات)</label>
-                            <input id="lead_time_hours" type="number" name="lead_time_hours" value="{{ old('lead_time_hours', $store->lead_time_hours) }}" min="1" max="720" class="input" required>
+                            <input id="lead_time_hours" type="number" name="lead_time_hours" value="{{ old('lead_time_hours', $store->lead_time_hours) }}" min="1" max="720" class="input" :required="mode === 'scheduled'">
                             @error('lead_time_hours') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
                     </div>

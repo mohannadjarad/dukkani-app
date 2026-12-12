@@ -18,6 +18,7 @@
         $priceValue = old('price', $product ? rtrim(rtrim(number_format($product->price_fils / 1000, 3, '.', ''), '0'), '.') : '');
         $imageUrlValue = old('image_url', $product && str_starts_with((string) $product->image_path, 'http') ? $product->image_path : '');
         $preview = $product?->displayImageUrl() ?? '';
+        $nameExample = $store->type() === \App\Enums\StoreType::Food ? 'كيكة العسل واللوز' : 'عباية كتان واسعة';
     @endphp
 
     <nav class="flex items-center gap-1.5 text-[10px] font-medium text-muted/70">
@@ -30,7 +31,7 @@
         <div>
             <h1 class="font-display text-[2rem] font-bold leading-tight text-ink sm:text-[2.35rem]">{{ $isEdit ? 'تعديل المنتج' : 'منتج جديد' }}</h1>
             <p class="mt-2 max-w-xl text-sm leading-6 text-muted">
-                {{ $isEdit ? 'تحديث التفاصيل أو الخيارات، وسيظهر التغيير فوراً في المتجر.' : 'إضافة صنف جديد إلى المنيو مع سعره وخياراته.' }}
+                {{ $isEdit ? 'تحديث التفاصيل أو الخيارات، وسيظهر التغيير فوراً في المتجر.' : 'إضافة منتج جديد إلى المتجر مع سعره وخياراته.' }}
             </p>
         </div>
     </div>
@@ -56,13 +57,13 @@
         <div class="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
             <div class="space-y-4">
                 {{-- Basic info --}}
-                <div class="card p-5 sm:p-6">
+                <div class="card p-5 sm:p-6" x-data="{ trackStock: @js((bool) old('track_stock', $product?->track_stock ?? false)) }">
                     <h2 class="text-sm font-bold text-ink">المعلومات الأساسية</h2>
 
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div class="sm:col-span-2">
                             <label class="label" for="name">اسم المنتج</label>
-                            <input id="name" type="text" name="name" value="{{ old('name', $product?->name) }}" class="input" placeholder="مثال: كيكة العسل واللوز" maxlength="120" required>
+                            <input id="name" type="text" name="name" value="{{ old('name', $product?->name) }}" class="input" placeholder="مثال: {{ $nameExample }}" maxlength="120" required>
                             @error('name') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
 
@@ -102,11 +103,34 @@
                             @endif
                         </div>
 
-                        <div>
-                            <label class="label" for="lead_time_hours">مدة التحضير (ساعات)</label>
-                            <input id="lead_time_hours" type="number" name="lead_time_hours" value="{{ old('lead_time_hours', $product?->lead_time_hours) }}" min="1" max="720" class="input" placeholder="{{ $store->lead_time_hours }}">
-                            <p class="mt-1.5 text-[9px] text-muted/70">اتركيه فارغاً لاستخدام مدة المتجر ({{ $store->lead_time_hours }} ساعة).</p>
-                            @error('lead_time_hours') <p class="field-error">{{ $message }}</p> @enderror
+                        @if (! $store->isInstant())
+                            <div>
+                                <label class="label" for="lead_time_hours">مدة التحضير (ساعات)</label>
+                                <input id="lead_time_hours" type="number" name="lead_time_hours" value="{{ old('lead_time_hours', $product?->lead_time_hours) }}" min="1" max="720" class="input" placeholder="{{ $store->lead_time_hours }}">
+                                <p class="mt-1.5 text-[9px] text-muted/70">اتركيه فارغاً لاستخدام مدة المتجر ({{ $store->lead_time_hours }} ساعة).</p>
+                                @error('lead_time_hours') <p class="field-error">{{ $message }}</p> @enderror
+                            </div>
+                        @endif
+
+                        <div class="sm:col-span-2 rounded-2xl border border-line/70 bg-canvas/40 p-4">
+                            <label class="flex cursor-pointer items-start gap-3">
+                                <input type="hidden" name="track_stock" value="0">
+                                <input type="checkbox" name="track_stock" value="1" x-model="trackStock"
+                                       class="mt-0.5 size-4 rounded border-line text-brand focus:ring-brand/30">
+                                <span>
+                                    <span class="block text-[11px] font-bold text-ink">تتبّع الكمية في المخزون</span>
+                                    <span class="mt-0.5 block text-[9px] leading-5 text-muted">عند تفعيلها، تظهر القطعة «نفدت الكمية» تلقائياً عند وصولها للصفر.</span>
+                                </span>
+                            </label>
+
+                            <div x-show="trackStock" x-cloak class="mt-3 grid gap-3 border-t border-line/60 pt-3 sm:grid-cols-[10rem_1fr] sm:items-center">
+                                <div>
+                                    <label class="label !mb-1.5" for="stock_quantity">الكمية المتوفرة</label>
+                                    <input id="stock_quantity" type="number" name="stock_quantity" value="{{ old('stock_quantity', $product?->stock_quantity ?? 0) }}" min="0" max="1000000" class="input !py-2.5" :required="trackStock">
+                                </div>
+                                <p class="text-[9px] leading-5 text-muted/70 sm:mt-5">تُخصم الكمية تلقائياً مع كل طلب جديد، وتُعاد عند إلغاء الطلب. للقطع الجاهزة للشحن فقط.</p>
+                            </div>
+                            @error('stock_quantity') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 </div>
@@ -114,7 +138,7 @@
                 {{-- Image --}}
                 <div class="card p-5 sm:p-6" x-data="{
                     preview: @js($preview),
-                    fallback: @js(asset(config('app.demo_mode') ? 'images/placeholder-bakery.svg' : 'images/placeholder-product.svg')),
+                    fallback: @js(\App\Models\Product::placeholderUrl($store->type())),
                     pick(event) {
                         const file = event.target.files && event.target.files[0];
                         if (file) { this.preview = URL.createObjectURL(file); }
@@ -283,7 +307,7 @@
     </form>
 
     @if ($isEdit)
-        <form id="delete-product-form" method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('حذف «{{ $product->name }}» من المنيو؟')" class="hidden">
+        <form id="delete-product-form" method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('حذف «{{ $product->name }}» من المتجر؟')" class="hidden">
             @csrf
             @method('DELETE')
         </form>

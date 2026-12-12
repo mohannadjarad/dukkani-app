@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3f4f7"/>
+            <stop offset="1" stop-color="#e1e5ee"/>
+        </linearGradient>
+        <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9aacce"/>
+            <stop offset="1" stop-color="#66799f"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="640" cy="120" r="120" fill="#ffffff" opacity="0.55"/>
+    <ellipse cx="400" cy="510" rx="190" ry="28" fill="#4b5f8a" opacity="0.12"/>
+
+    <path d="M230 250h340l-28 240c-3 22-22 38-44 38H302c-22 0-41-16-44-38Z" fill="url(#fabric)"/>
+    <path d="M250 290h300M258 340h284M266 390h268M274 440h252" stroke="#d8ddea" stroke-width="3" opacity="0.4"/>
+
+    <path d="M280 250c0-70 52-120 120-120s120 50 120 120" fill="none" stroke="#66799f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M300 250c0-55 43-96 100-96s100 41 100 96" fill="none" stroke="#8ea3cf" stroke-width="8" stroke-linecap="round"/>
+
+    <rect x="330" y="310" width="140" height="50" rx="10" fill="#e6eaf4" opacity="0.8"/>
+    <rect x="350" y="326" width="100" height="6" rx="3" fill="#4b5f8a" opacity="0.5"/>
+    <rect x="350" y="340" width="70" height="5" rx="2.5" fill="#4b5f8a" opacity="0.3"/>
+
+    <g fill="#bd9a55">
+        <circle cx="650" cy="330" r="5"/>
+        <circle cx="170" cy="400" r="4"/>
+    </g>
+</svg>

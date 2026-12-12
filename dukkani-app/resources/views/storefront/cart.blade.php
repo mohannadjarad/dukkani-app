@@ -3,6 +3,11 @@
 @section('title', 'سلة الطلب')
 
 @section('content')
+    @php
+        $isFood = $store->type() === \App\Enums\StoreType::Food;
+        $hasStockIssues = $items->contains(fn ($item) => $item['stock_issue']);
+    @endphp
+
     <section class="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-10">
         <nav class="flex items-center gap-1.5 text-[10px] font-medium text-muted/70">
             <a href="{{ route('storefront.home', $store) }}" class="transition hover:text-brand">الرئيسية</a>
@@ -16,7 +21,7 @@
                 <h1 class="mt-2 font-display text-[2.1rem] font-bold leading-tight text-ink sm:text-[2.6rem]">سلة الطلب</h1>
                 <p class="mt-2 text-sm leading-7 text-muted">
                     @if ($items->isEmpty())
-                        السلة فارغة الآن — يمكن الاختيار من المنيو.
+                        السلة فارغة الآن — يمكن الاختيار من {{ $store->catalogLabel() }}.
                     @else
                         مراجعة الطلب، وتعديل الكميات، ثم إكمال بيانات التوصيل أو الاستلام.
                     @endif
@@ -31,15 +36,24 @@
             @endif
         </div>
 
+        @if ($errors->any())
+            <div class="mt-5 flex items-start gap-3 rounded-2xl border border-danger/20 bg-danger-soft px-4 py-3.5 text-xs text-danger">
+                <svg class="mt-0.5 size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.86 2.35 17.6A1.5 1.5 0 0 0 3.65 20h16.7a1.5 1.5 0 0 0 1.3-2.4L13.7 3.86a1.5 1.5 0 0 0-2.6 0Z"/></svg>
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
+
         @if ($items->isEmpty())
             <div class="mt-8 flex flex-col items-center justify-center rounded-[2.5rem] border border-dashed border-line bg-surface/60 px-6 py-16 text-center">
                 <span class="flex size-16 items-center justify-center rounded-full bg-canvas text-muted">
                     <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
                 </span>
                 <p class="mt-4 font-display text-xl font-bold text-ink">السلة فارغة</p>
-                <p class="mt-1.5 max-w-sm text-xs leading-6 text-muted">المنيو جاهز للتصفح والاختيار حسب المناسبة. كل طلب يُحضّر طازجاً بعد تأكيده.</p>
+                <p class="mt-1.5 max-w-sm text-xs leading-6 text-muted">
+                    {{ $isFood ? 'المنيو جاهز للتصفح والاختيار حسب المناسبة. كل طلب يُحضّر طازجاً بعد تأكيده.' : 'التشكيلة جاهزة للتصفح — اختاري القطع المناسبة وأكملي الطلب فوراً.' }}
+                </p>
                 <a href="{{ route('storefront.menu', $store) }}" class="btn-primary mt-5">
-                    عرض المنيو
+                    {{ $store->catalogCta() }}
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
                 </a>
             </div>
@@ -83,6 +97,12 @@
                                     </p>
                                 @endif
 
+                                @if ($item['stock_issue'])
+                                    <p class="mt-2 rounded-xl bg-danger-soft px-3 py-1.5 text-[10px] leading-5 text-danger">
+                                        الكمية المطلوبة غير متوفرة حالياً. المتاح {{ $item['max_quantity'] }} فقط — عدّلي الكمية للمتابعة.
+                                    </p>
+                                @endif
+
                                 <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
                                     <form method="POST" action="{{ route('storefront.cart.update', [$store, $item['key']]) }}"
                                           x-data="{ q: {{ $item['quantity'] }} }" class="flex items-center gap-1 rounded-full border border-line bg-elevated p-1">
@@ -92,9 +112,9 @@
                                                 class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="تقليل الكمية">
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
                                         </button>
-                                        <input type="number" name="quantity" min="1" max="20" x-model.number="q" value="{{ $item['quantity'] }}" @change="$el.form.requestSubmit()"
+                                        <input type="number" name="quantity" min="1" max="{{ $item['max_quantity'] }}" x-model.number="q" value="{{ $item['quantity'] }}" @change="$el.form.requestSubmit()"
                                                class="w-8 border-0 bg-transparent p-0 text-center text-xs font-bold text-ink focus:ring-0" aria-label="الكمية">
-                                        <button type="button" @click="q = Math.min(20, q + 1); $nextTick(() => $el.form.requestSubmit())"
+                                        <button type="button" @click="q = Math.min({{ $item['max_quantity'] }}, q + 1); $nextTick(() => $el.form.requestSubmit())"
                                                 class="flex size-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-canvas" aria-label="زيادة الكمية">
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
                                         </button>
@@ -146,10 +166,16 @@
                             </div>
                         </div>
 
-                        <a href="{{ route('storefront.checkout', $store) }}" class="btn-primary mt-5 w-full">
-                            متابعة إلى البيانات
-                            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
-                        </a>
+                        @if ($hasStockIssues)
+                            <span class="btn-primary mt-5 w-full cursor-not-allowed opacity-50" aria-disabled="true">
+                                عدّلي الكميات للمتابعة
+                            </span>
+                        @else
+                            <a href="{{ route('storefront.checkout', $store) }}" class="btn-primary mt-5 w-full">
+                                متابعة إلى البيانات
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 19.5 12m0 0-9-7.5m9 7.5H3"/></svg>
+                            </a>
+                        @endif
 
                         <a href="{{ route('storefront.menu', $store) }}" class="btn-ghost mt-1 w-full">متابعة التسوق</a>
 
@@ -170,10 +196,10 @@
                 <div class="mt-12">
                     <div class="flex items-end justify-between gap-4">
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">إضافات لطلبك</p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">{{ $isFood ? 'إضافات لطلبك' : 'قطع أخرى تعجبك' }}</p>
                             <h2 class="mt-2 font-display text-2xl font-bold text-ink">اقتراحات سريعة</h2>
                         </div>
-                        <a href="{{ route('storefront.menu', $store) }}" class="text-[11px] font-bold text-brand">المنيو الكامل</a>
+                        <a href="{{ route('storefront.menu', $store) }}" class="text-[11px] font-bold text-brand">{{ $store->fullCatalogLabel() }}</a>
                     </div>
                     <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($suggestions as $product)

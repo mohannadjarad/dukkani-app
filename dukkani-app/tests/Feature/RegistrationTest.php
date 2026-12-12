@@ -281,6 +281,34 @@ class RegistrationTest extends TestCase
             ->assertRedirect(route('dashboard'));
     }
 
+    public function test_a_food_store_starts_with_scheduled_orders(): void
+    {
+        $this->post('/register', $this->payload([
+            'store_type' => 'food',
+            'slug' => 'um-ammar-sweets',
+            'email' => 'um-ammar@example.com',
+        ]))->assertRedirect(route('onboarding.show'));
+
+        $store = Store::where('slug', 'um-ammar-sweets')->firstOrFail();
+
+        $this->assertSame('food', $store->store_type->value);
+        $this->assertSame('scheduled', $store->order_mode->value);
+    }
+
+    public function test_a_ready_to_ship_store_starts_with_instant_orders(): void
+    {
+        $this->post('/register', $this->payload([
+            'store_type' => 'fashion',
+            'slug' => 'leila-shop',
+            'email' => 'leila@example.com',
+        ]))->assertRedirect(route('onboarding.show'));
+
+        $store = Store::where('slug', 'leila-shop')->firstOrFail();
+
+        $this->assertSame('fashion', $store->store_type->value);
+        $this->assertSame('instant', $store->order_mode->value);
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      * @return array<string, mixed>

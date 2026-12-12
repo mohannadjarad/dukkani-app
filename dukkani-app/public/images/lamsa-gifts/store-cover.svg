@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0f2019"/>
+            <stop offset="0.55" stop-color="#1d4638"/>
+            <stop offset="1" stop-color="#3d7c65"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0d9a4"/>
+            <stop offset="1" stop-color="#b98d45"/>
+        </linearGradient>
+        <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf7"/>
+            <stop offset="1" stop-color="#eadfc8"/>
+        </linearGradient>
+        <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e7c3bc"/>
+            <stop offset="1" stop-color="#b97070"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#bg)"/>
+    <circle cx="1310" cy="130" r="340" fill="#ffffff" opacity="0.04"/>
+    <circle cx="210" cy="780" r="300" fill="#000000" opacity="0.12"/>
+
+    <g transform="translate(520 330)">
+        <rect x="0" y="120" width="330" height="250" rx="22" fill="url(#cream)"/>
+        <rect x="-18" y="80" width="366" height="70" rx="18" fill="#f7eedc"/>
+        <rect x="138" y="80" width="54" height="290" fill="url(#gold)"/>
+        <path d="M165 80c-58-10-95-42-84-78 36-12 78 20 84 78Z" fill="url(#gold)"/>
+        <path d="M165 80c58-10 95-42 84-78-36-12-78 20-84 78Z" fill="url(#gold)"/>
+        <circle cx="165" cy="80" r="18" fill="#b98d45"/>
+    </g>
+
+    <g transform="translate(940 390) rotate(-8)">
+        <rect x="0" y="90" width="250" height="190" rx="18" fill="url(#rose)"/>
+        <rect x="-12" y="58" width="274" height="54" rx="16" fill="#f3d9d3"/>
+        <rect x="104" y="58" width="42" height="222" fill="#f7eedc" opacity="0.85"/>
+        <path d="M125 58c-42-8-68-32-60-58 26-9 56 14 60 58Z" fill="#f7eedc"/>
+        <path d="M125 58c42-8 68-32 60-58-26-9-56 14-60 58Z" fill="#f7eedc"/>
+    </g>
+
+    <g transform="translate(330 470) rotate(7)">
+        <rect x="0" y="70" width="190" height="150" rx="16" fill="#d9c7a4"/>
+        <rect x="-9" y="45" width="208" height="42" rx="12" fill="#f0e5cf"/>
+        <rect x="78" y="45" width="34" height="175" fill="#8c3b52" opacity="0.8"/>
+    </g>
+
+    <g fill="url(#gold)">
+        <circle cx="1200" cy="730" r="8"/>
+        <circle cx="1245" cy="680" r="5"/>
+        <circle cx="1280" cy="745" r="4"/>
+        <circle cx="360" cy="240" r="6"/>
+        <circle cx="310" cy="280" r="4"/>
+        <circle cx="1100" cy="240" r="4"/>
+    </g>
+
+    <g fill="none" stroke="#f0d9a4" stroke-width="4" stroke-linecap="round" opacity="0.55">
+        <path d="M120 520c60 40 90 100 92 170"/>
+        <path d="M1380 430c-55 30-85 80-90 150"/>
+    </g>
+</svg>

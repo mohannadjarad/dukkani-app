@@ -53,10 +53,21 @@ class CartService
         $key = $this->lineKey($product->id, $selected);
         $lines = $this->raw($store);
         $existing = $lines[$key] ?? null;
+        $totalQuantity = min(20, ($existing['quantity'] ?? 0) + $quantity);
+
+        if ($product->isSoldOut()) {
+            throw ValidationException::withMessages(['product' => 'نفدت الكمية من «'.$product->name.'».']);
+        }
+
+        if ($product->tracksStock() && $totalQuantity > $product->stock_quantity) {
+            throw ValidationException::withMessages([
+                'quantity' => 'المتوفر من «'.$product->name.'» هو '.max(0, (int) $product->stock_quantity).' فقط.',
+            ]);
+        }
 
         $lines[$key] = [
             'product_id' => $product->id,
-            'quantity' => min(20, ($existing['quantity'] ?? 0) + $quantity),
+            'quantity' => $totalQuantity,
             'options' => $selected,
             'notes' => $notes ?: ($existing['notes'] ?? null),
         ];
@@ -76,9 +87,20 @@ class CartService
 
         if ($quantity <= 0) {
             unset($lines[$key]);
-        } else {
-            $lines[$key]['quantity'] = min(20, $quantity);
+            $this->put($store, $lines);
+
+            return;
         }
+
+        $product = Product::find($lines[$key]['product_id']);
+
+        if ($product?->tracksStock() && $quantity > $product->stock_quantity) {
+            throw ValidationException::withMessages([
+                'quantity' => 'المتوفر من «'.$product->name.'» هو '.max(0, (int) $product->stock_quantity).' فقط.',
+            ]);
+        }
+
+        $lines[$key]['quantity'] = min(20, $quantity);
 
         $this->put($store, $lines);
     }
@@ -118,15 +140,21 @@ class CartService
 
                 $delta = collect($line['options'] ?? [])->sum('delta');
                 $unit = $product->price_fils + $delta;
+                $quantity = (int) $line['quantity'];
+                $available = $product->availableQuantity();
 
                 return [
                     'key' => $key,
                     'product' => $product,
-                    'quantity' => (int) $line['quantity'],
+                    'quantity' => $quantity,
                     'options' => $line['options'] ?? [],
                     'notes' => $line['notes'] ?? null,
                     'unit_price_fils' => $unit,
-                    'line_total_fils' => $unit * (int) $line['quantity'],
+                    'line_total_fils' => $unit * $quantity,
+                    'max_quantity' => min(20, $available ?? 20),
+                    'stock_issue' => ! $product->is_active
+                        || $product->isSoldOut()
+                        || ($available !== null && $quantity > $available),
                 ];
             })
             ->filter()
@@ -146,6 +174,11 @@ class CartService
     public function isEmpty(Store $store): bool
     {
         return $this->items($store)->isEmpty();
+    }
+
+    public function hasStockIssues(Store $store): bool
+    {
+        return $this->items($store)->contains(fn ($item) => $item['stock_issue']);
     }
 
     public function deliveryFee(Store $store, string $fulfillment = 'delivery'): int

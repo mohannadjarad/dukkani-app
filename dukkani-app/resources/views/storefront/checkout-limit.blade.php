@@ -56,7 +56,7 @@
                 @endif
             </div>
 
-            <a href="{{ route('storefront.menu', $store) }}" class="mt-5 inline-block text-[11px] font-bold text-muted transition hover:text-brand">العودة إلى المنيو</a>
+            <a href="{{ route('storefront.menu', $store) }}" class="mt-5 inline-block text-[11px] font-bold text-muted transition hover:text-brand">العودة إلى {{ $store->catalogLabel() }}</a>
         </div>
     </section>
 @endsection

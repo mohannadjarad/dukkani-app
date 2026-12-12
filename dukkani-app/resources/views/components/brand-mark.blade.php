@@ -15,7 +15,7 @@
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center gap-3']) }}>
     <img src="{{ asset('brand/dukkani-mark.svg') }}" alt=""
-         class="{{ $mark }} shrink-0 drop-shadow-[0_8px_18px_rgba(142,68,37,0.35)]">
+         class="{{ $mark }} shrink-0 drop-shadow-[0_8px_18px_rgba(20,17,14,0.18)]">
     <span class="flex min-w-0 flex-col leading-none">
         <span class="font-display {{ $title }} font-bold {{ $light ? 'text-white' : 'text-ink' }}">{{ $brandName }}</span>
         @if ($showTagline)

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\StoreType;
 use App\Support\StoreSlug;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -71,6 +72,7 @@ class RegisterRequest extends FormRequest
             'country_code' => ['required', 'string', Rule::in(array_keys((array) config('app.countries', [])))],
             'city' => ['required', 'string', 'max:100'],
             'whatsapp' => ['required', 'string', 'min:7', 'max:30', 'regex:/^(?=(?:\D*\d){7,})[0-9+\s]+$/'],
+            'store_type' => ['nullable', Rule::enum(StoreType::class)],
             'website' => ['nullable', 'prohibited'],
             'signup_source' => ['nullable', 'string', 'max:80'],
         ];
@@ -107,6 +109,7 @@ class RegisterRequest extends FormRequest
             'whatsapp.min' => 'رقم الواتساب قصير جداً.',
             'whatsapp.max' => 'رقم الواتساب طويل جداً.',
             'whatsapp.regex' => 'رقم واتساب غير صحيح — 7 أرقام على الأقل، مع إمكانية + والمسافات.',
+            'store_type.enum' => 'نوع المتجر المختار غير مدعوم.',
             'website.prohibited' => 'تعذّر إكمال التسجيل. تحديث الصفحة والمحاولة مرة أخرى.',
             'signup_source.max' => 'تعذّر إكمال التسجيل. تحديث الصفحة والمحاولة مرة أخرى.',
         ];

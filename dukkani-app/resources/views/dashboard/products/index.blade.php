@@ -203,7 +203,7 @@
                 <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-canvas text-muted">
                     <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 8.3 8.7 4.9 8.7-4.9M12 21v-7.8"/></svg>
                 </span>
-                <p class="mt-4 text-sm font-bold text-ink">{{ $filtersActive ? 'لا توجد منتجات مطابقة' : 'منيوك فارغ بعد' }}</p>
+                <p class="mt-4 text-sm font-bold text-ink">{{ $filtersActive ? 'لا توجد منتجات مطابقة' : 'متجرك فارغ بعد' }}</p>
                 <p class="mt-1 text-[11px] text-muted">{{ $filtersActive ? 'تجربة تغيير الفلاتر أو مسحها.' : 'إضافة أول منتج ليظهر في المتجر.' }}</p>
                 <div class="mt-5 flex flex-wrap justify-center gap-2">
                     @if ($filtersActive)
@@ -217,7 +217,7 @@
                 @foreach ($products as $product)
                     <article class="card card-hover group overflow-hidden">
                         <div class="relative aspect-[4/3] overflow-hidden bg-canvas">
-                            <x-product-thumb :product="$product" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="" />
+                            <x-product-thumb :product="$product" :store="$store" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="" />
 
                             <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
                                 <div class="flex flex-col items-start gap-1.5">
@@ -235,6 +235,15 @@
                                     @if (! $product->is_active)
                                         <span class="inline-flex items-center gap-1 rounded-full bg-night/80 px-2.5 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
                                             مخفي
+                                        </span>
+                                    @endif
+                                    @if ($product->isSoldOut())
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-danger/90 px-2.5 py-1 text-[9px] font-bold text-white shadow-sm backdrop-blur">
+                                            نفد المخزون
+                                        </span>
+                                    @elseif ($product->isLowStock())
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-gold-soft/95 px-2.5 py-1 text-[9px] font-bold text-gold-ink shadow-sm backdrop-blur">
+                                            باقي {{ $product->stock_quantity }}
                                         </span>
                                     @endif
                                 </div>
@@ -269,12 +278,14 @@
                             <div class="mt-2.5 flex items-end justify-between gap-2">
                                 <div>
                                     <p class="font-display text-lg font-bold text-brand">{{ $product->priceFormatted() }}</p>
-                                    <p class="mt-0.5 text-[9px] text-muted">تحضير {{ $product->lead_time_hours ?: $store->lead_time_hours }} ساعة</p>
+                                    <p class="mt-0.5 text-[9px] text-muted">
+                                        {{ $store->isInstant() ? $product->stockLabel() : 'تحضير '.($product->lead_time_hours ?: $store->lead_time_hours).' ساعة' }}
+                                    </p>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <a href="{{ route('products.edit', $product) }}" class="btn-secondary btn-sm !px-3 !py-1.5">تعديل</a>
                                     <form method="POST" action="{{ route('products.destroy', $product) }}"
-                                          onsubmit="return confirm('حذف «{{ $product->name }}» من المنيو؟')">
+                                          onsubmit="return confirm('حذف «{{ $product->name }}» من المتجر؟')">
                                         @csrf
                                         @method('DELETE')
                                         <button class="icon-btn !size-8 text-muted hover:text-danger" aria-label="حذف المنتج">

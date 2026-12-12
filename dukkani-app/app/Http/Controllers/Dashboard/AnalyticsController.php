@@ -25,6 +25,7 @@ class AnalyticsController extends Controller
     public function __invoke(Request $request, AnalyticsService $analytics): View
     {
         $store = auth()->user()->store()->firstOrFail();
+        $brand = $store->palette()['brand'] ?? '#b25c38';
 
         $period = $request->integer('period', 30);
         $period = in_array($period, [7, 30, 90], true) ? $period : 30;
@@ -53,7 +54,7 @@ class AnalyticsController extends Controller
         $fulfillmentCounts = $analytics->fulfillmentSplitBetween($store, $from, $to);
         $fulfillmentChart = $this->splitChart(
             [
-                FulfillmentType::Delivery->value => [FulfillmentType::Delivery->label(), '#b25c38'],
+                FulfillmentType::Delivery->value => [FulfillmentType::Delivery->label(), $brand],
                 FulfillmentType::Pickup->value => [FulfillmentType::Pickup->label(), '#6c7f65'],
             ],
             $fulfillmentCounts,
@@ -63,7 +64,7 @@ class AnalyticsController extends Controller
         $paymentChart = $this->splitChart(
             [
                 PaymentMethod::Cash->value => [PaymentMethod::Cash->label(), '#6c7f65'],
-                PaymentMethod::Cliq->value => [PaymentMethod::Cliq->label(), '#b25c38'],
+                PaymentMethod::Cliq->value => [PaymentMethod::Cliq->label(), $brand],
                 PaymentMethod::BankTransfer->value => [PaymentMethod::BankTransfer->label(), '#c9a15a'],
             ],
             $paymentCounts,
@@ -73,7 +74,7 @@ class AnalyticsController extends Controller
         $peakValue = max($weekdayChart['values']);
         $peakIndex = $peakValue > 0 ? array_search($peakValue, $weekdayChart['values'], true) : null;
         $weekdayChart['colors'] = array_map(
-            fn (int $value) => $value === $peakValue && $peakValue > 0 ? '#b25c38' : '#e7d8c8',
+            fn (int $value) => $value === $peakValue && $peakValue > 0 ? $brand : '#e7d8c8',
             $weekdayChart['values'],
         );
 

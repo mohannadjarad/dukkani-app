@@ -24,6 +24,7 @@
     <meta name="apple-mobile-web-app-title" content="دكّاني">
     @include('partials.money-script')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.dashboard-palette')
 </head>
 <body
     x-data="{ sidebar: false }"

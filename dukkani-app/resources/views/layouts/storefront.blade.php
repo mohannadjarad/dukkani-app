@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="{{ $ogTitle }}">
     <meta name="twitter:description" content="{{ $ogDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
-    <title>@yield('title', $store->name) — {{ $store->name }}</title>
+    <title>@hasSection('title')@yield('title') — {{ $store->name }}@else{{ $store->name }}{{ filled($store->tagline) && $store->tagline !== $store->name ? ' — '.$store->tagline : '' }}@endif</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
@@ -35,9 +35,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     @include('partials.money-script')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('partials.store-palette')
 </head>
 <body
-    class="min-h-screen bg-canvas"
+    class="theme-{{ $store->type()->value }} min-h-screen bg-canvas"
     x-data="{ mobile: false }"
     x-on:pageshow.window="mobile = false"
     @keydown.escape.window="mobile = false"
@@ -62,7 +63,7 @@
     <header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/90 backdrop-blur-xl" @click.outside="mobile = false">
         <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-4 px-5 sm:px-8">
             <a href="{{ route('storefront.home', $store) }}" class="flex shrink-0 items-center gap-2.5">
-                <x-store-logo :store="$store" class="shadow-[0_8px_18px_-10px_rgba(142,68,37,0.9)]" />
+                <x-store-logo :store="$store" class="shadow-[0_8px_18px_-10px_rgba(20,17,14,0.55)]" />
                 <span class="hidden flex-col leading-none sm:flex">
                     <span class="font-display text-lg font-bold text-ink">{{ $store->name }}</span>
                     @if (config('app.demo_mode'))
@@ -73,7 +74,7 @@
 
             <nav class="hidden items-center gap-0.5 lg:flex">
                 <a href="{{ route('storefront.home', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.home') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">الرئيسية</a>
-                <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.menu', 'storefront.product') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">المنيو</a>
+                <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.menu', 'storefront.product') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">{{ $store->catalogLabel() }}</a>
                 <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3.5 py-2 text-[13px] font-bold transition {{ request()->routeIs('storefront.track.lookup', 'track.show') ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-elevated hover:text-ink' }}">متابعة طلبي</a>
                 <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-elevated hover:text-ink">عن المتجر</a>
                 <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3.5 py-2 text-[13px] font-bold text-ink-soft transition hover:bg-elevated hover:text-ink">التواصل معنا</a>
@@ -104,7 +105,7 @@
         <div x-show="mobile" x-transition.origin.top x-cloak class="border-t border-line/70 bg-surface lg:hidden">
             <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
                 <a href="{{ route('storefront.home', $store) }}" @click="mobile = false" class="sidebar-link">الرئيسية</a>
-                <a href="{{ route('storefront.menu', $store) }}" @click="mobile = false" class="sidebar-link">المنيو</a>
+                <a href="{{ route('storefront.menu', $store) }}" @click="mobile = false" class="sidebar-link">{{ $store->catalogLabel() }}</a>
                 <a href="{{ route('storefront.track.lookup', $store) }}" @click="mobile = false" class="sidebar-link">متابعة طلبي</a>
                 <a href="{{ route('storefront.home', $store) }}#about" @click="mobile = false" class="sidebar-link">عن المتجر</a>
                 <a href="{{ route('storefront.home', $store) }}#contact" @click="mobile = false" class="sidebar-link">التواصل معنا</a>
@@ -119,7 +120,7 @@
             <div class="border-t border-line/70 bg-surface lg:hidden">
                 <nav class="mx-auto flex max-w-6xl flex-wrap gap-1 px-5 py-3 sm:px-8" aria-label="قائمة التنقل">
                     <a href="{{ route('storefront.home', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">الرئيسية</a>
-                    <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">المنيو</a>
+                    <a href="{{ route('storefront.menu', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">{{ $store->catalogLabel() }}</a>
                     <a href="{{ route('storefront.track.lookup', $store) }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">متابعة طلبي</a>
                     <a href="{{ route('storefront.home', $store) }}#about" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">عن المتجر</a>
                     <a href="{{ route('storefront.home', $store) }}#contact" class="rounded-full px-3 py-1.5 text-[11px] font-bold text-ink-soft">التواصل معنا</a>
@@ -158,7 +159,7 @@
                     <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-muted/60">روابط سريعة</p>
                     <div class="mt-4 flex flex-col gap-2.5 text-xs text-ink-soft">
                         <a href="{{ route('storefront.home', $store) }}" class="transition hover:text-brand">الرئيسية</a>
-                        <a href="{{ route('storefront.menu', $store) }}" class="transition hover:text-brand">المنيو الكامل</a>
+                        <a href="{{ route('storefront.menu', $store) }}" class="transition hover:text-brand">{{ $store->fullCatalogLabel() }}</a>
                         <a href="{{ route('storefront.cart', $store) }}" class="transition hover:text-brand">سلة الطلب</a>
                         <a href="{{ route('storefront.track.lookup', $store) }}" class="transition hover:text-brand">متابعة طلبي</a>
                         <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="transition hover:text-brand">{{ auth()->check() ? 'لوحة التحكم' : 'دخول المتجر' }}</a>

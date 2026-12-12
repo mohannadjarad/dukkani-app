@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\StoreType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Services\StoreProvisioner;
@@ -22,6 +23,7 @@ class RegisterController extends Controller
         return view('auth.register', [
             'countries' => Country::options(),
             'examples' => Country::examples(),
+            'storeTypes' => StoreType::cases(),
         ]);
     }
 
@@ -44,6 +46,7 @@ class RegisterController extends Controller
             'currency' => (string) ($country['currency'] ?? 'JOD'),
             'country_code' => $data['country_code'],
             'timezone' => (string) ($country['timezone'] ?? 'Asia/Amman'),
+            'store_type' => $data['store_type'] ?? StoreType::General->value,
         ], startTrial: true, verified: false, onboardingCompleted: false);
 
         $user->forceFill([

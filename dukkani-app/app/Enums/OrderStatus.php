@@ -30,7 +30,7 @@ enum OrderStatus: string
         return match ($this) {
             self::New => 'طلب جديد بانتظار المراجعة والتأكيد',
             self::Confirmed => 'تم تأكيد الطلب مع العميل',
-            self::InProduction => 'المخبوزات قيد التحضير',
+            self::InProduction => 'الطلب قيد التجهيز',
             self::Ready => 'الطلب جاهز للاستلام أو التوصيل',
             self::OutForDelivery => 'الطلب مع مندوب التوصيل',
             self::Delivered => 'تم تسليم الطلب بنجاح',

@@ -32,6 +32,10 @@
     --color-danger: #b3443a;
     --color-danger-soft: #fbeae7;
 
+    /* RGB channels let the texture and button glow follow the store accent. */
+    --brand-rgb: 178 92 56;
+    --brand-light-rgb: 232 160 128;
+
     --shadow-soft: 0 1px 2px rgba(42, 28, 21, 0.04), 0 12px 32px -18px rgba(42, 28, 21, 0.22);
     --shadow-lift: 0 2px 4px rgba(42, 28, 21, 0.05), 0 22px 48px -24px rgba(42, 28, 21, 0.32);
 }
@@ -56,6 +60,7 @@ html.dark {
     --color-brand: #b25c38;
     --color-brand-dark: #e8a080;
     --color-brand-soft: #3a241b;
+    --brand-hover: #9d4f2f;
     --color-sage: #9fb598;
     --color-sage-soft: #232d21;
     --color-gold: #d8b071;
@@ -68,13 +73,187 @@ html.dark {
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
 }
 
+/*
+ * Storefront themes. The dashboard keeps the warm bakery palette; each store
+ * type gets its own palette on the storefront body so the same components feel
+ * like a different shop. Dark mode needs its own block per theme because
+ * html.dark otherwise wins over the body-level light variables.
+ */
+body.theme-fashion {
+    --font-display: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --color-canvas: #f7f2f2;
+    --color-surface: #fffbfa;
+    --color-elevated: #ffffff;
+    --color-ink: #271b20;
+    --color-ink-soft: #4d3a41;
+    --color-muted: #8b747b;
+    --color-line: #eadcdd;
+    --color-night: #21141a;
+    --color-brand: #9c5a70;
+    --color-brand-dark: #7c4257;
+    --color-brand-soft: #f4e3e9;
+    --brand-rgb: 156 90 112;
+    --color-sage: #6f7f72;
+    --color-sage-soft: #e9efe9;
+    --color-gold: #c6a15b;
+    --color-gold-soft: #f7eeda;
+    --color-gold-ink: #846226;
+}
+
+html.dark body.theme-fashion {
+    --color-canvas: #141013;
+    --color-surface: #1d171b;
+    --color-elevated: #282025;
+    --color-ink: #f4eaee;
+    --color-ink-soft: #ddccd3;
+    --color-muted: #bda9b1;
+    --color-line: #46363d;
+    --color-night: #0d090b;
+    --color-brand: #b06a82;
+    --color-brand-dark: #e4a4b8;
+    --color-brand-soft: #3a242d;
+    --brand-rgb: 176 106 130;
+    --brand-light-rgb: 228 164 184;
+    --brand-hover: #9a5a70;
+    --color-sage: #a2b6a4;
+    --color-sage-soft: #232d25;
+    --color-gold: #d8b071;
+    --color-gold-soft: #332817;
+    --color-gold-ink: #e3c58c;
+}
+
+body.theme-gifts {
+    --color-canvas: #f4f4ed;
+    --color-surface: #fffdf7;
+    --color-elevated: #ffffff;
+    --color-ink: #18271f;
+    --color-ink-soft: #35483d;
+    --color-muted: #6d7f73;
+    --color-line: #dde4d9;
+    --color-night: #0f2019;
+    --color-brand: #2f6b57;
+    --color-brand-dark: #235241;
+    --color-brand-soft: #e2efe8;
+    --brand-rgb: 47 107 87;
+    --color-sage: #607c66;
+    --color-sage-soft: #e8f0e6;
+    --color-gold: #bf9a4f;
+    --color-gold-soft: #f6edd8;
+    --color-gold-ink: #7d5f23;
+}
+
+html.dark body.theme-gifts {
+    --color-canvas: #0f1411;
+    --color-surface: #171f1a;
+    --color-elevated: #212b24;
+    --color-ink: #eaf1eb;
+    --color-ink-soft: #cfdcd1;
+    --color-muted: #a9baac;
+    --color-line: #35443a;
+    --color-night: #080d0a;
+    --color-brand: #4f8f76;
+    --color-brand-dark: #9ed2ba;
+    --color-brand-soft: #1e332a;
+    --brand-rgb: 79 143 118;
+    --brand-light-rgb: 158 210 186;
+    --brand-hover: #3f7a63;
+    --color-sage: #a3b8a5;
+    --color-sage-soft: #202c23;
+    --color-gold: #d6b36b;
+    --color-gold-soft: #2f2716;
+    --color-gold-ink: #e2c68e;
+}
+
+body.theme-general {
+    --font-display: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --color-canvas: #f3f4f7;
+    --color-surface: #fdfdff;
+    --color-elevated: #ffffff;
+    --color-ink: #1c2230;
+    --color-ink-soft: #3b4458;
+    --color-muted: #737e94;
+    --color-line: #dde1eb;
+    --color-night: #121827;
+    --color-brand: #4b5f8a;
+    --color-brand-dark: #3a4b70;
+    --color-brand-soft: #e6eaf4;
+    --brand-rgb: 75 95 138;
+    --color-sage: #667d70;
+    --color-sage-soft: #e8f0ea;
+    --color-gold: #bd9a55;
+    --color-gold-soft: #f6eedb;
+    --color-gold-ink: #7d6028;
+}
+
+html.dark body.theme-general {
+    --color-canvas: #0f1218;
+    --color-surface: #171c25;
+    --color-elevated: #212733;
+    --color-ink: #eaeef6;
+    --color-ink-soft: #d0d7e4;
+    --color-muted: #a8b2c4;
+    --color-line: #343d4d;
+    --color-night: #080a0f;
+    --color-brand: #7388b5;
+    --color-brand-dark: #b1c2e6;
+    --color-brand-soft: #232d42;
+    --brand-rgb: 115 136 181;
+    --brand-light-rgb: 177 194 230;
+    --brand-hover: #5f74a0;
+    --color-sage: #a2b6a6;
+    --color-sage-soft: #202b24;
+    --color-gold: #d4b374;
+    --color-gold-soft: #2e2718;
+    --color-gold-ink: #e0c590;
+}
+
+/*
+ * A quiet texture per type, so the pages read as different shops even before
+ * the hero copy. Kept as background-image so the semantic bg-canvas still
+ * paints underneath and dark mode only needs a lighter alpha.
+ */
+body.theme-fashion {
+    background-image:
+        radial-gradient(circle at 88% 4%, rgb(var(--brand-rgb) / 0.13), transparent 34rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 26rem);
+    background-repeat: no-repeat;
+}
+
+html.dark body.theme-fashion {
+    background-image:
+        radial-gradient(circle at 88% 4%, rgb(var(--brand-rgb) / 0.12), transparent 34rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 26rem);
+}
+
+body.theme-gifts {
+    background-image: radial-gradient(rgb(var(--brand-rgb) / 0.1) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+html.dark body.theme-gifts {
+    background-image: radial-gradient(rgb(var(--brand-light-rgb) / 0.08) 1px, transparent 1px);
+}
+
+body.theme-general {
+    background-image:
+        linear-gradient(to right, rgb(var(--brand-rgb) / 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--brand-rgb) / 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+html.dark body.theme-general {
+    background-image:
+        linear-gradient(to right, rgb(var(--brand-light-rgb) / 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--brand-light-rgb) / 0.04) 1px, transparent 1px);
+}
+
 html.dark .select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23b9a897' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 }
 
-/* brand-dark doubles as link text in dark mode, so the button hover goes darker instead. */
+/* brand-dark doubles as link text in dark mode, so the hover keeps its own shade. */
 html.dark .btn-primary:hover {
-    background-color: #9d4f2f;
+    background-color: var(--brand-hover);
 }
 
 @layer base {
@@ -120,7 +299,12 @@ html.dark .btn-primary:hover {
     }
 
     .btn-primary {
-        @apply inline-flex select-none items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-12px_rgba(178,92,56,0.75)] transition duration-200 hover:bg-brand-dark hover:shadow-[0_14px_28px_-12px_rgba(142,68,37,0.8)] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex select-none items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-bold text-white transition duration-200 hover:bg-brand-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+        box-shadow: 0 10px 24px -12px rgb(var(--brand-rgb) / 0.75);
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 14px 28px -12px rgb(var(--brand-rgb) / 0.8);
     }
 
     .btn-secondary {
@@ -185,7 +369,12 @@ html.dark .btn-primary:hover {
     }
 
     .sidebar-link-active {
-        @apply bg-brand text-white shadow-[0_10px_22px_-14px_rgba(142,68,37,0.9)] hover:bg-brand hover:text-white;
+        @apply bg-brand text-white hover:bg-brand hover:text-white;
+        box-shadow: 0 10px 22px -14px rgb(var(--brand-rgb) / 0.55);
+    }
+
+    .brand-glow {
+        box-shadow: 0 8px 18px -12px rgb(var(--brand-rgb) / 0.5);
     }
 
     .sidebar-link-disabled {

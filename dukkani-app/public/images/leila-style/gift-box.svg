@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4f2e8"/>
+            <stop offset="1" stop-color="#e2e6d5"/>
+        </linearGradient>
+        <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3d7a63"/>
+            <stop offset="1" stop-color="#245440"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0d9a4"/>
+            <stop offset="1" stop-color="#b98d45"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="660" cy="120" r="130" fill="#ffffff" opacity="0.5"/>
+    <rect x="230" y="260" width="340" height="240" rx="16" fill="url(#box)"/>
+    <rect x="210" y="225" width="380" height="70" rx="14" fill="#2f6651"/>
+    <rect x="376" y="225" width="48" height="275" fill="url(#gold)"/>
+    <path d="M400 225c-55-15-90-55-78-88 12-32 58-26 78 25 20-51 66-57 78-25 12 33-23 73-78 88Z" fill="url(#gold)"/>
+    <circle cx="400" cy="222" r="16" fill="#c69a52"/>
+    <path d="M260 470c35 12 78 18 120 18s85-6 120-18" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.14"/>
+</svg>

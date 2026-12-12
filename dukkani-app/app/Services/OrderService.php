@@ -7,6 +7,7 @@ use App\Enums\PaymentMethod;
 use App\Models\Customer;
 use App\Models\MessageLog;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\Store;
 use App\Models\StoreNotification;
 use App\Models\User;
@@ -38,6 +39,31 @@ class OrderService
         $total = $subtotal + $deliveryFee;
 
         return DB::transaction(function () use ($store, $data, $items, $fulfillment, $payment, $subtotal, $deliveryFee, $total) {
+            // Lock the rows before creating the order so two customers cannot
+            // buy the last piece at the same time. Untracked products (food)
+            // skip this entirely.
+            foreach ($items as $item) {
+                $product = Product::whereKey($item['product']->id)->lockForUpdate()->first();
+
+                if (! $product || ! $product->is_active) {
+                    throw ValidationException::withMessages([
+                        'cart' => 'أحد المنتجات في السلة لم يعد متوفراً. حدّثي السلة والمحاولة مرة أخرى.',
+                    ]);
+                }
+
+                if (! $product->tracksStock()) {
+                    continue;
+                }
+
+                if ((int) $product->stock_quantity < (int) $item['quantity']) {
+                    throw ValidationException::withMessages([
+                        'cart' => 'الكمية المطلوبة من «'.$product->name.'» لم تعد متوفرة. المتاح الآن: '.max(0, (int) $product->stock_quantity).'.',
+                    ]);
+                }
+
+                $product->decrement('stock_quantity', (int) $item['quantity']);
+            }
+
             $country = $data['phone_country'] ?? null;
             $phone = Phone::internationalize(
                 $data['phone'],
@@ -57,7 +83,9 @@ class OrderService
 
             $customer->save();
 
-            $scheduledAt = Carbon::parse($data['scheduled_date'].' '.$data['scheduled_time']);
+            $scheduledAt = $store->isInstant()
+                ? now()
+                : Carbon::parse($data['scheduled_date'].' '.$data['scheduled_time']);
 
             $order = Order::create([
                 'store_id' => $store->id,
@@ -127,26 +155,49 @@ class OrderService
             throw ValidationException::withMessages(['status' => 'لا يمكن الانتقال إلى هذه الحالة من الحالة الحالية.']);
         }
 
-        $order->forceFill(['status' => $to])->save();
+        return DB::transaction(function () use ($order, $from, $to, $user) {
+            // A cancelled order returns its pieces to the shelf. The status
+            // transition can only happen once, so stock is never restored twice.
+            if ($to === OrderStatus::Cancelled && $from !== OrderStatus::Cancelled) {
+                $order->loadMissing('items');
 
-        $order->events()->create([
-            'user_id' => $user?->id,
-            'type' => 'status_changed',
-            'payload' => ['from' => $from->label(), 'to' => $to->label(), 'from_value' => $from->value, 'to_value' => $to->value],
-        ]);
+                foreach ($order->items as $item) {
+                    if (! $item->product_id) {
+                        continue;
+                    }
 
-        if (in_array($to, [OrderStatus::Confirmed, OrderStatus::Delivered], true)) {
-            StoreNotification::create([
-                'store_id' => $order->store_id,
-                'user_id' => $order->store->owner_id,
-                'type' => $to === OrderStatus::Delivered ? 'order_delivered' : 'order_confirmed',
-                'title' => 'الطلب '.$order->number.' '.$to->label(),
-                'body' => $order->customer->name.' • '.$order->totalFormatted(),
-                'data' => ['order_id' => $order->id],
+                    $product = Product::withTrashed()
+                        ->whereKey($item->product_id)
+                        ->lockForUpdate()
+                        ->first();
+
+                    if ($product?->tracksStock()) {
+                        $product->increment('stock_quantity', (int) $item->quantity);
+                    }
+                }
+            }
+
+            $order->forceFill(['status' => $to])->save();
+
+            $order->events()->create([
+                'user_id' => $user?->id,
+                'type' => 'status_changed',
+                'payload' => ['from' => $from->label(), 'to' => $to->label(), 'from_value' => $from->value, 'to_value' => $to->value],
             ]);
-        }
 
-        return $order->refresh();
+            if (in_array($to, [OrderStatus::Confirmed, OrderStatus::Delivered], true)) {
+                StoreNotification::create([
+                    'store_id' => $order->store_id,
+                    'user_id' => $order->store->owner_id,
+                    'type' => $to === OrderStatus::Delivered ? 'order_delivered' : 'order_confirmed',
+                    'title' => 'الطلب '.$order->number.' '.$to->label(),
+                    'body' => $order->customer->name.' • '.$order->totalFormatted(),
+                    'data' => ['order_id' => $order->id],
+                ]);
+            }
+
+            return $order->refresh();
+        });
     }
 
     public function addNote(Order $order, ?string $note, ?User $user = null): void

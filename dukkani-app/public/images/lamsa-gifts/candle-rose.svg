@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7f1ea"/>
+            <stop offset="1" stop-color="#e9ddd4"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3d6d3" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#c98f94" stop-opacity="0.85"/>
+        </linearGradient>
+        <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe6a8"/>
+            <stop offset="1" stop-color="#e39a45"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="610" cy="140" r="120" fill="#ffffff" opacity="0.65"/>
+
+    <ellipse cx="400" cy="510" rx="150" ry="26" fill="#8b5d55" opacity="0.14"/>
+    <rect x="290" y="280" width="220" height="200" rx="28" fill="url(#glass)"/>
+    <rect x="278" y="268" width="244" height="34" rx="12" fill="#e9b7b4"/>
+    <rect x="310" y="330" width="180" height="110" rx="12" fill="#fff9ef" opacity="0.9"/>
+    <path d="M400 355c8-18 32-16 32 2 0 16-18 28-32 38-14-10-32-22-32-38 0-18 24-20 32-2Z" fill="#b97070"/>
+
+    <line x1="400" y1="268" x2="400" y2="230" stroke="#5b4436" stroke-width="5" stroke-linecap="round"/>
+    <path d="M400 228c-18-20-8-48 12-56 12 22 8 42-12 56Z" fill="url(#flame)"/>
+    <circle cx="404" cy="196" r="4" fill="#fff4cf"/>
+
+    <g fill="#d4a6a6">
+        <circle cx="250" cy="400" r="5"/>
+        <circle cx="560" cy="430" r="4"/>
+        <circle cx="230" cy="330" r="3"/>
+    </g>
+</svg>

@@ -114,6 +114,8 @@ class ShopController extends StorefrontController
                 'options' => $optionPayload,
                 'selected' => $selected,
                 'deltas' => $deltas,
+                'soldOut' => $product->isSoldOut(),
+                'maxQuantity' => min(20, $product->availableQuantity() ?? 20),
             ],
         ]);
     }

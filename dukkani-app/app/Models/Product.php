@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StoreType;
 use App\Services\ImageService;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,8 +18,8 @@ class Product extends Model
 
     protected $fillable = [
         'store_id', 'category_id', 'name', 'slug', 'description', 'price_fils',
-        'image_path', 'image_public_id', 'image_broken_at', 'lead_time_hours', 'is_active',
-        'is_featured', 'sort_order',
+        'image_path', 'image_public_id', 'image_broken_at', 'lead_time_hours',
+        'track_stock', 'stock_quantity', 'is_active', 'is_featured', 'sort_order',
     ];
 
     protected function casts(): array
@@ -26,6 +27,8 @@ class Product extends Model
         return [
             'price_fils' => 'integer',
             'lead_time_hours' => 'integer',
+            'track_stock' => 'boolean',
+            'stock_quantity' => 'integer',
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
             'sort_order' => 'integer',
@@ -68,37 +71,78 @@ class Product extends Model
         return $query->where('is_featured', true);
     }
 
-    public function imageUrl(): string
+    public function tracksStock(): bool
     {
-        return $this->resolveImageUrl('f_auto,q_auto,w_800');
+        return (bool) $this->track_stock;
     }
 
-    public function thumbnailUrl(): string
+    /** Null means unlimited; a number is the maximum the customer may order. */
+    public function availableQuantity(): ?int
     {
-        return $this->resolveImageUrl('f_auto,q_auto,w_400');
+        return $this->tracksStock() ? max(0, (int) $this->stock_quantity) : null;
+    }
+
+    public function isSoldOut(): bool
+    {
+        return $this->tracksStock() && (int) $this->stock_quantity <= 0;
+    }
+
+    public function isLowStock(): bool
+    {
+        return $this->tracksStock()
+            && (int) $this->stock_quantity > 0
+            && (int) $this->stock_quantity <= 5;
+    }
+
+    public function stockLabel(): string
+    {
+        if (! $this->tracksStock()) {
+            return 'متوفر';
+        }
+
+        if ($this->isSoldOut()) {
+            return 'نفدت الكمية';
+        }
+
+        return 'باقي '.$this->stock_quantity.' '.($this->stock_quantity === 1 ? 'قطعة' : 'قطع');
+    }
+
+    public function imageUrl(?StoreType $type = null): string
+    {
+        return $this->resolveImageUrl('f_auto,q_auto,w_800', $type);
+    }
+
+    public function thumbnailUrl(?StoreType $type = null): string
+    {
+        return $this->resolveImageUrl('f_auto,q_auto,w_400', $type);
     }
 
     /** The card image visitors actually see: a dead link falls back cleanly. */
-    public function displayThumbnailUrl(): string
+    public function displayThumbnailUrl(?StoreType $type = null): string
     {
-        return $this->imageIsBroken() ? static::placeholderUrl() : $this->thumbnailUrl();
+        return $this->imageIsBroken() ? static::placeholderUrl($type) : $this->thumbnailUrl($type);
     }
 
     /** The large image visitors actually see: a dead link falls back cleanly. */
-    public function displayImageUrl(): string
+    public function displayImageUrl(?StoreType $type = null): string
     {
-        return $this->imageIsBroken() ? static::placeholderUrl() : $this->imageUrl();
+        return $this->imageIsBroken() ? static::placeholderUrl($type) : $this->imageUrl($type);
     }
 
     /**
-     * The neutral product graphic. Demo mode keeps the Amal Bakes artwork while
-     * a real store never shows another brand.
+     * The neutral product graphic, picked to match the kind of shop. A real
+     * store never shows another brand's artwork.
      */
-    public static function placeholderUrl(): string
+    public static function placeholderUrl(?StoreType $type = null): string
     {
-        return asset(config('app.demo_mode')
-            ? 'images/placeholder-bakery.svg'
-            : 'images/placeholder-product.svg');
+        $file = match ($type) {
+            StoreType::Fashion => 'placeholder-fashion.svg',
+            StoreType::Gifts => 'placeholder-gifts.svg',
+            StoreType::General => 'placeholder-general.svg',
+            default => 'placeholder-product.svg',
+        };
+
+        return asset('images/'.$file);
     }
 
     public function hasImage(): bool
@@ -154,10 +198,10 @@ class Product extends Model
         return $query->whereNotNull('image_path')->whereNotNull('image_broken_at');
     }
 
-    protected function resolveImageUrl(string $transform): string
+    protected function resolveImageUrl(string $transform, ?StoreType $type = null): string
     {
         if (! $this->image_path) {
-            return static::placeholderUrl();
+            return static::placeholderUrl($type);
         }
 
         if (str_starts_with($this->image_path, 'http')) {

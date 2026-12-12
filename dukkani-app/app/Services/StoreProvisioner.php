@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\StoreType;
 use App\Models\Store;
 use App\Models\StoreHour;
 use App\Models\User;
@@ -21,7 +22,7 @@ class StoreProvisioner
     public function __construct(private readonly PlanService $plans) {}
 
     /**
-     * @param  array{store_name: string, slug: string, owner_name: string, email: string, password: string, phone: string, whatsapp?: string|null, city: string, currency: string, country_code: string, timezone: string}  $data
+     * @param  array{store_name: string, slug: string, owner_name: string, email: string, password: string, phone: string, whatsapp?: string|null, city: string, currency: string, country_code: string, timezone: string, store_type?: string|null}  $data
      * @return array{0: User, 1: Store}
      */
     public function create(
@@ -45,6 +46,7 @@ class StoreProvisioner
             // A seller who signs up without a separate WhatsApp number should
             // still get a working "chat with the store" link.
             $whatsapp = filled($data['whatsapp'] ?? null) ? $data['whatsapp'] : $data['phone'];
+            $type = StoreType::tryFrom((string) ($data['store_type'] ?? '')) ?? StoreType::Food;
 
             $store = Store::create([
                 'owner_id' => $user->id,
@@ -56,6 +58,8 @@ class StoreProvisioner
                 'currency' => $data['currency'],
                 'country_code' => $data['country_code'],
                 'timezone' => $data['timezone'],
+                'store_type' => $type->value,
+                'order_mode' => $type->defaultOrderMode()->value,
                 'status' => 'active',
                 'onboarding_completed_at' => $onboardingCompleted ? now() : null,
             ]);

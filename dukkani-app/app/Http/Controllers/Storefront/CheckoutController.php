@@ -26,7 +26,13 @@ class CheckoutController extends StorefrontController
         if ($items->isEmpty()) {
             return redirect()
                 ->route('storefront.menu', $store)
-                ->with('status', 'السلة فارغة. يمكن الاختيار من المنيو أولاً.');
+                ->with('status', 'السلة فارغة. يمكن الاختيار من '.$store->catalogLabel().' أولاً.');
+        }
+
+        if ($this->cart->hasStockIssues($store)) {
+            return redirect()
+                ->route('storefront.cart', $store)
+                ->withErrors(['cart' => 'بعض الكميات في السلة لم تعد متوفرة. عدّلي الكمية للمتابعة.']);
         }
 
         $store->load('hours');
@@ -37,6 +43,8 @@ class CheckoutController extends StorefrontController
 
         $payload = $schedule->payload($store);
         $checkoutConfig = array_merge($payload, [
+            'instant' => $store->isInstant(),
+            'orderMode' => $store->orderMode()->value,
             'fulfillment' => $fulfillment,
             'payment' => old('payment_method', 'cash'),
             'date' => old('scheduled_date', $defaultDate),
@@ -73,21 +81,35 @@ class CheckoutController extends StorefrontController
         if ($this->cart->isEmpty($store)) {
             return redirect()
                 ->route('storefront.menu', $store)
-                ->with('status', 'السلة فارغة. يمكن الاختيار من المنيو أولاً.');
+                ->with('status', 'السلة فارغة. يمكن الاختيار من '.$store->catalogLabel().' أولاً.');
         }
 
-        $data = $request->validate([
+        if ($this->cart->hasStockIssues($store)) {
+            return redirect()
+                ->route('storefront.cart', $store)
+                ->withErrors(['cart' => 'بعض الكميات في السلة لم تعد متوفرة. عدّلي الكمية للمتابعة.']);
+        }
+
+        $scheduleRules = $store->isInstant()
+            ? [
+                'scheduled_date' => ['nullable', 'date_format:Y-m-d'],
+                'scheduled_time' => ['nullable', 'date_format:H:i'],
+            ]
+            : [
+                'scheduled_date' => ['required', 'date_format:Y-m-d'],
+                'scheduled_time' => ['required', 'date_format:H:i'],
+            ];
+
+        $data = $request->validate(array_merge([
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'phone' => ['required', 'string', 'min:7', 'max:20', 'regex:/^[0-9+\s\-()]+$/'],
             'phone_country' => ['nullable', 'string', Rule::in(array_map('strval', array_keys((array) config('app.countries', []))))],
             'fulfillment_type' => ['required', Rule::in(['delivery', 'pickup'])],
             'delivery_address' => ['nullable', 'required_if:fulfillment_type,delivery', 'string', 'min:8', 'max:300'],
-            'scheduled_date' => ['required', 'date_format:Y-m-d'],
-            'scheduled_time' => ['required', 'date_format:H:i'],
             'payment_method' => ['required', Rule::in($store->allowedPaymentMethods())],
             'customer_notes' => ['nullable', 'string', 'max:500'],
             'consent' => ['accepted'],
-        ], [
+        ], $scheduleRules), [
             'name.required' => 'الاسم مطلوب لمعرفة لمن يُجهّز الطلب.',
             'name.min' => 'الاسم قصير جداً.',
             'phone.required' => 'رقم الهاتف مطلوب للتواصل وتأكيد الطلب.',
@@ -119,7 +141,14 @@ class CheckoutController extends StorefrontController
             ]);
         }
 
-        $schedule->assertValid($store, $data['scheduled_date'], $data['scheduled_time']);
+        if ($store->isInstant()) {
+            // Ready-to-ship orders are placed for right now; the storefront
+            // never asks the customer to pick a preparation slot.
+            $data['scheduled_date'] = now()->toDateString();
+            $data['scheduled_time'] = now()->format('H:i');
+        } else {
+            $schedule->assertValid($store, $data['scheduled_date'], $data['scheduled_time']);
+        }
 
         $order = $orders->place($store, $data);
 

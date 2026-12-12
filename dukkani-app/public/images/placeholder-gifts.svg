@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">صورة المنتج</title>
+  <desc id="desc">صورة مؤقتة لمنتج هدايا بدون صورة</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f3ea"/>
+      <stop offset="1" stop-color="#f0dfcd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#fffdf9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fffdf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M390 430h420v250a20 20 0 0 1-20 20H410a20 20 0 0 1-20-20Z" fill="#e2efe8" stroke="#2f6b57" stroke-width="7" opacity=".9"/>
+    <path d="M360 370h480v70H360z" fill="#f6e7dd" stroke="#b25c38" stroke-width="7" opacity=".9"/>
+    <path d="M600 370v330" stroke="#c9a15a" stroke-width="8"/>
+    <path d="M600 370c-60-6-96-34-96-70 0-28 22-48 48-48 34 0 48 34 48 118Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="7" opacity=".9"/>
+    <path d="M600 370c60-6 96-34 96-70 0-28-22-48-48-48-34 0-48 34-48 118Z" fill="#f4e3e9" stroke="#b25c38" stroke-width="7" opacity=".9"/>
+  </g>
+  <path d="M510 740h180" stroke="#e9dece" stroke-width="8"/>
+</svg>

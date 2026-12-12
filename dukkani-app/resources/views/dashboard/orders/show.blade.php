@@ -164,9 +164,9 @@
                     @foreach ($order->items as $item)
                         <div class="flex gap-3.5 px-5 py-4">
                             @if ($item->product)
-                            <x-product-thumb :product="$item->product" :alt="$item->product_name" class="size-14 shrink-0 rounded-2xl object-cover" />
+                            <x-product-thumb :product="$item->product" :store="$store" :alt="$item->product_name" class="size-14 shrink-0 rounded-2xl object-cover" />
                         @else
-                            <img src="{{ asset(config('app.demo_mode') ? 'images/placeholder-bakery.svg' : 'images/placeholder-product.svg') }}"
+                            <img src="{{ \App\Models\Product::placeholderUrl($store->type()) }}"
                                  alt="{{ $item->product_name }}" class="size-14 shrink-0 rounded-2xl object-cover">
                         @endif
                             <div class="min-w-0 flex-1">

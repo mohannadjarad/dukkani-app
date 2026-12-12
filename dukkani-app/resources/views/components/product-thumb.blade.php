@@ -9,6 +9,7 @@
 --}}
 @props([
     'product',
+    'store' => null,
     'size' => 'thumb',
     'class' => 'size-full object-cover',
     'loading' => 'lazy',
@@ -16,15 +17,18 @@
 ])
 
 @php
-    $src = $size === 'large' ? $product->displayImageUrl() : $product->displayThumbnailUrl();
-    $store = request()->route('store');
+    $store = $store ?? request()->route('store');
+    $store = $store instanceof \App\Models\Store ? $store : null;
+    $type = $store?->type();
+    $src = $size === 'large' ? $product->displayImageUrl($type) : $product->displayThumbnailUrl($type);
     $reportable = $store && $product->hasImage() && ! $product->imageIsBroken();
+    $fallback = $product::placeholderUrl($type);
 @endphp
 
 <img src="{{ $src }}"
      alt="{{ $alt ?? $product->name }}"
      @if ($loading) loading="{{ $loading }}" @endif
      class="{{ $class }}"
-     data-fallback="{{ $product::placeholderUrl() }}"
+     data-fallback="{{ $fallback }}"
      @if ($reportable) data-image-report="{{ URL::temporarySignedRoute('storefront.image-problem', now()->addDays(7), ['store' => $store, 'product' => $product]) }}" @endif
      onerror="this.onerror=null;var f=this.dataset.fallback;if(f){this.src=f;}this.classList.add('opacity-60');var r=this.dataset.imageReport;if(r){var t=document.querySelector('meta[name=csrf-token]');fetch(r,{method:'POST',keepalive:true,headers:t?{'X-CSRF-TOKEN':t.content}:{}}).catch(function(){});}">

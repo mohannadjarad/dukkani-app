@@ -21,8 +21,7 @@ function currencyAmount(value, decimals = null) {
 
 function chartPalette() {
     const dark = document.documentElement.classList.contains('dark');
-
-    return {
+    const palette = {
         dark,
         text: dark ? '#a08d7e' : '#9a8877',
         grid: dark ? 'rgba(55, 45, 37, 0.85)' : 'rgba(233, 222, 206, 0.7)',
@@ -32,6 +31,9 @@ function chartPalette() {
         brandRgb: dark ? '201, 114, 78' : '178, 92, 56',
         idleBar: dark ? '#3f332a' : '#e7d8c8',
     };
+
+    // The dashboard injects the store's own colours when the owner picked one.
+    return { ...palette, ...(window.DukkaniPalette?.[dark ? 'dark' : 'light'] ?? {}) };
 }
 
 function chartDefaults() {
@@ -287,6 +289,8 @@ function productForm(config) {
         options: config.options || [],
         deltas: config.deltas || {},
         selected: config.selected || {},
+        soldOut: Boolean(config.soldOut),
+        maxQuantity: Math.max(1, Number(config.maxQuantity || 20)),
 
         get unit() {
             let total = this.base;
@@ -302,12 +306,20 @@ function productForm(config) {
             return total;
         },
 
+        get quantity() {
+            return Math.min(this.maxQuantity, Math.max(1, Number(this.qty) || 1));
+        },
+
         get total() {
-            return this.unit * Math.max(1, Number(this.qty) || 1);
+            return this.unit * this.quantity;
         },
 
         get missingRequired() {
             return this.options.some((option) => option.required && !this.selected[option.id]);
+        },
+
+        setQty(value) {
+            this.qty = Math.min(this.maxQuantity, Math.max(1, Number(value) || 1));
         },
 
         money,
@@ -316,6 +328,7 @@ function productForm(config) {
 
 function checkoutPage(config) {
     return {
+        instant: Boolean(config.instant),
         fulfillment: config.fulfillment || 'delivery',
         payment: config.payment || 'cash',
         subtotal: Number(config.subtotal || 0),
@@ -408,6 +421,12 @@ function checkoutPage(config) {
 
         get total() {
             return this.subtotal + this.fee;
+        },
+
+        // Instant stores never ask for a slot, so only the schedule-based
+        // stores can be blocked by a closed day or a missing time.
+        get scheduleReady() {
+            return this.instant || (!this.closed && Boolean(this.time));
         },
 
         // Example number in the selected country's own format, so a store in

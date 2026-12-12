@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7f0e8"/>
+            <stop offset="1" stop-color="#eadccb"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d8ab72"/>
+            <stop offset="1" stop-color="#9c6a3c"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3dfae"/>
+            <stop offset="1" stop-color="#be944b"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="160" cy="120" r="120" fill="#ffffff" opacity="0.55"/>
+    <rect x="290" y="250" width="220" height="250" rx="34" fill="url(#glass)"/>
+    <rect x="310" y="270" width="180" height="60" rx="14" fill="#f6e7d0" opacity="0.4"/>
+    <rect x="304" y="390" width="192" height="86" rx="10" fill="#f9f1e6"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.8">
+        <path d="M335 425h130"/>
+        <path d="M350 455h100"/>
+    </g>
+    <path d="M400 250c-18-28-10-58 0-82 10 24 18 54 0 82Z" fill="#f4c96b"/>
+    <path d="M400 178c-8-16-4-32 0-44 4 12 8 28 0 44Z" fill="#e08a3c"/>
+    <circle cx="400" cy="236" r="14" fill="#3a2a1f"/>
+</svg>

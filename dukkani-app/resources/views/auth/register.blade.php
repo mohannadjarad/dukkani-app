@@ -33,6 +33,7 @@
               slug: @js(old('slug', '')),
               slugTouched: @js((bool) old('slug')),
               country: @js(old('country_code', '962')),
+              storeType: @js(old('store_type', 'general')),
               examples: @js($examples),
               slugify(value) {
                   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -122,10 +123,39 @@
 
             <div class="space-y-4">
                 <div>
+                    <p class="label">شو بتبيع؟</p>
+                    <div class="grid gap-2.5 sm:grid-cols-2">
+                        @foreach ($storeTypes as $type)
+                            <label class="group flex cursor-pointer items-start gap-3 rounded-2xl border border-line/80 bg-canvas/40 p-3.5 transition hover:border-brand/30 has-[:checked]:border-brand has-[:checked]:bg-brand-soft/50 has-[:checked]:ring-1 has-[:checked]:ring-brand/15">
+                                <input type="radio" name="store_type" value="{{ $type->value }}" x-model="storeType" @checked(old('store_type', 'general') === $type->value) class="sr-only">
+                                <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-elevated text-muted transition group-has-[:checked]:bg-brand group-has-[:checked]:text-white">
+                                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $type->icon() }}"/></svg>
+                                </span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="text-[12px] font-bold text-ink">{{ $type->label() }}</span>
+                                        <span class="size-3.5 shrink-0 rounded-full border border-line bg-elevated transition group-has-[:checked]:border-brand group-has-[:checked]:bg-brand"></span>
+                                    </span>
+                                    <span class="mt-0.5 block text-[10px] leading-5 text-muted">{{ $type->description() }}</span>
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                    <p class="mt-2 text-[10px] leading-5 text-muted/70">
+                        <span x-show="storeType === 'food'">سنطلب من العميل اختيار موعد الاستلام أو التوصيل حسب مدة التحضير.</span>
+                        <span x-show="storeType !== 'food'" x-cloak>سنفعّل الطلب الفوري والدفع عند الاستلام — بدون اختيار موعد.</span>
+                        كل شيء قابل للتغيير لاحقاً من الإعدادات.
+                    </p>
+                    @error('store_type')
+                        <p class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
                     <label for="store_name" class="label">اسم المتجر</label>
                     <input id="store_name" name="store_name" type="text" required
                            value="{{ old('store_name') }}" x-model="storeName" @input="syncSlug($event.target.value)"
-                           class="input" placeholder="مثال: حلويات أم عمار">
+                           class="input" placeholder="مثال: ليلى ستايل أو حلويات أم عمار">
                     @error('store_name')
                         <p class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
                     @enderror
